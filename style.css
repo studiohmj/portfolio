@@ -2107,3 +2107,36 @@ html.theme-transitioning *::after {
     border-color     var(--dur-theme) ease,
     opacity          var(--dur-theme) ease;
 }
+
+
+/* ==========================================================
+   AI 티 정리 (2026-11)
+   섹션 위 작은 영문 라벨 숨김, 알약 배지를 일반 글자로, 페이드인 제거
+   ========================================================== */
+.iw-section__label, .iw-section__num,
+.bl-section__num, .bl-section__label, .bl-insight__label, .bl-reflection__label,
+.bs-section__num, .bs-section__label, .bs-insight__label, .bs-reflection__label,
+.lp-label, .lp-insight__label, .lp-reflection__label,
+.pm-lbl, .vg-lbl, .cs-lbl, .yh-lbl, .es-lbl, .fc-lbl, .hg-lbl, .np-lbl,
+.es-reflection__lbl, .fc-reflection__lbl, .hg-reflection__lbl, .np-reflection__lbl,
+.proj-overline:not(.proj-overline--ko), .nunchi-concept__num { display: none !important; }
+
+.iw-hero__cat, .proj-hero__cat, .bl-hero__cat, .bs-hero__cat, .lp-eyebrow__cat,
+.award-item__badge, .bl-gesture__tag {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; box-shadow: none !important;
+}
+
+.fade-in, .fade-in.visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* 숨긴 라벨이 맡던 하위 블록 간격 유지 */
+.bl-section__label[style*="margin-top"] + *,
+.bs-section__label[style*="margin-top"] + *,
+.iw-section__label[style*="margin-top"] + * { margin-top: 64px !important; }
+.proj-overline--ko {
+  text-transform: none !important; letter-spacing: -0.01em !important;
+  font-size: 15px !important; font-weight: 700 !important;
+}
+/* 한글 줄바꿈: 단어 중간 끊김과 외톨이 줄 줄이기 */
+p, li, dd, h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: break-word; }
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
