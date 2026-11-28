@@ -372,6 +372,39 @@
       .np-color-notes { grid-template-columns: 1fr; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .np-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .np-insight::before, .np-insight::after { display: none !important; }
+    .np-insight__label { display: none !important; }
+    .np-insight__txt, .np-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .np-insight__txt em, .np-insight__text em, .np-insight__txt strong, .np-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .np-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .np-outcome, .np-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .np-outcome::before, .np-out::before, .np-outcome::after, .np-out::after { display: none !important; }
+    .np-outcome > *, .np-out > * { grid-column: 2; margin: 0 !important; }
+    .np-outcome .np-outcome__title, .np-out .np-outcome__title, .np-outcome .np-out__h, .np-out .np-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .np-outcome .np-out__lbl, .np-out .np-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .np-outcome .np-outcome__label, .np-out .np-outcome__label { display: none !important; }
+    .np-outcome .np-outcome__desc, .np-out .np-outcome__desc, .np-outcome .np-outcome__body, .np-out .np-outcome__body, .np-outcome .np-out__body, .np-out .np-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .np-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .np-reflection::before, .np-reflection::after { display: none !important; }
+    .np-reflection__inner { max-width: 720px; }
+    .np-reflection__label, .np-reflection__lbl { color: var(--t3) !important; }
+    .np-reflection__quote, .np-reflection__txt, .np-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .np-reflection__quote em, .np-reflection__txt em, .np-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .np-reflection__quote::before, .np-reflection__quote::after, .np-reflection__txt::before, .np-reflection__txt::after { content: none !important; display: none !important; }
+    .np-reflection__body, .np-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .np-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .np-outcome, .np-out { grid-template-columns: 1fr; }
+      .np-outcome .np-outcome__title, .np-out .np-outcome__title, .np-outcome .np-out__h, .np-out .np-out__h { grid-row: auto; }
+      .np-outcome > *, .np-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -478,9 +511,8 @@
 
       <div class="np-insight">
         <p class="np-insight__txt">
-          동네에서 편하게 갈 수 있는<br />
-          공간이 필요했습니다.
-        </p>
+ 동네에서 편하게 갈 수 있는 공간이 필요했습니다.
+ </p>
       </div>
 
       <div class="np-obs">
@@ -720,9 +752,8 @@
     <div class="np">
       <p class="np-reflection__lbl">Design Reflection</p>
       <p class="np-reflection__txt">
-        무겁지 않은 노인 공간을<br />
-        만들고 싶었습니다.
-      </p>
+ 무겁지 않은 노인 공간을 만들고 싶었습니다.
+ </p>
       <p class="np-reflection__note">
         노인 시설은 딱딱한 기관처럼 보이는 경우가 많아서, 밝은 색과 동화 모티브로 가볍고 친근한 인상을 주려고 했습니다.
       </p>

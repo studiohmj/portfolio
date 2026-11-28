@@ -704,6 +704,39 @@
       .cs-h1              { font-size: 28px; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .cs-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .cs-insight::before, .cs-insight::after { display: none !important; }
+    .cs-insight__label { display: none !important; }
+    .cs-insight__txt, .cs-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .cs-insight__txt em, .cs-insight__text em, .cs-insight__txt strong, .cs-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .cs-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .cs-outcome, .cs-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .cs-outcome::before, .cs-out::before, .cs-outcome::after, .cs-out::after { display: none !important; }
+    .cs-outcome > *, .cs-out > * { grid-column: 2; margin: 0 !important; }
+    .cs-outcome .cs-outcome__title, .cs-out .cs-outcome__title, .cs-outcome .cs-out__h, .cs-out .cs-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .cs-outcome .cs-out__lbl, .cs-out .cs-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .cs-outcome .cs-outcome__label, .cs-out .cs-outcome__label { display: none !important; }
+    .cs-outcome .cs-outcome__desc, .cs-out .cs-outcome__desc, .cs-outcome .cs-outcome__body, .cs-out .cs-outcome__body, .cs-outcome .cs-out__body, .cs-out .cs-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .cs-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .cs-reflection::before, .cs-reflection::after { display: none !important; }
+    .cs-reflection__inner { max-width: 720px; }
+    .cs-reflection__label, .cs-reflection__lbl { color: var(--t3) !important; }
+    .cs-reflection__quote, .cs-reflection__txt, .cs-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .cs-reflection__quote em, .cs-reflection__txt em, .cs-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .cs-reflection__quote::before, .cs-reflection__quote::after, .cs-reflection__txt::before, .cs-reflection__txt::after { content: none !important; display: none !important; }
+    .cs-reflection__body, .cs-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .cs-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .cs-outcome, .cs-out { grid-template-columns: 1fr; }
+      .cs-outcome .cs-outcome__title, .cs-out .cs-outcome__title, .cs-outcome .cs-out__h, .cs-out .cs-out__h { grid-row: auto; }
+      .cs-outcome > *, .cs-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -864,9 +897,9 @@
 
           <div class="cs-insight">
             <p class="cs-insight__txt">
-              그래서 경고보다
-              <em>이 동네의 일원</em>이라고 느끼게 하는 데 집중했습니다.
-            </p>
+ 그래서 경고보다
+ <em>이 동네의 일원</em>이라고 느끼게 하는 데 집중했습니다.
+ </p>
           </div>
 
           <p class="cs-body">
@@ -1262,10 +1295,8 @@
 
       <div class="cs-reflection fade-in">
         <p class="cs-reflection__txt">
-          익선동을 지키는 일은<br />
-          주민과 관광객이 <em>함께할 때</em><br />
-          가능합니다.
-        </p>
+ 익선동을 지키는 일은 주민과 관광객이 <em>함께할 때</em> 가능합니다.
+ </p>
         <p class="cs-reflection__attr">청정익선 캠페인 메시지</p>
         <p style="font-family:var(--ik-font);font-size:14px;font-weight:400;line-height:1.8;color:rgba(255,255,255,0.55);margin-top:24px;max-width:560px;">
           이 프로젝트를 하면서 캠페인 디자인은 보기 좋은 것만큼, 사람들이 실제로 참여하고 싶게 만드는 것이 중요하다는 걸 배웠습니다.

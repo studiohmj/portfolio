@@ -246,6 +246,39 @@
     .es-screens--noborder { border-top: none; }
     .es-fgroup { background: var(--es-off); }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .es-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .es-insight::before, .es-insight::after { display: none !important; }
+    .es-insight__label { display: none !important; }
+    .es-insight__txt, .es-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .es-insight__txt em, .es-insight__text em, .es-insight__txt strong, .es-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .es-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .es-outcome, .es-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .es-outcome::before, .es-out::before, .es-outcome::after, .es-out::after { display: none !important; }
+    .es-outcome > *, .es-out > * { grid-column: 2; margin: 0 !important; }
+    .es-outcome .es-outcome__title, .es-out .es-outcome__title, .es-outcome .es-out__h, .es-out .es-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .es-outcome .es-out__lbl, .es-out .es-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .es-outcome .es-outcome__label, .es-out .es-outcome__label { display: none !important; }
+    .es-outcome .es-outcome__desc, .es-out .es-outcome__desc, .es-outcome .es-outcome__body, .es-out .es-outcome__body, .es-outcome .es-out__body, .es-out .es-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .es-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .es-reflection::before, .es-reflection::after { display: none !important; }
+    .es-reflection__inner { max-width: 720px; }
+    .es-reflection__label, .es-reflection__lbl { color: var(--t3) !important; }
+    .es-reflection__quote, .es-reflection__txt, .es-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .es-reflection__quote em, .es-reflection__txt em, .es-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .es-reflection__quote::before, .es-reflection__quote::after, .es-reflection__txt::before, .es-reflection__txt::after { content: none !important; display: none !important; }
+    .es-reflection__body, .es-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .es-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .es-outcome, .es-out { grid-template-columns: 1fr; }
+      .es-outcome .es-outcome__title, .es-out .es-outcome__title, .es-outcome .es-out__h, .es-out .es-out__h { grid-row: auto; }
+      .es-outcome > *, .es-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -543,9 +576,8 @@
     <div class="es">
       <p class="es-reflection__lbl">Design Reflection</p>
       <p class="es-reflection__txt">
-        팀 프로젝트에서<br />
-        <em>맡은 역할</em>
-      </p>
+ 팀 프로젝트에서 <em>맡은 역할</em>
+ </p>
       <p class="es-reflection__note">
         키비주얼과 앱 화면을 디자인하고, 공모전 제출용 30초 영상을 편집했습니다.
       </p>

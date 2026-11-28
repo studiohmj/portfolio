@@ -304,6 +304,39 @@
       .lp-back { margin-bottom: 2rem; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .lp-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .lp-insight::before, .lp-insight::after { display: none !important; }
+    .lp-insight__label { display: none !important; }
+    .lp-insight__txt, .lp-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .lp-insight__txt em, .lp-insight__text em, .lp-insight__txt strong, .lp-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .lp-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .lp-outcome, .lp-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .lp-outcome::before, .lp-out::before, .lp-outcome::after, .lp-out::after { display: none !important; }
+    .lp-outcome > *, .lp-out > * { grid-column: 2; margin: 0 !important; }
+    .lp-outcome .lp-outcome__title, .lp-out .lp-outcome__title, .lp-outcome .lp-out__h, .lp-out .lp-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .lp-outcome .lp-out__lbl, .lp-out .lp-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .lp-outcome .lp-outcome__label, .lp-out .lp-outcome__label { display: none !important; }
+    .lp-outcome .lp-outcome__desc, .lp-out .lp-outcome__desc, .lp-outcome .lp-outcome__body, .lp-out .lp-outcome__body, .lp-outcome .lp-out__body, .lp-out .lp-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .lp-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .lp-reflection::before, .lp-reflection::after { display: none !important; }
+    .lp-reflection__inner { max-width: 720px; }
+    .lp-reflection__label, .lp-reflection__lbl { color: var(--t3) !important; }
+    .lp-reflection__quote, .lp-reflection__txt, .lp-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .lp-reflection__quote em, .lp-reflection__txt em, .lp-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .lp-reflection__quote::before, .lp-reflection__quote::after, .lp-reflection__txt::before, .lp-reflection__txt::after { content: none !important; display: none !important; }
+    .lp-reflection__body, .lp-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .lp-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .lp-outcome, .lp-out { grid-template-columns: 1fr; }
+      .lp-outcome .lp-outcome__title, .lp-out .lp-outcome__title, .lp-outcome .lp-out__h, .lp-out .lp-out__h { grid-row: auto; }
+      .lp-outcome > *, .lp-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -468,9 +501,8 @@
           <div class="lp-insight">
             <div class="lp-insight__label">방향</div>
             <p class="lp-insight__text">
-              점자와 음성 안내를 덧붙이는 장치로 두지 않고,<br/>
-              브랜드 디자인의 일부로 넣었습니다.
-            </p>
+ 점자와 음성 안내를 덧붙이는 장치로 두지 않고, 브랜드 디자인의 일부로 넣었습니다.
+ </p>
           </div>
           <p class="lp-body">
             점자, NFC, 음성 안내가 로고와 패키지, 포스터 디자인 안에 자연스럽게 들어가도록 했습니다.
@@ -651,8 +683,8 @@
           <div class="lp-reflection">
             <div class="lp-reflection__label">Reflection</div>
             <p class="lp-reflection__text">
-              시각장애인을 기준으로 패키지를 다시 설계해 보니, 점자나 음성 안내가 다른 사용자에게도 향을 고르는 데 도움이 된다는 걸 알게 됐습니다.
-            </p>
+ 시각장애인을 기준으로 패키지를 다시 설계해 보니, 점자나 음성 안내가 다른 사용자에게도 향을 고르는 데 도움이 된다는 걸 알게 됐습니다.
+ </p>
           </div>
         </div>
       </div>

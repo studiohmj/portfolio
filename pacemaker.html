@@ -754,6 +754,39 @@
       .pm-h1          { font-size: 28px; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .pm-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .pm-insight::before, .pm-insight::after { display: none !important; }
+    .pm-insight__label { display: none !important; }
+    .pm-insight__txt, .pm-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .pm-insight__txt em, .pm-insight__text em, .pm-insight__txt strong, .pm-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .pm-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .pm-outcome, .pm-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .pm-outcome::before, .pm-out::before, .pm-outcome::after, .pm-out::after { display: none !important; }
+    .pm-outcome > *, .pm-out > * { grid-column: 2; margin: 0 !important; }
+    .pm-outcome .pm-outcome__title, .pm-out .pm-outcome__title, .pm-outcome .pm-out__h, .pm-out .pm-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .pm-outcome .pm-out__lbl, .pm-out .pm-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .pm-outcome .pm-outcome__label, .pm-out .pm-outcome__label { display: none !important; }
+    .pm-outcome .pm-outcome__desc, .pm-out .pm-outcome__desc, .pm-outcome .pm-outcome__body, .pm-out .pm-outcome__body, .pm-outcome .pm-out__body, .pm-out .pm-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .pm-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .pm-reflection::before, .pm-reflection::after { display: none !important; }
+    .pm-reflection__inner { max-width: 720px; }
+    .pm-reflection__label, .pm-reflection__lbl { color: var(--t3) !important; }
+    .pm-reflection__quote, .pm-reflection__txt, .pm-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .pm-reflection__quote em, .pm-reflection__txt em, .pm-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .pm-reflection__quote::before, .pm-reflection__quote::after, .pm-reflection__txt::before, .pm-reflection__txt::after { content: none !important; display: none !important; }
+    .pm-reflection__body, .pm-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .pm-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .pm-outcome, .pm-out { grid-template-columns: 1fr; }
+      .pm-outcome .pm-outcome__title, .pm-out .pm-outcome__title, .pm-outcome .pm-out__h, .pm-out .pm-out__h { grid-row: auto; }
+      .pm-outcome > *, .pm-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -940,9 +973,8 @@
 
           <div class="pm-insight">
             <p class="pm-insight__txt">
-              20대에게 필요한 것은 정보보다<br />
-              <em>진로를 찾는 시간을 당당하게 말할 수 있는 분위기</em>라고 봤습니다.
-            </p>
+ 20대에게 필요한 것은 정보보다 <em>진로를 찾는 시간을 당당하게 말할 수 있는 분위기</em>라고 봤습니다.
+ </p>
           </div>
 
           <p class="pm-body">
@@ -1330,21 +1362,21 @@
 
       <div class="pm-outcomes fade-in">
         <div class="pm-out">
-          <div class="pm-out__h">프레임<br />전환</div>
+          <div class="pm-out__h">프레임 전환</div>
           <div class="pm-out__lbl">탐색을 과정으로 보기</div>
           <p class="pm-out__body">
             기존 서비스가 취업을 목표 지점으로 둔다면, Pacemaker는 진로를 찾는 중인 상태를 자연스러운 출발점으로 둡니다.
           </p>
         </div>
         <div class="pm-out">
-          <div class="pm-out__h">커뮤니티<br />형성</div>
+          <div class="pm-out__h">커뮤니티 형성</div>
           <div class="pm-out__lbl">혼자 하던 고민을 함께</div>
           <p class="pm-out__body">
             JBTI 공유와 팝업 스토어로 비슷한 고민을 하는 사람들이 모일 수 있게 했습니다.
           </p>
         </div>
         <div class="pm-out">
-          <div class="pm-out__h">경험의<br />축적</div>
+          <div class="pm-out__h">경험의 축적</div>
           <div class="pm-out__lbl">공백을 기록으로</div>
           <p class="pm-out__body">
             하루의 경험을 기록하다 보면 아무것도 안 한 것 같던 날에도 진로를 찾고 있었다는 걸 알게 됩니다.
@@ -1354,10 +1386,8 @@
 
       <div class="pm-reflection fade-in">
         <p class="pm-reflection__txt">
-          속도보다<br />
-          방향을 찾는 시간도<br />
-          <em>충분히 의미 있습니다.</em>
-        </p>
+ 속도보다 방향을 찾는 시간도 <em>충분히 의미 있습니다.</em>
+ </p>
         <p class="pm-reflection__attr">Pacemaker 브랜드 메시지</p>
         <p class="pm-reflection__note">
           20대가 이미 하고 있는 경험에 이름을 붙여 주는 것만으로도 진로 고민을 다르게 볼 수 있다는 걸 이 프로젝트에서 배웠습니다.

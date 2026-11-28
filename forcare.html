@@ -368,6 +368,39 @@
       .fc-color-notes { grid-template-columns: 1fr; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .fc-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .fc-insight::before, .fc-insight::after { display: none !important; }
+    .fc-insight__label { display: none !important; }
+    .fc-insight__txt, .fc-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .fc-insight__txt em, .fc-insight__text em, .fc-insight__txt strong, .fc-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .fc-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .fc-outcome, .fc-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .fc-outcome::before, .fc-out::before, .fc-outcome::after, .fc-out::after { display: none !important; }
+    .fc-outcome > *, .fc-out > * { grid-column: 2; margin: 0 !important; }
+    .fc-outcome .fc-outcome__title, .fc-out .fc-outcome__title, .fc-outcome .fc-out__h, .fc-out .fc-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .fc-outcome .fc-out__lbl, .fc-out .fc-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .fc-outcome .fc-outcome__label, .fc-out .fc-outcome__label { display: none !important; }
+    .fc-outcome .fc-outcome__desc, .fc-out .fc-outcome__desc, .fc-outcome .fc-outcome__body, .fc-out .fc-outcome__body, .fc-outcome .fc-out__body, .fc-out .fc-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .fc-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .fc-reflection::before, .fc-reflection::after { display: none !important; }
+    .fc-reflection__inner { max-width: 720px; }
+    .fc-reflection__label, .fc-reflection__lbl { color: var(--t3) !important; }
+    .fc-reflection__quote, .fc-reflection__txt, .fc-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .fc-reflection__quote em, .fc-reflection__txt em, .fc-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .fc-reflection__quote::before, .fc-reflection__quote::after, .fc-reflection__txt::before, .fc-reflection__txt::after { content: none !important; display: none !important; }
+    .fc-reflection__body, .fc-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .fc-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .fc-outcome, .fc-out { grid-template-columns: 1fr; }
+      .fc-outcome .fc-outcome__title, .fc-out .fc-outcome__title, .fc-outcome .fc-out__h, .fc-out .fc-out__h { grid-row: auto; }
+      .fc-outcome > *, .fc-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -474,9 +507,8 @@
 
       <div class="fc-insight">
         <p class="fc-insight__txt">
-          진료 중 대화를 놓치지 않도록<br />
-          돕는 앱을 만들기로 했습니다.
-        </p>
+ 진료 중 대화를 놓치지 않도록 돕는 앱을 만들기로 했습니다.
+ </p>
       </div>
 
       <div class="fc-obs">
@@ -728,9 +760,8 @@
     <div class="fc">
       <p class="fc-reflection__lbl">Design Reflection</p>
       <p class="fc-reflection__txt">
-        기능을 정하는 것보다<br />
-        사용자가 겪는 상황을 이해하는 데 시간이 더 걸렸습니다.
-      </p>
+ 기능을 정하는 것보다 사용자가 겪는 상황을 이해하는 데 시간이 더 걸렸습니다.
+ </p>
       <p class="fc-reflection__note">
         청각장애인이 병원에서 어떤 순간에 막히는지 하나씩 정리하면서, 자막 외에도 진료 기록 다시 보기와 수화 통역이 함께 필요하다는 걸 알게 됐습니다.
       </p>

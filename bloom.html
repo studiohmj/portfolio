@@ -281,6 +281,39 @@
     }
     .footer__back-link:hover { color: var(--primary); }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .bl-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .bl-insight::before, .bl-insight::after { display: none !important; }
+    .bl-insight__label { display: none !important; }
+    .bl-insight__txt, .bl-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .bl-insight__txt em, .bl-insight__text em, .bl-insight__txt strong, .bl-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .bl-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .bl-outcome, .bl-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .bl-outcome::before, .bl-out::before, .bl-outcome::after, .bl-out::after { display: none !important; }
+    .bl-outcome > *, .bl-out > * { grid-column: 2; margin: 0 !important; }
+    .bl-outcome .bl-outcome__title, .bl-out .bl-outcome__title, .bl-outcome .bl-out__h, .bl-out .bl-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .bl-outcome .bl-out__lbl, .bl-out .bl-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .bl-outcome .bl-outcome__label, .bl-out .bl-outcome__label { display: none !important; }
+    .bl-outcome .bl-outcome__desc, .bl-out .bl-outcome__desc, .bl-outcome .bl-outcome__body, .bl-out .bl-outcome__body, .bl-outcome .bl-out__body, .bl-out .bl-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .bl-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .bl-reflection::before, .bl-reflection::after { display: none !important; }
+    .bl-reflection__inner { max-width: 720px; }
+    .bl-reflection__label, .bl-reflection__lbl { color: var(--t3) !important; }
+    .bl-reflection__quote, .bl-reflection__txt, .bl-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .bl-reflection__quote em, .bl-reflection__txt em, .bl-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .bl-reflection__quote::before, .bl-reflection__quote::after, .bl-reflection__txt::before, .bl-reflection__txt::after { content: none !important; display: none !important; }
+    .bl-reflection__body, .bl-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .bl-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .bl-outcome, .bl-out { grid-template-columns: 1fr; }
+      .bl-outcome .bl-outcome__title, .bl-out .bl-outcome__title, .bl-outcome .bl-out__h, .bl-out .bl-out__h { grid-row: auto; }
+      .bl-outcome > *, .bl-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
   <div class="glow" aria-hidden="true"></div>

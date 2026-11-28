@@ -374,6 +374,39 @@
       .hg-color-notes { grid-template-columns: 1fr; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .hg-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .hg-insight::before, .hg-insight::after { display: none !important; }
+    .hg-insight__label { display: none !important; }
+    .hg-insight__txt, .hg-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .hg-insight__txt em, .hg-insight__text em, .hg-insight__txt strong, .hg-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .hg-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .hg-outcome, .hg-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .hg-outcome::before, .hg-out::before, .hg-outcome::after, .hg-out::after { display: none !important; }
+    .hg-outcome > *, .hg-out > * { grid-column: 2; margin: 0 !important; }
+    .hg-outcome .hg-outcome__title, .hg-out .hg-outcome__title, .hg-outcome .hg-out__h, .hg-out .hg-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .hg-outcome .hg-out__lbl, .hg-out .hg-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .hg-outcome .hg-outcome__label, .hg-out .hg-outcome__label { display: none !important; }
+    .hg-outcome .hg-outcome__desc, .hg-out .hg-outcome__desc, .hg-outcome .hg-outcome__body, .hg-out .hg-outcome__body, .hg-outcome .hg-out__body, .hg-out .hg-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .hg-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .hg-reflection::before, .hg-reflection::after { display: none !important; }
+    .hg-reflection__inner { max-width: 720px; }
+    .hg-reflection__label, .hg-reflection__lbl { color: var(--t3) !important; }
+    .hg-reflection__quote, .hg-reflection__txt, .hg-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .hg-reflection__quote em, .hg-reflection__txt em, .hg-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .hg-reflection__quote::before, .hg-reflection__quote::after, .hg-reflection__txt::before, .hg-reflection__txt::after { content: none !important; display: none !important; }
+    .hg-reflection__body, .hg-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .hg-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .hg-outcome, .hg-out { grid-template-columns: 1fr; }
+      .hg-outcome .hg-outcome__title, .hg-out .hg-outcome__title, .hg-outcome .hg-out__h, .hg-out .hg-out__h { grid-row: auto; }
+      .hg-outcome > *, .hg-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -480,9 +513,8 @@
 
       <div class="hg-insight">
         <p class="hg-insight__txt">
-          말로 하기 어려운 감정을<br />
-          그림으로 표현할 수 있습니다.
-        </p>
+ 말로 하기 어려운 감정을 그림으로 표현할 수 있습니다.
+ </p>
       </div>
 
       <div class="hg-obs">
@@ -728,9 +760,8 @@
     <div class="hg">
       <p class="hg-reflection__lbl">Design Reflection</p>
       <p class="hg-reflection__txt">
-        어르신이 보기 편한 디자인을<br />
-        고민한 프로젝트였습니다.
-      </p>
+ 어르신이 보기 편한 디자인을 고민한 프로젝트였습니다.
+ </p>
       <p class="hg-reflection__note">
         글자 크기, 색 대비, 따뜻한 인상 사이에서 균형을 맞추는 연습이 됐습니다.
       </p>

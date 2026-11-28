@@ -676,6 +676,39 @@
       .yh-color-notes { grid-template-columns: 1fr; }
     }
   </style>
+
+  <style>
+    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
+    .yh-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    .yh-insight::before, .yh-insight::after { display: none !important; }
+    .yh-insight__label { display: none !important; }
+    .yh-insight__txt, .yh-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .yh-insight__txt em, .yh-insight__text em, .yh-insight__txt strong, .yh-insight__text strong { font-style: normal !important; color: inherit !important; }
+
+    .yh-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
+    .yh-outcome, .yh-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
+    .yh-outcome::before, .yh-out::before, .yh-outcome::after, .yh-out::after { display: none !important; }
+    .yh-outcome > *, .yh-out > * { grid-column: 2; margin: 0 !important; }
+    .yh-outcome .yh-outcome__title, .yh-out .yh-outcome__title, .yh-outcome .yh-out__h, .yh-out .yh-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
+    .yh-outcome .yh-out__lbl, .yh-out .yh-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
+    .yh-outcome .yh-outcome__label, .yh-out .yh-outcome__label { display: none !important; }
+    .yh-outcome .yh-outcome__desc, .yh-out .yh-outcome__desc, .yh-outcome .yh-outcome__body, .yh-out .yh-outcome__body, .yh-outcome .yh-out__body, .yh-out .yh-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
+
+    .yh-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+    .yh-reflection::before, .yh-reflection::after { display: none !important; }
+    .yh-reflection__inner { max-width: 720px; }
+    .yh-reflection__label, .yh-reflection__lbl { color: var(--t3) !important; }
+    .yh-reflection__quote, .yh-reflection__txt, .yh-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
+    .yh-reflection__quote em, .yh-reflection__txt em, .yh-reflection__text em { font-style: normal !important; color: inherit !important; }
+    .yh-reflection__quote::before, .yh-reflection__quote::after, .yh-reflection__txt::before, .yh-reflection__txt::after { content: none !important; display: none !important; }
+    .yh-reflection__body, .yh-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
+    .yh-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
+    @media (max-width: 760px) {
+      .yh-outcome, .yh-out { grid-template-columns: 1fr; }
+      .yh-outcome .yh-outcome__title, .yh-out .yh-outcome__title, .yh-outcome .yh-out__h, .yh-out .yh-out__h { grid-row: auto; }
+      .yh-outcome > *, .yh-out > * { grid-column: 1; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1068,21 +1101,21 @@
 
       <div class="yh-outcomes fade-in">
         <div class="yh-out">
-          <div class="yh-out__h">첫 기획<br />전시</div>
+          <div class="yh-out__h">첫 기획 전시</div>
           <div class="yh-out__lbl">명과 암, Light and Dark</div>
           <p class="yh-out__body">
             이응근 작가의 개인전으로, Yellow House의 첫 기획 전시입니다.
           </p>
         </div>
         <div class="yh-out">
-          <div class="yh-out__h">전시<br />접점</div>
+          <div class="yh-out__h">전시 접점</div>
           <div class="yh-out__lbl">포스터, 브로셔, 굿즈, 사인물, 패키지, 컵 슬리브</div>
           <p class="yh-out__body">
             공간 사인물부터 컵 슬리브까지 같은 디자인 규칙을 적용했습니다.
           </p>
         </div>
         <div class="yh-out">
-          <div class="yh-out__h">경험의<br />흐름</div>
+          <div class="yh-out__h">경험의 흐름</div>
           <div class="yh-out__lbl">공간 진입부터 퇴장까지</div>
           <p class="yh-out__body">
             들어올 때부터 커피를 들고 나갈 때까지 곳곳에서 전시를 만날 수 있습니다.
@@ -1092,10 +1125,8 @@
 
       <div class="yh-reflection fade-in">
         <p class="yh-reflection__txt">
-          전시를 보러 따로 가지 않아도<br />
-          커피 한 잔과 함께<br />
-          <em>작품을 만날 수 있는 곳."</em>
-        </p>
+ 전시를 보러 따로 가지 않아도 커피 한 잔과 함께 <em>작품을 만날 수 있는 곳.</em>
+ </p>
         <p class="yh-reflection__attr">Yellow House 브랜드 메시지</p>
         <p class="yh-reflection__note">
           로고뿐 아니라 공간에서 쓰이는 작은 물건까지 함께 디자인하면서, 브랜드는 공간의 경험 전체를 만드는 일이라는 걸 배웠습니다.
