@@ -2140,3 +2140,8 @@ html.theme-transitioning *::after {
 p, li, dd, h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: break-word; }
 p, li, dd { text-wrap: pretty; }
 h1, h2, h3, h4 { text-wrap: balance; }
+/* 휴대폰에서 상세 페이지 상단 정보 줄이 화면 밖으로 넘치지 않게 */
+@media (max-width: 640px) {
+  .iw-hero__dl { display: grid !important; grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .iw-hero__dl > div { border-right: none !important; margin-right: 0 !important; padding-right: 0 !important; }
+}
