@@ -1,1370 +1,421 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>청정익선 | Jang Hoon Min</title>
-  <meta name="description" content="청정익선 | 익선동 환경 보호 캠페인 브랜드 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: 청정익선
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --ik-blue:    #1A2E79;
-      --ik-blue-05: rgba(26,46,121,0.05);
-      --ik-blue-10: rgba(26,46,121,0.10);
-      --ik-off:     #F5F6FA;
-      --ik-t1:      #0A0E1A;
-      --ik-t2:      #3D4255;
-      --ik-t3:      #8D92A6;
-      --ik-border:  #E2E5EE;
-      --ik-pad:     80px;
-      --ik-gap:     24px;
-      --ik-sec:     80px;
-      --ik-blk:     40px;
-      --ik-el:      16px;
-      --ik-font:    'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --ik-t1:      #FFFFFF;
-      --ik-t2:      #D6E8F5;
-      --ik-t3:      rgba(255, 255, 255, 0.6);
-      --ik-border:  rgba(255, 255, 255, 0.1);
-      --ik-off:     #0C1527;
-      --ik-blue:    #7BADEE;
-      --ik-blue-05: rgba(90, 140, 230, 0.08);
-      --ik-blue-10: rgba(90, 140, 230, 0.14);
-    }
-    html.dark-mode .cs-imgblk__bar { background: var(--ik-off); }
-    html.dark-mode .cs-feat        { background: var(--ik-off); }
-    html.dark-mode .cs-out         { background: var(--ik-off); }
-
-    /* ── Wrapper & Grid ─────────────────────────── */
-    .cs {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--ik-pad);
-      padding-right: var(--ik-pad);
-    }
-    .cs-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--ik-gap);
-    }
-    .cs-aside { grid-column: 1 / span 3; }
-    .cs-main  { grid-column: 4 / span 9; }
-
-    /* ── Section ────────────────────────────────── */
-    .cs-sec {
-      padding-top: var(--ik-sec);
-      padding-bottom: var(--ik-sec);
-      border-top: 1px solid var(--ik-border);
-    }
-    .cs-sec--off { background: var(--ik-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .cs-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      margin-bottom: var(--ik-blk);
-    }
-    .cs-lbl__bar {
-      width: 20px;
-      height: 1px;
-      background: var(--ik-blue);
-      flex-shrink: 0;
-    }
-
-    /* ── Type scale ─────────────────────────────── */
-    .cs-h1 {
-      font-family: var(--ik-font);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      color: var(--ik-t1);
-    }
-    .cs-h2 {
-      font-family: var(--ik-font);
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-      color: var(--ik-t1);
-    }
-    .cs-lead {
-      font-family: var(--ik-font);
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.65;
-      letter-spacing: -0.015em;
-      color: var(--ik-t1);
-    }
-    .cs-body {
-      font-family: var(--ik-font);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.85;
-      color: var(--ik-t2);
-    }
-    .cs-body + .cs-body { margin-top: var(--ik-el); }
-    .cs-body strong { font-weight: 600; color: var(--ik-t1); }
-    .cs-body em     { font-style: normal; color: var(--ik-blue); font-weight: 600; }
-    .cs-cap {
-      font-family: var(--ik-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--ik-t3);
-    }
-
-    /* ── Spacing helpers ────────────────────────── */
-    .mt-sec { margin-top: var(--ik-sec); }
-    .mt-blk { margin-top: var(--ik-blk); }
-    .mt-el  { margin-top: var(--ik-el); }
-    .mt-12  { margin-top: 12px; }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .cs-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--ik-sec);
-      border-bottom: 1px solid var(--ik-border);
-    }
-    .cs-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--ik-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      text-decoration: none;
-      margin-bottom: var(--ik-blk);
-      transition: color 0.2s;
-    }
-    .cs-back:hover { color: var(--ik-blue); }
-    .cs-hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--ik-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      margin-bottom: 32px;
-    }
-    .cs-hero__eyebrow-rule {
-      width: 18px;
-      height: 1px;
-      background: var(--ik-blue);
-    }
-    .cs-hero__eyebrow-yr { color: var(--ik-t3); }
-    .cs-hero__title {
-      font-family: var(--ik-font);
-      font-size: clamp(60px, 9vw, 104px);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 0.92;
-      color: var(--ik-blue);
-      margin-bottom: 28px;
-    }
-    .cs-hero__sub {
-      font-family: var(--ik-font);
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--ik-t2);
-      max-width: 520px;
-    }
-    /* meta strip */
-    .cs-meta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--ik-border);
-      margin-top: var(--ik-blk);
-    }
-    .cs-meta__item { padding: 20px 0; }
-    .cs-meta__item + .cs-meta__item {
-      padding-left: 24px;
-      border-left: 1px solid var(--ik-border);
-    }
-    .cs-meta__dt {
-      font-family: var(--ik-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      margin-bottom: 8px;
-    }
-    .cs-meta__dd {
-      font-family: var(--ik-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--ik-t1);
-    }
-
-    /* ════════════════════════════════════════════
-       COVER & IMAGE BLOCKS
-    ════════════════════════════════════════════ */
-    .cs-cover { width: 100%; line-height: 0; background: var(--ik-off); }
-    .cs-cover img { display: block; width: 100%; height: auto; }
-
-    .cs-imgblk { background: var(--ik-off); }
-    .cs-imgblk__bar {
-      background: #fff;
-      border-top: 1px solid var(--ik-border);
-      border-bottom: 1px solid var(--ik-border);
-    }
-    .cs-imgblk__inner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-top: 14px;
-      padding-bottom: 14px;
-    }
-    .cs-imgblk__name {
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      white-space: nowrap;
-    }
-    .cs-imgblk__rule { flex: 1; height: 1px; background: var(--ik-border); }
-    .cs-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       STAT
-    ════════════════════════════════════════════ */
-    .cs-stat {
-      border-top: 1px solid rgba(128,128,128,0.25);
-      padding-top: 20px;
-    }
-    .cs-stat__n {
-      display: block;
-      font-family: var(--ik-font);
-      font-size: 56px;
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 1;
-      color: var(--ik-blue);
-      margin-bottom: 12px;
-    }
-    .cs-stat__n sup { font-size: 0.38em; vertical-align: super; font-weight: 700; }
-    .cs-stat__txt {
-      font-family: var(--ik-font);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.6;
-      color: var(--ik-t3);
-    }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .cs-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--ik-blue-05);
-      margin-top: var(--ik-blk);
-      margin-bottom: var(--ik-blk);
-    }
-    .cs-insight__txt {
-      font-family: var(--ik-font);
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: var(--ik-t1);
-    }
-    .cs-insight__txt em { font-style: normal; color: var(--ik-blue); }
-
-    /* ════════════════════════════════════════════
-       DECISION LIST (Solution)
-    ════════════════════════════════════════════ */
-    .cs-decisions { margin-top: var(--ik-blk); }
-    .cs-dec {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--ik-border);
-      align-items: start;
-    }
-    .cs-dec:first-child { border-top: 1px solid var(--ik-border); }
-    .cs-dec__n {
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--ik-blue);
-      padding-top: 3px;
-    }
-    .cs-dec__title {
-      font-family: var(--ik-font);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ik-t1);
-      margin-bottom: 10px;
-    }
-    .cs-dec__body {
-      font-family: var(--ik-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--ik-t2);
-    }
-    .cs-dec__why {
-      margin-top: 12px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-family: var(--ik-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.65;
-      color: var(--ik-t3);
-    }
-    .cs-dec__why-tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    /* ════════════════════════════════════════════
-       EXPERIENCE FEATURES
-    ════════════════════════════════════════════ */
-    .cs-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--ik-border);
-      border: 1px solid var(--ik-border);
-      margin-top: var(--ik-blk);
-    }
-    .cs-feat {
-      background: #fff;
-      padding: 40px 32px;
-    }
-    .cs-feat--off { background: var(--ik-off); }
-    .cs-feat__n {
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      margin-bottom: 20px;
-    }
-    .cs-feat__title {
-      font-family: var(--ik-font);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ik-t1);
-      margin-bottom: 12px;
-    }
-    .cs-feat__body {
-      font-family: var(--ik-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--ik-t2);
-    }
-    .cs-feat__why {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--ik-border);
-      font-family: var(--ik-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.65;
-      color: var(--ik-t3);
-    }
-    .cs-feat__why-tag {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      margin-bottom: 6px;
-    }
-
-    /* ════════════════════════════════════════════
-       VISUAL SYSTEM — COLOR
-    ════════════════════════════════════════════ */
-    .cs-swatches {
-      display: flex;
-      gap: 1px;
-      background: var(--ik-border);
-      border: 1px solid var(--ik-border);
-      margin-top: var(--ik-blk);
-    }
-    .cs-sw {
-      flex: 1;
-      min-height: 128px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .cs-sw--blue  { background: #1A2E79; flex: 2; }
-    .cs-sw--cream { background: #F5EDD8; }
-    .cs-sw--brown { background: #7A5C42; }
-    .cs-sw--teal  { background: #3D7874; }
-    .cs-sw--white { background: #FFFFFF; border: 1px solid var(--ik-border); }
-    .cs-sw__name {
-      font-family: var(--ik-font);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .cs-sw--blue .cs-sw__name  { color: rgba(255,255,255,0.9); }
-    .cs-sw--brown .cs-sw__name { color: rgba(255,255,255,0.9); }
-    .cs-sw--teal .cs-sw__name  { color: rgba(255,255,255,0.9); }
-    .cs-sw--cream .cs-sw__name,
-    .cs-sw--white .cs-sw__name { color: var(--ik-t1); }
-    .cs-sw__hex {
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-top: 4px;
-    }
-    .cs-sw--blue .cs-sw__hex  { color: rgba(255,255,255,0.5); }
-    .cs-sw--brown .cs-sw__hex { color: rgba(255,255,255,0.5); }
-    .cs-sw--teal .cs-sw__hex  { color: rgba(255,255,255,0.5); }
-    .cs-sw--cream .cs-sw__hex,
-    .cs-sw--white .cs-sw__hex { color: var(--ik-t3); }
-
-    .cs-color-notes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 24px;
-    }
-    .cs-color-note {
-      padding: 24px;
-      background: var(--ik-off);
-      border: 1px solid var(--ik-border);
-    }
-    .cs-color-note__lbl {
-      font-family: var(--ik-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ik-blue);
-      margin-bottom: 10px;
-    }
-    .cs-color-note__txt {
-      font-family: var(--ik-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--ik-t2);
-    }
-
-    /* type specimen */
-    .cs-type-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: var(--ik-blk);
-      border-top: 1px solid var(--ik-border);
-      padding-top: var(--ik-blk);
-    }
-    .cs-type-item {}
-    .cs-type-item__lbl {
-      font-family: var(--ik-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      margin-bottom: 14px;
-    }
-    .cs-type-item__sample {
-      font-family: var(--ik-font);
-      color: var(--ik-t1);
-      margin-bottom: 12px;
-    }
-
-    /* ════════════════════════════════════════════
-       OUTCOME
-    ════════════════════════════════════════════ */
-    .cs-outcomes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--ik-border);
-      border: 1px solid var(--ik-border);
-      margin-top: var(--ik-blk);
-    }
-    .cs-out {
-      background: #fff;
-      padding: 40px 32px;
-    }
-    .cs-out__bar {
-      width: 32px;
-      height: 2px;
-      background: var(--ik-blue);
-      margin-bottom: 28px;
-    }
-    .cs-out__h {
-      font-family: var(--ik-font);
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--ik-blue);
-      margin-bottom: 8px;
-      line-height: 1;
-    }
-    .cs-out__lbl {
-      font-family: var(--ik-font);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ik-t1);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .cs-out__body {
-      font-family: var(--ik-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--ik-t2);
-    }
-
-    /* reflection block */
-    .cs-reflection {
-      background: var(--ik-blue);
-      padding: 64px;
-      margin-top: var(--ik-blk);
-    }
-    .cs-reflection__txt {
-      font-family: var(--ik-font);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: rgba(255,255,255,0.88);
-      max-width: 600px;
-    }
-    .cs-reflection__txt em {
-      font-style: normal;
-      color: #fff;
-      font-weight: 800;
-    }
-    .cs-reflection__attr {
-      margin-top: 36px;
-      font-family: var(--ik-font);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .cs-credits {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--ik-border);
-    }
-    .cs-cred { padding: 24px 0; }
-    .cs-cred + .cs-cred {
-      padding-left: 24px;
-      border-left: 1px solid var(--ik-border);
-    }
-    .cs-cred__dt {
-      font-family: var(--ik-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      margin-bottom: 8px;
-    }
-    .cs-cred__dd {
-      font-family: var(--ik-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--ik-t1);
-    }
-    .cs-next {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-top: 56px;
-      border-top: 1px solid var(--ik-border);
-      padding-top: 28px;
-    }
-    .cs-next__lbl {
-      font-family: var(--ik-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ik-t3);
-      margin-bottom: 12px;
-    }
-    .cs-next__link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--ik-font);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .cs-next__link--prev {
-      font-size: 20px;
-      color: var(--ik-t3);
-    }
-    .cs-next__link--prev:hover { color: var(--ik-t1); }
-    .cs-next__link--next {
-      font-size: 32px;
-      color: var(--ik-t1);
-    }
-    .cs-next__link--next:hover { color: var(--ik-blue); }
-    .cs-next__arrow { transition: transform 0.2s; }
-    .cs-next__link--next:hover .cs-next__arrow { transform: translateX(6px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --ik-pad: 48px; }
-      .cs-features       { grid-template-columns: 1fr; }
-      .cs-outcomes       { grid-template-columns: 1fr 1fr; }
-      .cs-color-notes    { grid-template-columns: 1fr; }
-      .cs-type-row       { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root {
-        --ik-pad: 24px;
-        --ik-sec: 56px;
-        --ik-blk: 32px;
-      }
-      .cs-aside, .cs-main { grid-column: 1 / -1; }
-      .cs-aside           { margin-bottom: 0; }
-      .cs-hero__title     { font-size: clamp(48px, 15vw, 80px); }
-      .cs-meta            { grid-template-columns: 1fr 1fr; }
-      .cs-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .cs-outcomes        { grid-template-columns: 1fr; }
-      .cs-credits         { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ik-border); }
-      .cs-cred            { padding: 18px; }
-      .cs-cred + .cs-cred { border-left: none; }
-      .cs-reflection      { padding: 40px 24px; }
-      .cs-reflection__txt { font-size: 18px; }
-      .cs-swatches        { flex-direction: column; }
-      .cs-sw              { min-height: 80px; }
-      .cs-next__link--next { font-size: 22px; }
-      .cs-type-row        { grid-template-columns: 1fr; }
-      .cs-insight         { padding: 20px 24px; }
-      .cs-insight__txt    { font-size: 17px; }
-      .cs-h1              { font-size: 28px; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .cs-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .cs-insight::before, .cs-insight::after { display: none !important; }
-    .cs-insight__label { display: none !important; }
-    .cs-insight__txt, .cs-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .cs-insight__txt em, .cs-insight__text em, .cs-insight__txt strong, .cs-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .cs-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .cs-outcome, .cs-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .cs-outcome::before, .cs-out::before, .cs-outcome::after, .cs-out::after { display: none !important; }
-    .cs-outcome > *, .cs-out > * { grid-column: 2; margin: 0 !important; }
-    .cs-outcome .cs-outcome__title, .cs-out .cs-outcome__title, .cs-outcome .cs-out__h, .cs-out .cs-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .cs-outcome .cs-out__lbl, .cs-out .cs-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .cs-outcome .cs-outcome__label, .cs-out .cs-outcome__label { display: none !important; }
-    .cs-outcome .cs-outcome__desc, .cs-out .cs-outcome__desc, .cs-outcome .cs-outcome__body, .cs-out .cs-outcome__body, .cs-outcome .cs-out__body, .cs-out .cs-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .cs-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .cs-reflection::before, .cs-reflection::after { display: none !important; }
-    .cs-reflection__inner { max-width: 720px; }
-    .cs-reflection__label, .cs-reflection__lbl { color: var(--t3) !important; }
-    .cs-reflection__quote, .cs-reflection__txt, .cs-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .cs-reflection__quote em, .cs-reflection__txt em, .cs-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .cs-reflection__quote::before, .cs-reflection__quote::after, .cs-reflection__txt::before, .cs-reflection__txt::after { content: none !important; display: none !important; }
-    .cs-reflection__body, .cs-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .cs-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .cs-outcome, .cs-out { grid-template-columns: 1fr; }
-      .cs-outcome .cs-outcome__title, .cs-out .cs-outcome__title, .cs-outcome .cs-out__h, .cs-out .cs-out__h { grid-row: auto; }
-      .cs-outcome > *, .cs-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="leporem.html" class="proj-pager__link">← Leporem</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="vogrodi.html" class="proj-pager__link">Vogrodi →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"   class="mobile-link">About</a></li>
-      <li><a href="profile.html"       class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"    class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards"  class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="cs-hero">
-    <div class="cs">
-
-      <a href="index.html#work" class="cs-back fade-in">← All Work</a>
-
-      <div class="cs-hero__eyebrow fade-in">
-        <span>Branding Design</span>
-        <span class="cs-hero__eyebrow-yr">2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>청정익선, Jang Hoon Min</title>
+    <meta name="description" content="익선동 한옥마을 환경 보호 캠페인의 브랜드 아이덴티티입니다. 한옥의 지붕선과 목구조를 단순하게 정리해 캠페인 디자인에 옮겼습니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="청정익선, Jang Hoon Min">
+    <meta property="og:description" content="익선동 한옥마을 환경 보호 캠페인의 브랜드 아이덴티티입니다. 한옥의 지붕선과 목구조를 단순하게 정리해 캠페인 디자인에 옮겼습니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-ikseondong.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#1A2E79;--kd:#8493CC" data-page="ikseondong">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
 
-      <h1 class="cs-hero__title fade-in">청정익선</h1>
-
-      <p class="cs-hero__sub fade-in">
-        익선동 한옥마을 환경 보호 캠페인의 브랜드 아이덴티티입니다.<br />
-        <span style="font-size:15px;color:var(--ik-t3);">한옥의 지붕선과 목구조를 단순하게 정리해 캠페인 디자인에 옮겼습니다.</span>
-      </p>
-
-      <div class="cs-meta fade-in">
-        <div class="cs-meta__item">
-          <div class="cs-meta__dt">Role</div>
-          <div class="cs-meta__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="cs-meta__item">
-          <div class="cs-meta__dt">Type</div>
-          <div class="cs-meta__dd">Academic Project<br />Branding</div>
-        </div>
-        <div class="cs-meta__item">
-          <div class="cs-meta__dt">Scope</div>
-          <div class="cs-meta__dd">Logo, Campaign<br />Collateral, System</div>
-        </div>
-        <div class="cs-meta__item">
-          <div class="cs-meta__dt">Year</div>
-          <div class="cs-meta__dd">2024</div>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="cs-cover fade-in">
-    <img src="메인 이미지/2. 청정익선/청정익선 1p-100.webp"
-         alt="청정익선 브랜드 커버" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       01 — BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Background</span>
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:-0.4px">청정익선</h1>
+            <p>익선동 한옥마을 환경 보호 캠페인의 브랜드 아이덴티티입니다. 한옥의 지붕선과 목구조를 단순하게 정리해 캠페인 디자인에 옮겼습니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-ikseondong.webp" aria-label="청정익선 크게 보기"><img src="img/thumb-ikseondong.webp" alt="청정익선" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            익선동에<br />캠페인이 필요한 이유
-          </h2>
-          <p class="cs-lead mt-blk">
-            익선동은 1920~30년대에 지어진 도시형 한옥이 모여 있는 동네입니다.
-          </p>
-          <p class="cs-body mt-el">
-            2010년대 후반 SNS에서 알려지면서 카페와 상점이 골목을 채웠고, 주말이면 좁은 한옥 길이 관광객으로 붐빕니다. 그만큼 <strong>주민이 사는 동네로서의 익선동</strong>은 쓰레기와 소음 문제를 겪고 있습니다.
-          </p>
-          <p class="cs-body mt-el">
-            관광객은 사진을 찍고 지나가고, 주민은 그 뒤를 치우는 상황이 반복되지만
-            <strong>둘을 함께 묶는 환경 캠페인은 없었습니다.</strong>
-          </p>
-          <p class="cs-body mt-el">
-            청정익선은 경고문 대신
-            <em>관광객과 주민이 함께 참여할 수 있는</em> 캠페인 브랜드를 만드는 것을 목표로 했습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       02 — PROBLEM
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec cs-sec--off">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Problem</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            기존 안내판이<br />잘 보이지 않았던 이유
-          </h2>
-          <p class="cs-lead mt-blk">
-            문제를 세 가지로 나눠 봤습니다.
-          </p>
-          <p class="cs-body mt-el">
-            <strong>관광객:</strong> 관광객에게 익선동은 잠깐 들르는 곳이라 동네를 깨끗하게 지켜야 한다는 생각이 들기 어렵습니다. 자신이 이 동네의 <em>일원</em>이라고 느끼지 않기 때문입니다.
-          </p>
-          <p class="cs-body mt-el">
-            <strong>주민:</strong> 주민들은 이미 골목을 청소하고 있지만 각자 따로 하고 있어서 눈에 잘 띄지 않습니다. 함께 하는 활동으로 묶어 줄 이름과 상징이 필요했습니다.
-          </p>
-          <p class="cs-body mt-el">
-            <strong>기존 안내판:</strong> 기존 안내판은 어느 지역에나 쓰는 일반적인 공공 디자인이라 한옥 골목과 어울리지 않고 눈길을 끌지 못했습니다.
-          </p>
-
-          <div class="cs-insight">
-            <p class="cs-insight__txt">
- 그래서 경고보다
- <em>이 동네의 일원</em>이라고 느끼게 하는 데 집중했습니다.
- </p>
-          </div>
-
-          <p class="cs-body">
-            정리한 질문은 이렇습니다.<br />
-            <strong>관광객과 주민이 모두 "우리 동네"라고 느끼게 하려면 캠페인을 어떻게 디자인해야 할까?</strong>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Identity System Image -->
-  <div class="cs-imgblk fade-in">
-    <div class="cs-imgblk__bar">
-      <div class="cs cs-imgblk__inner">
-        <span class="cs-imgblk__name">Identity System</span>
-      </div>
-    </div>
-    <div class="cs">
-      <img src="메인 이미지/2. 청정익선/청정익선 2p-100.webp"
-           alt="청정익선 아이덴티티 시스템" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       03 — INSIGHT
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Insight</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            한옥에서<br />디자인 요소를 가져오기
-          </h2>
-          <p class="cs-lead mt-blk">
-            동네와 어울리는 캠페인을 만들기 위해 한옥에서 형태를 가져왔습니다.
-          </p>
-          <p class="cs-body mt-el">
-            기와 지붕선의 곡선, 목구조의 가로세로 격자, 좁고 길게 이어지는 골목을 기본 요소로 삼았습니다. 모두 익선동에서 볼 수 있는 <strong>한옥의 형태</strong>입니다.
-          </p>
-          <p class="cs-body mt-el">
-            이 형태를 디자인에 쓰면 캠페인이 동네에 원래 있던 것처럼
-            <em>자연스럽게</em>보일 거라고 생각했습니다.
-          </p>
-          <p class="cs-body mt-el">
-            캠페인의 세 가지 목표는 山(지키기), 水(깨끗하게 하기), 人(함께 하기)으로 정리하고 하나의 심볼에 담았습니다.
-          </p>
-          <p class="cs-body mt-el">
-            디자인 방향은
-            <strong>Urban Hanok Minimal</strong>입니다. 한옥의 구조를 단순한 선과 격자로 정리했습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       04 — SOLUTION
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec cs-sec--off">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Solution</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            로고부터<br />적용물까지
-          </h2>
-          <p class="cs-body mt-blk">
-            각 디자인 요소는 한옥의 형태와 캠페인 목표를 기준으로 정했습니다. 특히 <em>골목에서 눈에 잘 띄는지</em>를 중요하게 봤습니다.
-          </p>
-
-          <div class="cs-decisions">
-
-            <div class="cs-dec">
-              <div>
-                <div class="cs-dec__title">山, 水, 人을 담은 로고 심볼</div>
-                <p class="cs-dec__body">
-                  위쪽 산 모양은 동네를 지키는 것을, 가운데 곡선은 물과 해가 깨끗하게 하는 흐름을, 아래쪽 세로선 5개는 함께 참여하는 이웃을 나타냅니다.
-                </p>
-                <p class="cs-dec__why">
-                  <span class="cs-dec__why-tag">이유</span>
-                  세 가지 목표가 따로 있지 않고 함께 움직인다는 뜻을 담으려고 하나의 심볼로 합쳤습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="cs-dec">
-              <div>
-                <div class="cs-dec__title">기와선을 살린 로고타입</div>
-                <p class="cs-dec__body">
-                  '청정익선' 글자의 획 끝을 기와 끝처럼 살짝 들어 올렸습니다.
-                </p>
-                <p class="cs-dec__why">
-                  <span class="cs-dec__why-tag">이유</span>
-                  글자는 심볼보다 더 많은 곳에 쓰이기 때문에, 글자에도 한옥의 특징을 넣어 어디에 쓰여도 같은 인상을 주도록 했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="cs-dec">
-              <div>
-                <div class="cs-dec__title">주 색상 Deep Blue #1A2E79</div>
-                <p class="cs-dec__body">
-                  청화백자의 코발트 블루와 기와의 짙은 남색을 참고했습니다. 환경 캠페인에 흔히 쓰는 초록 대신 파랑을 골랐습니다.
-                </p>
-                <p class="cs-dec__why">
-                  <span class="cs-dec__why-tag">이유</span>
-                  이 캠페인은 자연보다 한옥 동네를 지키는 데 초점을 두고 있어서, 역사와 깊이가 느껴지는 파랑이 더 맞다고 판단했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="cs-dec">
-              <div>
-                <div class="cs-dec__title">한옥 목구조를 따른 레이아웃</div>
-                <p class="cs-dec__body">
-                  모든 적용물의 레이아웃은 한옥 목구조의 가로세로 격자를 바탕으로 짰습니다.
-                </p>
-                <p class="cs-dec__why">
-                  <span class="cs-dec__why-tag">이유</span>
-                  크기와 소재가 다른 적용물에서도 같은 인상을 주기 위해서입니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Visual Identity Image -->
-  <div class="cs-imgblk fade-in">
-    <div class="cs-imgblk__bar">
-      <div class="cs cs-imgblk__inner">
-        <span class="cs-imgblk__name">Visual Identity Design</span>
-      </div>
-    </div>
-    <div class="cs">
-      <img src="메인 이미지/2. 청정익선/청정익선 3p-100.webp"
-           alt="청정익선 비주얼 아이덴티티" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       05 — EXPERIENCE
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Experience</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            골목에서<br />만나는 세 가지 적용물
-          </h2>
-          <p class="cs-body mt-blk">
-            관광객이 골목에 들어설 때, 주민이 매일 지나갈 때, 참여하고 싶은 사람이 QR을 찍을 때를 나눠서 적용물을 만들었습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="cs-features fade-in">
-        <div class="cs-feat">
-          <div class="cs-feat__n">Object</div>
-          <div class="cs-feat__title">환경 용기 아이덴티티</div>
-          <p class="cs-feat__body">
-            쓰레기통과 분리수거함에 아이덴티티를 적용했습니다. 골목에서 가장 자주 마주치는 물건이기 때문입니다. 로고를 붙이는 데서 그치지 않고 형태에도 한옥의 선을 넣었습니다.
-          </p>
-          <div class="cs-feat__why">
-            <span class="cs-feat__why-tag">이유</span>
-            간판이 많은 익선동 골목에서는 글자로 된 현수막이 눈에 잘 들어오지 않아, 형태로 캠페인을 알아보게 했습니다.
-          </div>
-        </div>
-        <div class="cs-feat cs-feat--off">
-          <div class="cs-feat__n">Community</div>
-          <div class="cs-feat__title">정기 청소 캠페인</div>
-          <p class="cs-feat__body">
-            주민과 상인이 함께하는 월 1회 청소 캠페인을 기획하고, 캠페인 키트, 참여 배지, 에코백을 디자인했습니다.
-          </p>
-          <div class="cs-feat__why">
-            <span class="cs-feat__why-tag">이유</span>
-            참여한 사람이 기념으로 간직할 수 있는 물건이 있으면 다음에도 다시 참여하고 싶어질 거라고 생각했습니다.
-          </div>
-        </div>
-        <div class="cs-feat">
-          <div class="cs-feat__n">Digital</div>
-          <div class="cs-feat__title">QR 참여</div>
-          <p class="cs-feat__body">
-            쓰레기통과 벽면의 QR 코드를 찍으면 온라인 참여 페이지로 연결되고, 참여 기록이 동네 지도에 표시됩니다.
-          </p>
-          <div class="cs-feat__why">
-            <span class="cs-feat__why-tag">이유</span>
-            오프라인 캠페인은 그날로 끝나기 쉬워서, 참여 기록이 쌓이는 온라인 채널을 함께 만들었습니다.
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       06 — VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec cs-sec--off">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Visual System</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            익선동에서 가져온<br />색, 형태, 타이포그래피
-          </h2>
-          <p class="cs-body mt-blk">
-            색과 형태, 글자는 모두 익선동의 한옥과 골목을 참고해 정했습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Color swatches -->
-      <div class="cs-swatches mt-blk fade-in">
-        <div class="cs-sw cs-sw--blue">
-          <span class="cs-sw__name">Deep Blue</span>
-          <span class="cs-sw__hex">#1A2E79</span>
-        </div>
-        <div class="cs-sw cs-sw--cream">
-          <span class="cs-sw__name">Hanok Cream</span>
-          <span class="cs-sw__hex">#F5EDD8</span>
-        </div>
-        <div class="cs-sw cs-sw--brown">
-          <span class="cs-sw__name">Wood Brown</span>
-          <span class="cs-sw__hex">#7A5C42</span>
-        </div>
-        <div class="cs-sw cs-sw--teal">
-          <span class="cs-sw__name">Natural Teal</span>
-          <span class="cs-sw__hex">#3D7874</span>
-        </div>
-        <div class="cs-sw cs-sw--white">
-          <span class="cs-sw__name">White</span>
-          <span class="cs-sw__hex">#FFFFFF</span>
-        </div>
-      </div>
-
-      <div class="cs-color-notes fade-in">
-        <div class="cs-color-note">
-          <div class="cs-color-note__lbl">딥 블루를 쓴 이유</div>
-          <p class="cs-color-note__txt">
-            청화백자의 코발트 블루와 기와의 남색을 참고해 #1A2E79를 골랐습니다. 자연보다 한옥 동네를 지키는 캠페인이라 초록 대신 파랑을 썼습니다.
-          </p>
-        </div>
-        <div class="cs-color-note">
-          <div class="cs-color-note__lbl">나머지 컬러를 고른 이유</div>
-          <p class="cs-color-note__txt">
-            Hanok Cream은 한지와 황토 벽에서, Wood Brown은 나무 기둥에서, Natural Teal은 청기와에서 가져왔습니다. 보조색은 Deep Blue가 너무 무겁게 보이지 않도록 함께 씁니다.
-          </p>
-        </div>
-      </div>
-
-      <!-- Type specimen -->
-      <div class="cs-type-row fade-in">
-        <div class="cs-type-item">
-          <p class="cs-type-item__lbl">Display 800</p>
-          <p class="cs-type-item__sample"
-             style="font-family:var(--ik-font);font-size:32px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;color:var(--ik-t1);">
-            청정익선
-          </p>
-          <p class="cs-cap">
-            800 weight, −0.04em tracking<br />
-            커스텀 기와선 획 처리 적용
-          </p>
-        </div>
-        <div class="cs-type-item">
-          <p class="cs-type-item__lbl">Heading 700</p>
-          <p class="cs-type-item__sample"
-             style="font-family:var(--ik-font);font-size:22px;font-weight:700;letter-spacing:-0.025em;color:var(--ik-t1);">
-            환경 보호 캠페인
-          </p>
-          <p class="cs-cap">
-            700 weight, −0.025em tracking<br />
-            섹션 제목 및 콜래터럴 헤드라인
-          </p>
-        </div>
-        <div class="cs-type-item">
-          <p class="cs-type-item__lbl">Body 400</p>
-          <p class="cs-type-item__sample"
-             style="font-family:var(--ik-font);font-size:15px;font-weight:400;line-height:1.8;color:var(--ik-t2);">
-            익선동 골목을<br />함께 지켜 주세요.
-          </p>
-          <p class="cs-cap">
-            400 weight, 15~16px, 1.8 line-height<br />
-            캠페인 본문 및 안내 텍스트
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- Mockup Collection Image -->
-  <div class="cs-imgblk fade-in">
-    <div class="cs-imgblk__bar">
-      <div class="cs cs-imgblk__inner">
-        <span class="cs-imgblk__name">Mockup Collection</span>
-      </div>
-    </div>
-    <img src="메인 이미지/2. 청정익선/청정익선 4p-100.webp"
-         alt="청정익선 목업 컬렉션" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       07 — OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec">
-    <div class="cs">
-      <div class="cs-grid">
-
-        <div class="cs-aside fade-in">
-          <div class="cs-lbl">
-            <span>Outcome</span>
-          </div>
-        </div>
-
-        <div class="cs-main fade-in">
-          <h2 class="cs-h1">
-            캠페인으로<br />기대한 변화
-          </h2>
-          <p class="cs-body mt-blk">
-            목표는 두 가지였습니다. 하나는 골목에 놓였을 때 <strong>원래 있던 것처럼 자연스러워 보이는 것,</strong>다른 하나는 관광객과 주민이 함께 참여하게 만드는 것입니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="cs-outcomes fade-in">
-        <div class="cs-out">
-          <div class="cs-out__h">소속감</div>
-          <div class="cs-out__lbl">관광객도 동네의 일원이 되도록</div>
-          <p class="cs-out__body">
-            캠페인이 동네와 어울려 보이면 관광객도 동네의 규칙을 자연스럽게 따를 거라고 봤습니다.
-          </p>
-        </div>
-        <div class="cs-out">
-          <div class="cs-out__h">눈에 띄게</div>
-          <div class="cs-out__lbl">따로 하던 청소를 함께 하는 활동으로</div>
-          <p class="cs-out__body">
-            주민들이 각자 하던 청소에 캠페인 이름과 상징을 붙여 함께 하는 활동으로 보이게 했습니다.
-          </p>
-        </div>
-        <div class="cs-out">
-          <div class="cs-out__h">일관성</div>
-          <div class="cs-out__lbl">어디서 봐도 같은 캠페인으로</div>
-          <p class="cs-out__body">
-            쓰레기통, 배지, QR, 벽면에 같은 디자인 규칙을 적용해 어디서 봐도 같은 캠페인으로 알아볼 수 있게 했습니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="cs-reflection fade-in">
-        <p class="cs-reflection__txt">
- 익선동을 지키는 일은 주민과 관광객이 <em>함께할 때</em> 가능합니다.
- </p>
-        <p class="cs-reflection__attr">청정익선 캠페인 메시지</p>
-        <p style="font-family:var(--ik-font);font-size:14px;font-weight:400;line-height:1.8;color:rgba(255,255,255,0.55);margin-top:24px;max-width:560px;">
-          이 프로젝트를 하면서 캠페인 디자인은 보기 좋은 것만큼, 사람들이 실제로 참여하고 싶게 만드는 것이 중요하다는 걸 배웠습니다.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       CREDITS + NEXT PROJECT
-  ════════════════════════════════════════════ -->
-  <section class="cs-sec">
-    <div class="cs">
-
-      <div class="cs-credits fade-in">
-        <div class="cs-cred">
-          <div class="cs-cred__dt">Project</div>
-          <div class="cs-cred__dd">청정익선</div>
-        </div>
-        <div class="cs-cred">
-          <div class="cs-cred__dt">Year</div>
-          <div class="cs-cred__dd">2024</div>
-        </div>
-        <div class="cs-cred">
-          <div class="cs-cred__dt">Role</div>
-          <div class="cs-cred__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="cs-cred">
-          <div class="cs-cred__dt">Tools</div>
-          <div class="cs-cred__dd">Illustrator<br />Photoshop</div>
-        </div>
-        <div class="cs-cred">
-          <div class="cs-cred__dt">Scope</div>
-          <div class="cs-cred__dd">Logo, Campaign<br />Collateral, System</div>
-        </div>
-      </div>
-
-      <div class="cs-next fade-in">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="cs-next__lbl">Previous</p>
-          <a href="leporem.html" class="cs-next__link cs-next__link--prev">← Leporem</a>
+          <dt>과제</dt>
+          <dd>익선동은 관광객이 늘면서 쓰레기와 한옥 훼손 문제를 겪고 있습니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="cs-next__lbl">Next Project</p>
-          <a href="vogrodi.html" class="cs-next__link cs-next__link--next">
-            Vogrodi <span class="cs-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>한옥의 지붕선과 목구조를 가져와 관광객과 주민이 함께 참여하는 캠페인으로 만들었습니다.</dd>
         </div>
-      </div>
+        <div>
+          <dt>결과물</dt>
+          <dd>로고, 포스터, 쓰레기통, 굿즈</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop</dd>
+        </div>
+      </dl>
 
-    </div>
-  </section>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">관광객이 늘면서 쓰레기와 한옥 훼손이 심해졌습니다</p>
+            <p>익선동의 문제를 모아 보니 관광객 증가, 환경 오염, 한옥 훼손 세 갈래로 나뉘었습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <svg class="net wide" viewBox="0 0 1120 480" role="img" aria-label="익선동의 문제점 관계도. 관광객 증가, 환경 오염, 한옥 훼손이 중심입니다"><path d="M322.5 100L512.5 240"/><path d="M512.5 60L512.5 240"/><path d="M417.5 400L512.5 240"/><path d="M797.5 40L702.5 120"/><path d="M987.5 80L702.5 120"/><path d="M987.5 180L702.5 120"/><path d="M57.5 220L227.5 300"/><path d="M57.5 380L227.5 300"/><path d="M227.5 440L227.5 300"/><path d="M702.5 440L797.5 320"/><path d="M987.5 380L797.5 320"/><path class="m" d="M512.5 240L702.5 120"/><path class="m" d="M512.5 240L797.5 320"/><path class="m" d="M512.5 240L227.5 300"/><circle class="s" cx="322.5" cy="100" r="5"/><text class="s" x="322.5" y="83">주민 참여 부족</text><circle class="s" cx="512.5" cy="60" r="5"/><text class="s" x="512.5" y="43">주거 문제</text><circle class="s" cx="417.5" cy="400" r="5"/><text class="s" x="417.5" y="422">주거지 존중 부족</text><circle class="s" cx="797.5" cy="40" r="5"/><text class="s" x="797.5" y="23">주차 문제</text><circle class="s" cx="987.5" cy="80" r="5"/><text class="s" x="987.5" y="63">안내 미비</text><circle class="s" cx="987.5" cy="180" r="5"/><text class="s" x="987.5" y="202">상업화</text><circle class="s" cx="57.5" cy="220" r="5"/><text class="s" x="57.5" y="203">문화유산 보호</text><circle class="s" cx="57.5" cy="380" r="5"/><text class="s" x="57.5" y="402">전통 음식점 부족</text><circle class="s" cx="227.5" cy="440" r="5"/><text class="s" x="227.5" y="462">자연경관 손상</text><circle class="s" cx="702.5" cy="440" r="5"/><text class="s" x="702.5" y="462">정보 부족</text><circle class="s" cx="987.5" cy="380" r="5"/><text class="s" x="987.5" y="402">문화 다양성 부족</text><circle class="h" cx="512.5" cy="240" r="58"/><text class="h" x="512.5" y="236.8">익선동의<tspan x="512.5" dy="20">문제점</tspan></text><circle class="b" cx="702.5" cy="120" r="50"/><text class="b" x="702.5" y="116.8">관광객<tspan x="702.5" dy="20">증가</tspan></text><circle class="b" cx="797.5" cy="320" r="58"/><text class="b" x="797.5" y="316.8">환경<tspan x="797.5" dy="20">오염</tspan></text><circle class="b" cx="227.5" cy="300" r="50"/><text class="b" x="227.5" y="296.8">한옥<tspan x="227.5" dy="20">훼손</tspan></text></svg>
+          <svg class="net slim" viewBox="0 0 484 346" role="img" aria-label="익선동의 문제점 관계도. 관광객 증가, 환경 오염, 한옥 훼손이 중심입니다"><path d="M70 62L215 152"/><path d="M168 42L215 152"/><path d="M255 28L330 82"/><path d="M430 50L330 82"/><path d="M440 128L330 82"/><path d="M52 150L215 152"/><path d="M42 226L140 252"/><path d="M62 316L140 252"/><path d="M246 316L140 252"/><path d="M345 312L362 206"/><path d="M430 284L362 206"/><path class="m" d="M215 152L330 82"/><path class="m" d="M215 152L362 206"/><path class="m" d="M215 152L140 252"/><circle class="s" cx="70" cy="62" r="5"/><text class="s" x="70" y="81">주민 참여 부족</text><circle class="s" cx="168" cy="42" r="5"/><text class="s" x="168" y="61">주거 문제</text><circle class="s" cx="255" cy="28" r="5"/><text class="s" x="255" y="47">주차 문제</text><circle class="s" cx="430" cy="50" r="5"/><text class="s" x="430" y="69">안내 미비</text><circle class="s" cx="440" cy="128" r="5"/><text class="s" x="440" y="147">상업화</text><circle class="s" cx="52" cy="150" r="5"/><text class="s" x="52" y="169">주거지 존중 부족</text><circle class="s" cx="42" cy="226" r="5"/><text class="s" x="42" y="245">문화유산 보호</text><circle class="s" cx="62" cy="316" r="5"/><text class="s" x="62" y="335">전통 음식점 부족</text><circle class="s" cx="246" cy="316" r="5"/><text class="s" x="246" y="335">자연경관 손상</text><circle class="s" cx="345" cy="312" r="5"/><text class="s" x="345" y="331">정보 부족</text><circle class="s" cx="430" cy="284" r="5"/><text class="s" x="430" y="303">문화 다양성 부족</text><circle class="h" cx="215" cy="152" r="46"/><text class="h" x="215" y="149.28">익선동의<tspan x="215" dy="17">문제점</tspan></text><circle class="b" cx="330" cy="82" r="42"/><text class="b" x="330" y="79.28">관광객<tspan x="330" dy="17">증가</tspan></text><circle class="b" cx="362" cy="206" r="48"/><text class="b" x="362" y="203.28">환경<tspan x="362" dy="17">오염</tspan></text><circle class="b" cx="140" cy="252" r="42"/><text class="b" x="140" y="249.28">한옥<tspan x="140" dy="17">훼손</tspan></text></svg>
+        </div>
+      </section>
 
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>경고문을 더 붙이는 대신 쓰레기통과 분리수거함을 지역 곳곳에 두고, 정기적으로 청소 캠페인을 여는 방식을 택했습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>쓰레기</span> <i>+</i> <span>한옥 훼손</span></p>
+            <ol>
+              <li>캠페인</li>
+              <li>깨끗한 거리</li>
+              <li>정기적 보호</li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>산과 해, 강을 곡선으로 잇고, 아래 세로선 다섯 개로 익선동의 길과 이웃을 나타냈습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.19231" style="--n:610;--t:238;--b:401;--a:#ee6a2c;--sl:#1a2e79">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 1</i><i>앵커 85</i><i>100 : 24.8</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>해</b><span>밝고 활기찬 익선동</span></li>
+          <li><b>다섯 세로선</b><span>익선동의 길과 이웃</span></li>
+        </ul>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>산과 해, 흐르는 강에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><img src="img/motif-ikseondong-1.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>산</b>
+          </li>
+          <li>
+            <div><img src="img/motif-ikseondong-2.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>해</b>
+          </li>
+          <li>
+            <div><img src="img/motif-ikseondong-3.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>흐르는 강</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#1A2E79">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#1A2E79" aria-pressed="true" aria-label="배경색 Deep Blue"><i style="background:#1A2E79"></i>Deep Blue</button>
+                <button class="hx" data-copy="#1A2E79" aria-label="#1A2E79 복사">#1A2E79</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFF5E0" aria-pressed="false" aria-label="배경색 Hanok Cream"><i style="background:#FFF5E0"></i>Hanok Cream</button>
+                <button class="hx" data-copy="#FFF5E0" aria-label="#FFF5E0 복사">#FFF5E0</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#6A3A07" aria-pressed="false" aria-label="배경색 Wood Brown"><i style="background:#6A3A07"></i>Wood Brown</button>
+                <button class="hx" data-copy="#6A3A07" aria-label="#6A3A07 복사">#6A3A07</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#22685E" aria-pressed="false" aria-label="배경색 Natural Teal"><i style="background:#22685E"></i>Natural Teal</button>
+                <button class="hx" data-copy="#22685E" aria-label="#22685E 복사">#22685E</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="쓰레기통 크게 보기"><img src="img/ikseondong-1.webp" alt="쓰레기통" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="코스터 크게 보기"><img src="img/ikseondong-2.webp" alt="코스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="키링 크게 보기"><img src="img/ikseondong-3.webp" alt="키링" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="스탬프 카드 크게 보기"><img src="img/ikseondong-4.webp" alt="스탬프 카드" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="머그 크게 보기"><img src="img/ikseondong-5.webp" alt="머그" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43 big">
+            <button class="shot" aria-label="에코백 크게 보기"><img src="img/ikseondong-6.webp" alt="에코백" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43 big">
+            <button class="shot" aria-label="로고 인쇄 크게 보기"><img src="img/ikseondong-7.webp" alt="로고 인쇄" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>익선동에 캠페인이 필요한 이유</h4>
+            <div class="t">
+              <p class="lead">익선동은 1920~30년대에 지어진 도시형 한옥이 모여 있는 동네입니다.</p>
+              <p>2010년대 후반 SNS에서 알려지면서 카페와 상점이 골목을 채웠고, 주말이면 좁은 한옥 길이 관광객으로 붐빕니다. 그만큼 주민은 쓰레기와 소음을 견뎌야 합니다.</p>
+              <p>관광객이 사진을 찍고 지나가면 주민이 그 뒤를 치웁니다. 둘이 함께하는 환경 캠페인은 없었습니다.</p>
+              <p>그래서 경고문 대신 관광객과 주민이 함께 참여하는 캠페인 브랜드를 만들었습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>문제</h3>
+          <div class="s3">
+            <h4>기존 안내판이 잘 보이지 않았던 이유</h4>
+            <div class="t">
+              <p class="lead">관광객, 주민, 안내판으로 나눠 살폈습니다.</p>
+              <p>관광객에게 익선동은 잠깐 들르는 곳이라 동네를 깨끗하게 지켜야 한다는 생각이 들기 어렵습니다.</p>
+              <p>주민은 이미 골목을 청소하고 있지만 각자 따로 해서 눈에 띄지 않습니다. 함께하는 활동으로 묶어 줄 이름과 상징이 필요했습니다.</p>
+              <p>기존 안내판은 어느 지역에나 쓰는 공공 디자인이라 한옥 골목에서 눈길을 끌지 못했습니다.</p>
+              <p>그래서 관광객도 주민도 "우리 동네"라고 느끼는 캠페인을 목표로 잡았습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>발견</h3>
+          <div class="s3">
+            <h4>한옥에서 디자인 요소를 가져오기</h4>
+            <div class="t">
+              <p class="lead">동네와 어울리도록 한옥에서 형태를 가져왔습니다.</p>
+              <p>기와지붕의 곡선, 목구조의 가로세로 격자, 좁고 긴 골목을 기본 요소로 삼았습니다.</p>
+              <p>한옥의 형태를 쓰면 캠페인이 동네에 원래 있던 것처럼 보입니다.</p>
+              <p>캠페인의 목표는 山(지키기), 水(깨끗하게 하기), 人(함께 하기)으로 정리하고 하나의 심볼에 담았습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>해결</h3>
+          <div class="s3">
+            <h4>로고부터 적용물까지</h4>
+            <div class="t">
+              <p>골목에서 눈에 잘 띄는지를 가장 중요하게 봤습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">山, 水, 人을 담은 로고 심볼</b></div>
+              <div class="s2">
+                <p>위쪽 산은 지키고 싶은 동네를, 가운데 곡선은 물과 해를, 아래쪽 세로선 5개는 함께하는 이웃을 나타냅니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">기와선을 살린 로고타입</b></div>
+              <div class="s2">
+                <p>'청정익선' 글자의 획 끝을 기와 끝처럼 살짝 들어 올렸습니다.</p>
+                <p>글자는 심볼보다 쓰이는 곳이 많아서 글자에도 한옥의 특징을 넣었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">주 색상 Deep Blue #1A2E79</b></div>
+              <div class="s2">
+                <p>청화백자의 코발트 블루와 기와의 짙은 남색을 참고했습니다. 환경 캠페인에 흔히 쓰는 초록 대신 파랑을 골랐습니다.</p>
+                <p>한옥 동네를 지키는 캠페인이라 한옥에서 볼 수 있는 파랑이 더 맞다고 판단했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">한옥 목구조를 따른 레이아웃</b></div>
+              <div class="s2">
+                <p>모든 적용물의 레이아웃은 한옥 목구조의 가로세로 격자에 맞췄습니다.</p>
+                <p>크기와 소재가 다른 적용물에서도 같은 인상을 주기 위해서입니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>경험</h3>
+          <div class="s3">
+            <h4>골목에서 만나는 적용물</h4>
+            <div class="t">
+              <p>골목과 모임, 온라인에서 만날 수 있게 나눠 만들었습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">쓰레기통과 분리수거함</b></div>
+              <div class="s2">
+                <p>골목에서 가장 자주 마주치는 물건이라 캠페인 디자인을 입혔습니다. 형태에도 한옥의 선을 넣었습니다.</p>
+                <p>간판이 많은 익선동 골목에서는 글자로 된 현수막이 눈에 잘 들어오지 않아, 형태로 캠페인을 알아보게 했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">정기 청소 캠페인</b></div>
+              <div class="s2">
+                <p>주민과 상인이 함께하는 월 1회 청소 캠페인을 기획하고, 캠페인 키트, 참여 배지, 에코백을 디자인했습니다.</p>
+                <p>참여한 사람이 기념으로 간직할 수 있는 물건이 있으면 다음에도 참여하기 쉽습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">QR 참여</b></div>
+              <div class="s2">
+                <p>쓰레기통과 벽면의 QR 코드를 찍으면 온라인 참여 페이지로 연결되고, 참여 기록이 동네 지도에 표시되도록 기획했습니다.</p>
+                <p>오프라인 캠페인은 그날로 끝나기 쉬워서, 참여 기록이 쌓이는 온라인 채널도 함께 계획했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>익선동에서 가져온 색, 형태, 타이포그래피</h4>
+            <div class="li">
+              <div><b class="h">Deep Blue</b></div>
+              <div class="s2">
+                <p>청화백자의 코발트 블루와 기와의 남색을 참고해 #1A2E79를 골랐습니다. 심볼과 주요 적용물에 씁니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">함께 쓴 색</b></div>
+              <div class="s2">
+                <p>Hanok Cream은 한지와 황토 벽에서, Wood Brown은 나무 기둥에서, Natural Teal은 청기와에서 가져왔습니다. Deep Blue가 무거워 보이지 않게 받쳐 줍니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">청정익선</b><small>로고타입</small></div>
+              <div class="s2">
+                <p>획 끝을 기와처럼 들어 올린 글자</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">환경 보호 캠페인</b><small>제목</small></div>
+              <div class="s2">
+                <p>포스터와 안내문의 제목</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">익선동 골목을 함께 지켜 주세요.</b><small>본문</small></div>
+              <div class="s2">
+                <p>캠페인 본문과 안내 글</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>캠페인으로 기대한 변화</h4>
+            <div class="t">
+              <p>골목에 원래 있던 것처럼 보이고, 관광객과 주민이 함께 참여하는 캠페인을 기대했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">소속감</b></div>
+              <div class="s2">
+                <p>캠페인이 동네와 어울려 보이면 관광객도 동네의 규칙을 따르기 쉽습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">참여</b></div>
+              <div class="s2">
+                <p>주민이 각자 하던 청소에 캠페인 이름과 상징을 붙였습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">일관성</b></div>
+              <div class="s2">
+                <p>쓰레기통과 배지, QR, 벽면에 같은 디자인 규칙을 적용했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>캠페인은 보기 좋은 데서 그치지 않고 참여하고 싶게 만들어야 한다는 걸 알게 됐습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="vogrodi.html">
+        <div class="im"><img src="img/thumb-vogrodi.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>Vogrodi</b></div>
+        <p class="s2">공정하고 안전한 패션 경매 플랫폼</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/ikseondong.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-

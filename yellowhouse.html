@@ -1,1201 +1,319 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>Yellow House | Jang Hoon Min</title>
-  <meta name="description" content="Yellow House | 예술이 일상에 스며드는 카페 브랜드 아이덴티티 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: Yellow House
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --yh:      #FFF100;
-      --yh-point: #F0C800;
-      --yh-sky:  #BAE3F9;
-      --yh-dark: #1A1A1A;
-      --yh-05:   rgba(255, 241, 0, 0.08);
-      --yh-10:   rgba(255, 241, 0, 0.14);
-      --yh-off:  #FAFAF5;
-      --yh-t1:   #111111;
-      --yh-t2:   #444444;
-      --yh-t3:   #999999;
-      --yh-bdr:  #E5E5E0;
-      --yh-pad:  80px;
-      --yh-gap:  24px;
-      --yh-sec:  80px;
-      --yh-blk:  40px;
-      --yh-el:   16px;
-      --yh-font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --yh-t1:  #FFFFFF;
-      --yh-t2:  #D6E8F5;
-      --yh-t3:  rgba(255, 255, 255, 0.6);
-      --yh-bdr: rgba(255, 255, 255, 0.1);
-      --yh-off: #0C1527;
-    }
-    html.dark-mode .yh-sec { background: var(--yh-off); }
-    html.dark-mode .yh-imgblk__bar { background: var(--yh-off); }
-    html.dark-mode .yh-out__h { color: var(--yh-t1); }
-    html.dark-mode .yh-out__bar { background: rgba(255,255,255,0.25); }
-
-    /* ── Wrapper & Grid ─────────────────────────── */
-    .yh {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--yh-pad);
-      padding-right: var(--yh-pad);
-    }
-    .yh-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--yh-gap);
-    }
-    .yh-aside { grid-column: 1 / span 3; }
-    .yh-main  { grid-column: 4 / span 9; }
-
-    /* ── Section ────────────────────────────────── */
-    .yh-sec {
-      padding-top: var(--yh-sec);
-      padding-bottom: var(--yh-sec);
-      border-top: 1px solid var(--yh-bdr);
-      background: #fff;
-    }
-    .yh-sec--off { background: var(--yh-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .yh-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--yh-t1);
-      margin-bottom: var(--yh-blk);
-    }
-    .yh-lbl__bar {
-      width: 20px;
-      height: 1px;
-      background: var(--yh-t1);
-      flex-shrink: 0;
-    }
-    .yh-lbl--accent {
-      color: #888;
-    }
-    .yh-lbl--accent .yh-lbl__bar {
-      background: #888;
-    }
-
-    /* ── Type scale ─────────────────────────────── */
-    .yh-h1 {
-      font-family: var(--yh-font);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      color: var(--yh-t1);
-    }
-    .yh-lead {
-      font-family: var(--yh-font);
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.65;
-      letter-spacing: -0.015em;
-      color: var(--yh-t1);
-    }
-    .yh-body {
-      font-family: var(--yh-font);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.85;
-      color: var(--yh-t2);
-    }
-    .yh-body + .yh-body { margin-top: var(--yh-el); }
-    .yh-body strong { font-weight: 600; color: var(--yh-t1); }
-    .yh-body em     { font-style: normal; color: var(--yh-point); font-weight: 600; }
-    .yh-cap {
-      font-family: var(--yh-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--yh-t3);
-    }
-    .yh-sub {
-      font-family: var(--yh-font);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--yh-t3);
-      letter-spacing: 0.01em;
-    }
-
-    /* ── Spacing ────────────────────────────────── */
-    .mt-blk { margin-top: var(--yh-blk); }
-    .mt-el  { margin-top: var(--yh-el); }
-    .mt-12  { margin-top: 12px; }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .yh-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--yh-sec);
-      border-bottom: 1px solid var(--yh-bdr);
-      background: var(--yh-off);
-    }
-    .yh-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--yh-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--yh-t3);
-      text-decoration: none;
-      margin-bottom: var(--yh-blk);
-      transition: color 0.2s;
-    }
-    .yh-back:hover { color: var(--yh-dark); }
-
-    .yh-hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--yh-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--yh-t1);
-      margin-bottom: 32px;
-    }
-    .yh-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--yh-t1); }
-    .yh-hero__eyebrow-yr   { color: var(--yh-t3); }
-
-    .yh-hero__title {
-      font-family: var(--yh-font);
-      font-size: clamp(64px, 9vw, 108px);
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 0.9;
-      color: var(--yh-point);
-      margin-bottom: 28px;
-    }
-    .yh-hero__title span { color: inherit; }
-    .yh-hero__sub {
-      font-family: var(--yh-font);
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--yh-t2);
-      max-width: 560px;
-    }
-
-    /* meta strip */
-    .yh-meta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--yh-bdr);
-      margin-top: var(--yh-blk);
-    }
-    .yh-meta__item { padding: 20px 0; }
-    .yh-meta__item + .yh-meta__item {
-      padding-left: 24px;
-      border-left: 1px solid var(--yh-bdr);
-    }
-    .yh-meta__dt {
-      font-family: var(--yh-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--yh-t3);
-      margin-bottom: 8px;
-    }
-    .yh-meta__dd {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--yh-t1);
-    }
-
-    /* ════════════════════════════════════════════
-       COVER & IMAGE BLOCKS
-    ════════════════════════════════════════════ */
-    .yh-cover { width: 100%; line-height: 0; background: var(--yh-off); }
-    .yh-cover img { display: block; width: 100%; height: auto; }
-
-    .yh-imgblk { background: var(--yh-off); }
-    .yh-imgblk__bar {
-      background: #fff;
-      border-top: 1px solid var(--yh-bdr);
-      border-bottom: 1px solid var(--yh-bdr);
-    }
-    .yh-imgblk__inner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-top: 14px;
-      padding-bottom: 14px;
-    }
-    .yh-imgblk__name {
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--yh-t3);
-      white-space: nowrap;
-    }
-    .yh-imgblk__rule { flex: 1; height: 1px; background: var(--yh-bdr); }
-    .yh-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .yh-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--yh-05);
-      margin-top: var(--yh-blk);
-      margin-bottom: var(--yh-blk);
-    }
-    .yh-insight__txt {
-      font-family: var(--yh-font);
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: var(--yh-t1);
-    }
-    .yh-insight__txt em { font-style: normal; color: var(--yh-point); }
-
-    /* ════════════════════════════════════════════
-       OBSERVATION LIST
-    ════════════════════════════════════════════ */
-    .yh-obs {
-      margin-top: var(--yh-blk);
-      display: flex;
-      flex-direction: column;
-    }
-    .yh-ob {
-      padding: 28px 0;
-      border-bottom: 1px solid var(--yh-bdr);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .yh-ob:first-child { border-top: 1px solid var(--yh-bdr); }
-    .yh-ob__n {
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--yh-t3);
-      padding-top: 2px;
-    }
-    .yh-ob__title {
-      font-family: var(--yh-font);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--yh-t1);
-      margin-bottom: 8px;
-    }
-    .yh-ob__body {
-      font-family: var(--yh-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--yh-t2);
-    }
-
-    /* ════════════════════════════════════════════
-       DECISION LIST
-    ════════════════════════════════════════════ */
-    .yh-decisions { margin-top: var(--yh-blk); }
-    .yh-dec {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--yh-bdr);
-      align-items: start;
-    }
-    .yh-dec:first-child { border-top: 1px solid var(--yh-bdr); }
-    .yh-dec__n {
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--yh-t3);
-      padding-top: 3px;
-    }
-    .yh-dec__title {
-      font-family: var(--yh-font);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--yh-t1);
-      margin-bottom: 10px;
-    }
-    .yh-dec__body {
-      font-family: var(--yh-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--yh-t2);
-    }
-    .yh-dec__why {
-      margin-top: 12px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-family: var(--yh-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.65;
-      color: var(--yh-t3);
-    }
-    .yh-dec__why-tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--yh-point);
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    /* ════════════════════════════════════════════
-       CONCEPT MOTIF GRID
-    ════════════════════════════════════════════ */
-    .yh-motifs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: var(--yh-blk);
-    }
-    .yh-motif {
-      background: var(--yh-off);
-      border: 1px solid var(--yh-bdr);
-      padding: 2rem 1.8rem;
-    }
-    .yh-motif__icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-      line-height: 1;
-    }
-    .yh-motif__name {
-      font-family: var(--yh-font);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--yh-t1);
-      margin-bottom: 4px;
-    }
-    .yh-motif__val {
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--yh-point);
-      margin-bottom: 14px;
-    }
-    .yh-motif__body {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--yh-t2);
-    }
-
-    /* ════════════════════════════════════════════
-       VISUAL SYSTEM — COLOR SWATCHES
-    ════════════════════════════════════════════ */
-    .yh-swatches {
-      display: flex;
-      gap: 2px;
-      margin-top: var(--yh-blk);
-    }
-    .yh-sw {
-      flex: 1;
-      min-height: 76px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .yh-sw--yellow  { background: #FFF100; flex: 2; border: 1px solid #e6d900; }
-    .yh-sw--sky     { background: #BAE3F9; }
-    .yh-sw--charcoal{ background: #1A1A1A; }
-    .yh-sw__name {
-      font-family: var(--yh-font);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .yh-sw--yellow .yh-sw__name   { color: #4a3d00; }
-    .yh-sw--sky .yh-sw__name      { color: #1a4a6a; }
-    .yh-sw--charcoal .yh-sw__name { color: rgba(255,255,255,0.9); }
-    .yh-sw__hex {
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-top: 4px;
-    }
-    .yh-sw--yellow .yh-sw__hex   { color: #7a6600; }
-    .yh-sw--sky .yh-sw__hex      { color: #3a6a8a; }
-    .yh-sw--charcoal .yh-sw__hex { color: rgba(255,255,255,0.45); }
-
-    .yh-color-notes {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 2px;
-      margin-top: 2px;
-    }
-    .yh-color-note {
-      padding: 24px;
-      background: var(--yh-off);
-      border: 1px solid var(--yh-bdr);
-    }
-    .yh-color-note__lbl {
-      font-family: var(--yh-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--yh-point);
-      margin-bottom: 10px;
-    }
-    .yh-color-note__txt {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--yh-t2);
-    }
-
-    /* ════════════════════════════════════════════
-       OUTCOME
-    ════════════════════════════════════════════ */
-    .yh-outcomes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: var(--yh-blk);
-    }
-    .yh-out {
-      background: var(--yh-off);
-      border: 1px solid var(--yh-bdr);
-      padding: 40px 32px;
-    }
-    .yh-out__bar { width: 32px; height: 2px; background: var(--yh-dark); margin-bottom: 28px; }
-    .yh-out__h {
-      font-family: var(--yh-font);
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--yh-dark);
-      margin-bottom: 8px;
-      line-height: 1.15;
-    }
-    .yh-out__lbl {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--yh-t1);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .yh-out__body {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--yh-t2);
-    }
-
-    /* reflection */
-    .yh-reflection {
-      background: var(--yh-dark);
-      padding: 64px;
-      margin-top: var(--yh-blk);
-    }
-    .yh-reflection__txt {
-      font-family: var(--yh-font);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: rgba(255,255,255,0.88);
-      max-width: 640px;
-    }
-    .yh-reflection__txt em {
-      font-style: normal;
-      color: var(--yh);
-      font-weight: 800;
-    }
-    .yh-reflection__attr {
-      margin-top: 36px;
-      font-family: var(--yh-font);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
-    }
-    .yh-reflection__note {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: rgba(255,255,255,0.45);
-      margin-top: 24px;
-      max-width: 560px;
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .yh-credits {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--yh-bdr);
-    }
-    .yh-cred { padding: 24px 0; }
-    .yh-cred + .yh-cred {
-      padding-left: 24px;
-      border-left: 1px solid var(--yh-bdr);
-    }
-    .yh-cred__dt {
-      font-family: var(--yh-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--yh-t3);
-      margin-bottom: 8px;
-    }
-    .yh-cred__dd {
-      font-family: var(--yh-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--yh-t1);
-    }
-    .yh-next {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-top: 56px;
-      border-top: 1px solid var(--yh-bdr);
-      padding-top: 28px;
-    }
-    .yh-next__lbl {
-      font-family: var(--yh-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--yh-t3);
-      margin-bottom: 12px;
-    }
-    .yh-next__link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--yh-font);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .yh-next__link--prev { font-size: 20px; color: var(--yh-t3); }
-    .yh-next__link--prev:hover { color: var(--yh-t1); }
-    .yh-next__link--next { font-size: 32px; color: var(--yh-t1); }
-    .yh-next__link--next:hover { color: var(--yh-point); }
-    .yh-next__arrow { transition: transform 0.2s; }
-    .yh-next__link--next:hover .yh-next__arrow { transform: translateX(6px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --yh-pad: 48px; }
-      .yh-color-notes { grid-template-columns: 1fr; }
-      .yh-motifs      { grid-template-columns: 1fr 1fr; }
-      .yh-outcomes    { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root {
-        --yh-pad: 24px;
-        --yh-sec: 56px;
-        --yh-blk: 32px;
-      }
-      .yh-aside, .yh-main { grid-column: 1 / -1; }
-      .yh-hero__title     { font-size: clamp(52px, 15vw, 84px); }
-      .yh-meta            { grid-template-columns: 1fr 1fr; }
-      .yh-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .yh-motifs      { grid-template-columns: 1fr; }
-      .yh-outcomes    { grid-template-columns: 1fr; }
-      .yh-credits     { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--yh-bdr); }
-      .yh-cred        { padding: 18px; }
-      .yh-cred + .yh-cred { border-left: none; }
-      .yh-reflection  { padding: 40px 24px; }
-      .yh-reflection__txt { font-size: 18px; }
-      .yh-swatches    { flex-direction: column; }
-      .yh-sw          { min-height: 72px; }
-      .yh-next__link--next { font-size: 22px; }
-      .yh-insight     { padding: 20px 24px; }
-      .yh-insight__txt { font-size: 17px; }
-      .yh-h1          { font-size: 28px; }
-    }
-    @media (max-width: 640px) {
-      .yh-color-notes { grid-template-columns: 1fr; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .yh-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .yh-insight::before, .yh-insight::after { display: none !important; }
-    .yh-insight__label { display: none !important; }
-    .yh-insight__txt, .yh-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .yh-insight__txt em, .yh-insight__text em, .yh-insight__txt strong, .yh-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .yh-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .yh-outcome, .yh-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .yh-outcome::before, .yh-out::before, .yh-outcome::after, .yh-out::after { display: none !important; }
-    .yh-outcome > *, .yh-out > * { grid-column: 2; margin: 0 !important; }
-    .yh-outcome .yh-outcome__title, .yh-out .yh-outcome__title, .yh-outcome .yh-out__h, .yh-out .yh-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .yh-outcome .yh-out__lbl, .yh-out .yh-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .yh-outcome .yh-outcome__label, .yh-out .yh-outcome__label { display: none !important; }
-    .yh-outcome .yh-outcome__desc, .yh-out .yh-outcome__desc, .yh-outcome .yh-outcome__body, .yh-out .yh-outcome__body, .yh-outcome .yh-out__body, .yh-out .yh-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .yh-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .yh-reflection::before, .yh-reflection::after { display: none !important; }
-    .yh-reflection__inner { max-width: 720px; }
-    .yh-reflection__label, .yh-reflection__lbl { color: var(--t3) !important; }
-    .yh-reflection__quote, .yh-reflection__txt, .yh-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .yh-reflection__quote em, .yh-reflection__txt em, .yh-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .yh-reflection__quote::before, .yh-reflection__quote::after, .yh-reflection__txt::before, .yh-reflection__txt::after { content: none !important; display: none !important; }
-    .yh-reflection__body, .yh-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .yh-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .yh-outcome, .yh-out { grid-template-columns: 1fr; }
-      .yh-outcome .yh-outcome__title, .yh-out .yh-outcome__title, .yh-outcome .yh-out__h, .yh-out .yh-out__h { grid-row: auto; }
-      .yh-outcome > *, .yh-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="pacemaker.html" class="proj-pager__link">← Pacemaker</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="forcare.html" class="proj-pager__link">Forcare →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"   class="mobile-link">About</a></li>
-      <li><a href="profile.html"       class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"    class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards"  class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="yh-hero">
-    <div class="yh">
-
-      <a href="index.html#work" class="yh-back fade-in">← All Work</a>
-
-      <div class="yh-hero__eyebrow fade-in">
-        <span>Branding Design</span>
-        <span class="yh-hero__eyebrow-yr">2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>Yellow House, Jang Hoon Min</title>
+    <meta name="description" content="신진 예술가의 작품을 전시하는 카페 브랜드입니다. 신진 작가가 큰 부담 없이 첫 전시를 열 수 있는 공간을 제안했습니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yellow House, Jang Hoon Min">
+    <meta property="og:description" content="신진 예술가의 작품을 전시하는 카페 브랜드입니다. 신진 작가가 큰 부담 없이 첫 전시를 열 수 있는 공간을 제안했습니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-yellowhouse.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#F2C200" data-page="yellowhouse">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
 
-      <h1 class="yh-hero__title fade-in">
-        <span>Yellow</span> House
-      </h1>
-
-      <p class="yh-hero__sub fade-in">
-        신진 예술가의 작품을 전시하는 카페 브랜드입니다.<br />
-        <span style="font-size:15px;color:var(--yh-t3);">카페에 전시를 더해 신진 작가가 첫 전시를 열 수 있는 공간을 만들었습니다.</span>
-      </p>
-
-      <div class="yh-meta fade-in">
-        <div class="yh-meta__item">
-          <div class="yh-meta__dt">Role</div>
-          <div class="yh-meta__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="yh-meta__item">
-          <div class="yh-meta__dt">Type</div>
-          <div class="yh-meta__dd">Academic Project<br />Brand System</div>
-        </div>
-        <div class="yh-meta__item">
-          <div class="yh-meta__dt">Scope</div>
-          <div class="yh-meta__dd">Logo, Identity<br />Exhibition Design</div>
-        </div>
-        <div class="yh-meta__item">
-          <div class="yh-meta__dt">Year</div>
-          <div class="yh-meta__dd">2024</div>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="yh-cover fade-in">
-    <img src="메인 이미지/5. yellow house/yellow house (1).webp"
-         alt="Yellow House 브랜드 커버" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       01 — BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec">
-    <div class="yh">
-      <div class="yh-grid">
-
-        <div class="yh-aside fade-in">
-          <div class="yh-lbl">
-            <span>Background</span>
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:0px">Yellow House</h1>
+            <p>신진 예술가의 작품을 전시하는 카페 브랜드입니다. 신진 작가가 큰 부담 없이 첫 전시를 열 수 있는 공간을 제안했습니다.</p>
           </div>
-          <div style="border-top: 1px solid rgba(128,128,128,0.25); padding-top: 20px; margin-top: 0;">
-            <span style="display:block;font-family:var(--yh-font);font-size:52px;font-weight:800;letter-spacing:-0.055em;line-height:1;color:var(--yh);margin-bottom:12px;">첫<br />전시</span>
-            <p class="yh-cap">신진 예술가에게<br />첫 전시는 쉽지 않습니다.<br />대관료, 관객 모으기, 작품 판매가 모두 부담이 됩니다.</p>
-          </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-yellowhouse.webp" aria-label="Yellow House 크게 보기"><img src="img/thumb-yellowhouse.webp" alt="Yellow House" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-        <div class="yh-main fade-in">
-          <h2 class="yh-h1">
-            관객이 전시장을 찾아오기를 기다리는 대신,<br />사람들이 이미 오는 곳에 작품을 걸면 어떨까
-          </h2>
-          <p class="yh-lead mt-blk">
-            대관료를 내려면 작품이 팔려야 하고, 관객을 모으려면 이름이 알려져 있어야 해서 처음 전시를 여는 작가에게는 부담이 큽니다.
-          </p>
-          <p class="yh-body mt-el">
-            보통은 작가가 공간을 빌리고 관객이 찾아오기를 기다려야 하는데, 알려지지 않은 작가에게는 그 기다림이 길어지기 쉽습니다.
-          </p>
-          <p class="yh-body mt-el">
-            그래서 사람이 이미 모이는 카페를 전시 공간으로 골랐습니다. 커피를 사러 온 손님이 자리에 앉으면 자연스럽게 작품을 보게 됩니다.
-            <strong>전시를 보러 따로 시간을 내지 않아도 일상에서 작품을 만날 수 있습니다.</strong>
-          </p>
-          <p class="yh-body mt-el">
-            작가는 부담을 덜고 첫 전시를 열 수 있고, 손님은 커피를 마시며 부담 없이 작품을 볼 수 있습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       02 — CONCEPT
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec yh-sec--off">
-    <div class="yh">
-      <div class="yh-grid">
-
-        <div class="yh-aside fade-in">
-          <div class="yh-lbl">
-            <span>Concept</span>
-          </div>
-        </div>
-
-        <div class="yh-main fade-in">
-          <h2 class="yh-h1">
-            집, 창문, 붓<br />세 가지 모티브
-          </h2>
-          <p class="yh-lead mt-blk">
-            로고만 봐도 어떤 공간인지 알 수 있도록 세 가지 모티브를 넣었습니다.
-          </p>
-          <p class="yh-body mt-el">
-            집은 작가를 맞이하는 공간을, 창문은 작품을 바라보는 시선을, 붓은 다음 작업으로 이어지는 창작을 뜻합니다.
-            <strong>세 모티브를 합쳐 하나의 심볼로 만들었습니다.</strong>
-          </p>
-        </div>
-
-      </div>
-
-      <div class="yh-motifs mt-blk fade-in">
-
-        <div class="yh-motif">
-          <div class="yh-motif__name">집</div>
-          <div class="yh-motif__val">Care / 케어</div>
-          <p class="yh-motif__body">
-            작가와 손님이 같은 공간에 머무는 편안한 장소를 뜻합니다.
-          </p>
-        </div>
-
-        <div class="yh-motif">
-          <div class="yh-motif__name">창문</div>
-          <div class="yh-motif__val">View / 시선</div>
-          <p class="yh-motif__body">
-            미술을 잘 몰라도 자리에 앉으면 작품이 자연스럽게 눈에 들어오는 공간을 뜻합니다.
-          </p>
-        </div>
-
-        <div class="yh-motif">
-          <div class="yh-motif__name">붓</div>
-          <div class="yh-motif__val">Creation / 창작</div>
-          <p class="yh-motif__body">
-            첫 전시가 작가의 다음 작업으로 이어지기를 바라는 마음을 담았습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Identity System Image -->
-  <div class="yh-imgblk fade-in">
-    <div class="yh-imgblk__bar">
-      <div class="yh yh-imgblk__inner">
-        <span class="yh-imgblk__name">Identity System</span>
-      </div>
-    </div>
-    <div class="yh">
-      <img src="메인 이미지/5. yellow house/yellow house (2).webp"
-           alt="Yellow House 아이덴티티 시스템" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       03 — DESIGN DECISIONS
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec">
-    <div class="yh">
-      <div class="yh-grid">
-
-        <div class="yh-aside fade-in">
-          <div class="yh-lbl">
-            <span>Design<br />Decisions</span>
-          </div>
-        </div>
-
-        <div class="yh-main fade-in">
-          <h2 class="yh-h1">
-            카페이면서<br />전시 공간으로 보이게
-          </h2>
-          <p class="yh-body mt-blk">
-            처음 본 사람이 "전시도 하는 카페구나"라고 알 수 있도록, 평범한 카페와 딱딱한 갤러리 사이의 인상을 목표로 했습니다.
-          </p>
-
-          <div class="yh-decisions">
-
-            <div class="yh-dec">
-              <div>
-                <div class="yh-dec__title">메인 색 노랑</div>
-                <p class="yh-dec__body">
-                  이름에서 출발한 노란색은 길에서 눈에 잘 띄어, 카페가 많은 거리에서도 쉽게 알아볼 수 있습니다.
-                </p>
-                <p class="yh-dec__why">
-                  <span class="yh-dec__why-tag">이유</span>
-                  카페에 흔한 베이지나 브라운 대신 밝고 활기찬 노랑을 써서 예술 공간의 느낌을 더했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="yh-dec">
-              <div>
-                <div class="yh-dec__title">보조 색 하늘색</div>
-                <p class="yh-dec__body">
-                  노란색만 쓰면 너무 강해 보여서 하늘색(#BAE3F9)을 함께 써 차분하게 균형을 잡았습니다.
-                </p>
-                <p class="yh-dec__why">
-                  <span class="yh-dec__why-tag">이유</span>
-                  흰색은 갤러리처럼 차갑게 느껴질 수 있어서 하늘색을 골랐습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="yh-dec">
-              <div>
-                <div class="yh-dec__title">굿즈와 패키지</div>
-                <p class="yh-dec__body">
-                  컵 슬리브, 브로셔, 패키지에도 전시 작품과 브랜드 디자인을 넣어, 손님이 카페를 나선 뒤에도 전시를 기억할 수 있게 했습니다.
-                </p>
-                <p class="yh-dec__why">
-                  <span class="yh-dec__why-tag">이유</span>
-                  신진 작가의 작품은 전시가 끝나면 쉽게 잊히기 때문에, 손에 들고 갈 수 있는 물건에 작품을 담았습니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Brand Application Image -->
-  <div class="yh-imgblk fade-in">
-    <div class="yh-imgblk__bar">
-      <div class="yh yh-imgblk__inner">
-        <span class="yh-imgblk__name">Brand Application</span>
-      </div>
-    </div>
-    <div class="yh">
-      <img src="메인 이미지/5. yellow house/yellow house (3).webp"
-           alt="Yellow House 브랜드 어플리케이션" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       04 — VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec yh-sec--off">
-    <div class="yh">
-      <div class="yh-grid">
-
-        <div class="yh-aside fade-in">
-          <div class="yh-lbl">
-            <span>Visual<br />System</span>
-          </div>
-        </div>
-
-        <div class="yh-main fade-in">
-          <h2 class="yh-h1">
-            공간의 분위기를<br />정하는 색
-          </h2>
-          <p class="yh-body mt-blk">
-            처음 본 사람이 들어가 보고 싶어지는 밝은 인상을 기준으로 색을 정했습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="yh-swatches mt-blk fade-in">
-        <div class="yh-sw yh-sw--yellow">
-          <span class="yh-sw__name">Yellow</span>
-          <span class="yh-sw__hex">#FFF100</span>
-        </div>
-        <div class="yh-sw yh-sw--sky">
-          <span class="yh-sw__name">Sky Blue</span>
-          <span class="yh-sw__hex">#BAE3F9</span>
-        </div>
-        <div class="yh-sw yh-sw--charcoal">
-          <span class="yh-sw__name">Charcoal</span>
-          <span class="yh-sw__hex">#1A1A1A</span>
-        </div>
-      </div>
-
-      <div class="yh-color-notes fade-in">
-        <div class="yh-color-note">
-          <div class="yh-color-note__lbl">Yellow</div>
-          <p class="yh-color-note__txt">
-            메인 색입니다. 밝고 반가운 인상을 주고, 거리에서 눈에 잘 띕니다.
-          </p>
-        </div>
-        <div class="yh-color-note">
-          <div class="yh-color-note__lbl">Sky Blue</div>
-          <p class="yh-color-note__txt">
-            보조 색입니다. 노란색이 너무 강해 보이지 않도록 차분하게 받쳐 줍니다.
-          </p>
-        </div>
-        <div class="yh-color-note">
-          <div class="yh-color-note__lbl">Charcoal</div>
-          <p class="yh-color-note__txt">
-            글자와 선에 씁니다. 순수한 검정보다 조금 부드러운 톤입니다.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- Mockup Collection Image -->
-  <div class="yh-imgblk fade-in">
-    <div class="yh-imgblk__bar">
-      <div class="yh yh-imgblk__inner">
-        <span class="yh-imgblk__name">Mockup Collection</span>
-      </div>
-    </div>
-    <img src="메인 이미지/5. yellow house/yellow house (4).webp"
-         alt="Yellow House 목업 컬렉션" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       05 — OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec">
-    <div class="yh">
-      <div class="yh-grid">
-
-        <div class="yh-aside fade-in">
-          <div class="yh-lbl">
-            <span>Outcome</span>
-          </div>
-        </div>
-
-        <div class="yh-main fade-in">
-          <h2 class="yh-h1">
-            카페 곳곳에<br />적용한 디자인
-          </h2>
-          <p class="yh-body mt-blk">
-            첫 기획 전시를 가정해 포스터부터 컵 슬리브까지 브랜드를 적용했습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="yh-outcomes fade-in">
-        <div class="yh-out">
-          <div class="yh-out__h">첫 기획 전시</div>
-          <div class="yh-out__lbl">명과 암, Light and Dark</div>
-          <p class="yh-out__body">
-            이응근 작가의 개인전으로, Yellow House의 첫 기획 전시입니다.
-          </p>
-        </div>
-        <div class="yh-out">
-          <div class="yh-out__h">전시 접점</div>
-          <div class="yh-out__lbl">포스터, 브로셔, 굿즈, 사인물, 패키지, 컵 슬리브</div>
-          <p class="yh-out__body">
-            공간 사인물부터 컵 슬리브까지 같은 디자인 규칙을 적용했습니다.
-          </p>
-        </div>
-        <div class="yh-out">
-          <div class="yh-out__h">경험의 흐름</div>
-          <div class="yh-out__lbl">공간 진입부터 퇴장까지</div>
-          <p class="yh-out__body">
-            들어올 때부터 커피를 들고 나갈 때까지 곳곳에서 전시를 만날 수 있습니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="yh-reflection fade-in">
-        <p class="yh-reflection__txt">
- 전시를 보러 따로 가지 않아도 커피 한 잔과 함께 <em>작품을 만날 수 있는 곳.</em>
- </p>
-        <p class="yh-reflection__attr">Yellow House 브랜드 메시지</p>
-        <p class="yh-reflection__note">
-          로고뿐 아니라 공간에서 쓰이는 작은 물건까지 함께 디자인하면서, 브랜드는 공간의 경험 전체를 만드는 일이라는 걸 배웠습니다.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       CREDITS + NEXT PROJECT
-  ════════════════════════════════════════════ -->
-  <section class="yh-sec">
-    <div class="yh">
-
-      <div class="yh-credits fade-in">
-        <div class="yh-cred">
-          <div class="yh-cred__dt">Project</div>
-          <div class="yh-cred__dd">Yellow House</div>
-        </div>
-        <div class="yh-cred">
-          <div class="yh-cred__dt">Year</div>
-          <div class="yh-cred__dd">2024</div>
-        </div>
-        <div class="yh-cred">
-          <div class="yh-cred__dt">Role</div>
-          <div class="yh-cred__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="yh-cred">
-          <div class="yh-cred__dt">Tools</div>
-          <div class="yh-cred__dd">Illustrator<br />Photoshop, Figma</div>
-        </div>
-        <div class="yh-cred">
-          <div class="yh-cred__dt">Scope</div>
-          <div class="yh-cred__dd">Logo, Identity<br />Exhibition Design</div>
-        </div>
-      </div>
-
-      <div class="yh-next fade-in">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="yh-next__lbl">Previous</p>
-          <a href="pacemaker.html" class="yh-next__link yh-next__link--prev">← Pacemaker</a>
+          <dt>과제</dt>
+          <dd>신진 예술가에게 첫 전시는 대관료와 관객 모으기가 부담입니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="yh-next__lbl">Next Project</p>
-          <a href="forcare.html" class="yh-next__link yh-next__link--next">
-            For Care <span class="yh-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>사람들이 이미 모이는 카페에 작품을 걸고, 집과 창문, 붓을 합친 심볼을 만들었습니다.</dd>
         </div>
-      </div>
+        <div>
+          <dt>결과물</dt>
+          <dd>로고, 전시 포스터, 패키지, 굿즈</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop, Figma</dd>
+        </div>
+      </dl>
 
-    </div>
-  </section>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">신진 작가가 작품을 걸 공간은 부족합니다</p>
+            <p>신진 작가와 관객이 만나기 어려운 이유를 정리했습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="ls">
+            <div><b>신진 예술가 증가</b><span>창작을 시작하는 사람은 늘지만 작업을 선보일 공간은 제한적입니다.</span></div>
+            <div><b>전시 공간 접근성</b><span>기존 갤러리는 진입 장벽이 높아 신진 작가에게 기회가 적습니다.</span></div>
+            <div><b>먼 전시장</b><span>전시가 특정 공간에 한정되어 일상에서 만나기 어렵습니다.</span></div>
+          </div>
+        </div>
+      </section>
 
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>사람들이 매일 들르는 카페를 전시 공간으로 삼았습니다. 작가는 꾸준히 작업을 걸고, 방문자는 커피를 마시는 동안 작품을 봅니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>전시 기회 부족</span> <i>+</i> <span>신진 예술가 증가</span></p>
+            <ol>
+              <li>일상 속 경험</li>
+              <li>카페 기반 전시</li>
+              <li>지속적인 작품 노출</li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>집 모양 위로 붓 자국이 지나가게 그렸습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.29412" style="--n:400;--t:106;--b:507;--a:#2f69ea;--sl:#b28900">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 4</i><i>직선 7</i><i>앵커 19</i><i>91.3 : 100</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>창문</b><span>바깥과의 소통</span></li>
+          <li><b>붓질</b><span>작가의 손길</span></li>
+        </ul>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>집과 창문, 붓질에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>집</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>창문</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>붓질</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#FFF100">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#FFF100" aria-pressed="true" aria-label="배경색 Yellow"><i style="background:#FFF100"></i>Yellow</button>
+                <button class="hx" data-copy="#FFF100" aria-label="#FFF100 복사">#FFF100</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#3750DD" aria-pressed="false" aria-label="배경색 Cobalt Blue"><i style="background:#3750DD"></i>Cobalt Blue</button>
+                <button class="hx" data-copy="#3750DD" aria-label="#3750DD 복사">#3750DD</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#1A1A1A" aria-pressed="false" aria-label="배경색 Charcoal"><i style="background:#1A1A1A"></i>Charcoal</button>
+                <button class="hx" data-copy="#1A1A1A" aria-label="#1A1A1A 복사">#1A1A1A</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="거리 포스터 크게 보기"><img src="img/yellowhouse-1.webp" alt="거리 포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="적용물 모음 크게 보기"><img src="img/yellowhouse-2.webp" alt="적용물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="머그 크게 보기"><img src="img/yellowhouse-3.webp" alt="머그" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="카페 패키지 크게 보기"><img src="img/yellowhouse-4.webp" alt="카페 패키지" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="매장 외관 크게 보기"><img src="img/yellowhouse-5.webp" alt="매장 외관" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="전시 포스터 크게 보기"><img src="img/yellowhouse-6.webp" alt="전시 포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>사람들이 이미 오는 카페에 작품을 걸었습니다</h4>
+            <div class="t">
+              <p>신진 예술가에게 첫 전시는 쉽지 않습니다. 대관료, 관객 모으기, 작품 판매가 모두 부담이 됩니다.</p>
+              <p class="lead">대관료를 내려면 작품이 팔려야 하고, 관객을 모으려면 이름이 알려져 있어야 해서 처음 전시를 여는 작가에게는 부담이 큽니다.</p>
+              <p>그래서 사람이 이미 모이는 카페를 전시 공간으로 골랐습니다. 커피를 사러 온 손님이 자리에 앉으면 작품을 보게 됩니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>콘셉트</h3>
+          <div class="s3">
+            <h4>집, 창문, 붓</h4>
+            <div class="t">
+              <p class="lead">로고만 봐도 어떤 공간인지 알 수 있게 했습니다.</p>
+              <p>집은 작가를 맞이하는 공간을, 창문은 작품을 바라보는 시선을, 붓은 다음 작업으로 이어지는 창작을 뜻합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>주요 결정</h3>
+          <div class="s3">
+            <h4>카페이면서 전시 공간으로 보이게</h4>
+            <div class="t">
+              <p>처음 본 사람이 "전시도 하는 카페구나"라고 알 수 있도록, 평범한 카페와 딱딱한 갤러리 사이의 인상을 목표로 했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">메인 색 노랑</b></div>
+              <div class="s2">
+                <p>이름에서 출발한 노란색은 길에서 눈에 잘 띄어, 카페가 많은 거리에서도 쉽게 알아볼 수 있습니다.</p>
+                <p>카페에 흔한 베이지나 브라운 대신 밝고 활기찬 노랑을 써서 예술 공간의 느낌을 더했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">보조 색 파랑</b></div>
+              <div class="s2">
+                <p>노란색만 쓰면 너무 강해 보여서 파랑(#3750DD)을 함께 써 균형을 잡았습니다.</p>
+                <p>흰색만 받치면 갤러리처럼 거리감이 느껴질 수 있어서 파랑을 골랐습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">굿즈와 패키지</b></div>
+              <div class="s2">
+                <p>컵 슬리브, 브로셔, 패키지에도 전시 작품과 브랜드 디자인을 넣어, 손님이 카페를 나선 뒤에도 전시를 기억할 수 있게 했습니다.</p>
+                <p>신진 작가의 작품은 전시가 끝나면 쉽게 잊히기 때문에, 손에 들고 갈 수 있는 물건에 작품을 담았습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>카페 곳곳에 적용한 디자인</h4>
+            <div class="t">
+              <p>첫 기획 전시를 가정해 포스터부터 컵 슬리브까지 브랜드를 적용했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">첫 기획 전시</b><small>명과 암, Light and Dark</small></div>
+              <div class="s2">
+                <p>이동근 작가의 개인전을 가정한 Yellow House의 첫 기획 전시입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">전시 접점</b><small>포스터, 브로셔, 굿즈, 사인물, 패키지, 컵 슬리브</small></div>
+              <div class="s2">
+                <p>공간 사인물부터 컵 슬리브까지 같은 디자인 규칙을 적용했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>로고부터 컵 슬리브까지 공간에서 쓰는 물건을 함께 디자인해 본 프로젝트입니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="forcare.html">
+        <div class="im"><img src="img/thumb-forcare.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>For Care</b></div>
+        <p class="s2">청각장애인을 위한 의료 앱 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/yellowhouse.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-
-

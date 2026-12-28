@@ -1,626 +1,338 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>Edustay | Jang Hoon Min</title>
-  <meta name="description" content="Edustay | 교육과 숙박을 연결하는 서비스 플랫폼 UX/UI 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: Edustay
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --es:      #6C47D4;
-      --es-lt:   #EDE8FD;
-      --es-dk:   #4A2FA8;
-      --es-05:   rgba(108, 71, 212, 0.07);
-      --es-10:   rgba(108, 71, 212, 0.13);
-      --es-off:  #F8F6FE;
-      --es-t1:   #111111;
-      --es-t2:   #444444;
-      --es-t3:   #999999;
-      --es-bdr:  #D4C8F0;
-      --es-pad:  var(--pad);
-      --es-sec:  80px;
-      --es-blk:  40px;
-      --es-el:   16px;
-    }
-    html.dark-mode {
-      --es-t1:  #FFFFFF;
-      --es-t2:  #E0D4F8;
-      --es-t3:  rgba(255, 255, 255, 0.6);
-      --es-bdr: rgba(255, 255, 255, 0.1);
-      --es-off: #110A24;
-    }
-    html.dark-mode .es-imgblk__bar { background: var(--es-off); }
-
-    .es { max-width: 1280px; margin: 0 auto; padding-left: var(--es-pad); padding-right: var(--es-pad); }
-
-    .es-sec { padding-top: var(--es-sec); padding-bottom: var(--es-sec); border-top: 1px solid var(--es-bdr); }
-    .es-sec--off { background: var(--es-off); }
-
-    .es-lbl {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--es); margin-bottom: var(--es-blk);
-    }
-    .es-lbl__bar { width: 20px; height: 1px; background: var(--es); flex-shrink: 0; }
-
-    .es-lead { font-size: 20px; font-weight: 500; line-height: 1.65; letter-spacing: -0.015em; color: var(--es-t1); }
-    .es-body { font-size: 16px; font-weight: 400; line-height: 1.85; color: var(--es-t2); }
-    .es-body + .es-body { margin-top: var(--es-el); }
-    .es-body strong { font-weight: 600; color: var(--es-t1); }
-    .es-body em { color: var(--es); font-weight: 600; }
-
-    .mt-blk { margin-top: var(--es-blk); }
-    .mt-el  { margin-top: var(--es-el); }
-
-    /* HERO */
-    .es-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--es-sec);
-      border-bottom: 1px solid var(--es-bdr);
-      background: var(--es-off);
-    }
-    .es-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--es-t3);
-      text-decoration: none; margin-bottom: var(--es-blk); transition: color 0.2s;
-    }
-    .es-back:hover { color: var(--es-t1); }
-    .es-hero__eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--es); margin-bottom: 32px;
-    }
-    .es-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--es); }
-    .es-hero__eyebrow-yr   { color: var(--es-t3); }
-    .es-hero__title {
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
-      color: var(--es); margin-bottom: 28px;
-    }
-    .es-hero__title span { color: inherit; }
-    .es-hero__sub { font-size: 18px; font-weight: 400; line-height: 1.7; color: var(--es-t2); max-width: 560px; }
-    .es-hero__award {
-      display: inline-flex; align-items: center; gap: 10px;
-      margin-top: 20px; padding: 10px 16px;
-      background: var(--es-lt); border-left: none;
-      font-size: 13px; font-weight: 600; color: var(--es-dk);
-    }
-    .es-meta {
-      display: flex;
-      gap: 0;
-      border-top: 1px solid var(--es-bdr);
-      margin-top: var(--es-blk);
-    }
-    .es-meta__item {
-      padding: 1.25rem 2.5rem 1.25rem 0;
-      margin-right: 2.5rem;
-      border-right: 1px solid var(--es-bdr);
-      border-top: 3px solid transparent;
-    }
-    .es-meta__item:first-child { border-top-color: var(--es); }
-    .es-meta__item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
-    .es-meta__dt { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-t3); margin: 0 0 6px; }
-    .es-meta__dd { font-size: 14px; font-weight: 600; line-height: 1; color: var(--es-t1); margin: 0; }
-
-    /* IMAGES */
-    .es-cover { width: 100%; line-height: 0; }
-    .es-cover img { display: block; width: 100%; height: auto; }
-    .es-imgblk { background: var(--es-off); }
-    .es-imgblk__bar { background: #fff; border-top: 1px solid var(--es-bdr); border-bottom: 1px solid var(--es-bdr); }
-    .es-imgblk__inner { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
-    .es-imgblk__name { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--es-t3); white-space: nowrap; }
-    .es-imgblk__rule { flex: 1; height: 1px; background: var(--es-bdr); }
-    .es-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* APP SCREENS (phone mockup row) */
-    .es-screens {
-      display: flex; gap: 20px; justify-content: center;
-      padding: 48px var(--es-pad); background: var(--es-off);
-      border-top: 1px solid var(--es-bdr); border-bottom: 1px solid var(--es-bdr);
-    }
-    .es-screen {
-      width: 220px; flex-shrink: 0;
-      overflow: hidden; border-radius: 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      aspect-ratio: 393/852;
-    }
-    .es-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .es-screen__label {
-      text-align: center; font-size: 11px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--es-t3); margin-top: 12px;
-    }
-    .es-screen-wrap { display: flex; flex-direction: column; align-items: center; }
-
-    /* INSIGHT */
-    .es-insight {
-      border-left: none; padding: 24px 32px;
-      background: var(--es-05); margin-top: var(--es-blk); margin-bottom: var(--es-blk);
-    }
-    .es-insight__txt { font-size: 19px; font-weight: 600; line-height: 1.65; letter-spacing: -0.02em; color: var(--es-t1); }
-    .es-insight__txt em { color: var(--es); }
-
-    /* OBSERVATIONS */
-    .es-obs { margin-top: var(--es-blk); display: flex; flex-direction: column; }
-    .es-ob {
-      padding: 28px 0; border-bottom: 1px solid var(--es-bdr);
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
-    }
-    .es-ob:first-child { border-top: 1px solid var(--es-bdr); }
-    .es-ob__n { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--es-t3); padding-top: 2px; }
-    .es-ob__title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--es-t1); margin-bottom: 8px; }
-    .es-ob__body { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--es-t2); }
-
-    /* FEATURES GRID (3-col) */
-    .es-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: var(--es-blk); }
-    .es-feature { background: var(--es-off); padding: 2rem 1.8rem; border-top: 1px solid rgba(128,128,128,0.25); }
-    .es-feature__num { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--es-t3); margin-bottom: 0.8rem; }
-    .es-feature__name { font-size: 1.05rem; font-weight: 700; color: var(--es-t1); margin-bottom: 0.25rem; }
-    .es-feature__kw { font-size: 0.72rem; font-weight: 700; color: var(--es); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .es-feature__desc { font-size: 0.85rem; color: var(--es-t2); line-height: 1.75; }
-
-    /* SWATCHES */
-    .es-swatches { display: flex; gap: 2px; margin-top: var(--es-blk); }
-    .es-sw { flex: 1; min-height: 80px; display: flex; align-items: flex-end; padding: 0.75rem 1rem; }
-    .es-sw__label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; }
-    .es-color-notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 2px; }
-    .es-cn { background: var(--es-off); padding: 1.5rem 1.8rem; }
-    .es-cn__dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 0.8rem; }
-    .es-cn__name { font-size: 0.9rem; font-weight: 700; color: var(--es-t1); margin-bottom: 0.3rem; }
-    .es-cn__why  { font-size: 0.82rem; color: var(--es-t2); line-height: 1.7; }
-
-    /* OUTCOMES */
-    .es-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: var(--es-blk); }
-    .es-outcome { background: var(--es-off); padding: 2rem 1.6rem; }
-    .es-outcome__icon { font-size: 1.3rem; font-weight: 600; color: var(--es); margin-bottom: 0.8rem; display: block; }
-    .es-outcome__title { font-size: 0.95rem; font-weight: 700; color: var(--es-t1); margin-bottom: 0.4rem; }
-    .es-outcome__desc  { font-size: 0.82rem; color: var(--es-t2); line-height: 1.7; }
-
-    /* REFLECTION */
-    .es-reflection { background: var(--es-dk); padding: 64px var(--es-pad); }
-    .es-reflection__lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
-    .es-reflection__txt { font-size: clamp(22px, 3vw, 32px); font-weight: 600; line-height: 1.6; letter-spacing: -0.025em; color: #fff; max-width: 720px; }
-    .es-reflection__txt em { color: rgba(232,240,248,0.75); }
-    .es-reflection__note { font-size: 14px; font-weight: 400; line-height: 1.8; color: rgba(255,255,255,0.45); margin-top: 24px; max-width: 560px; }
-
-    /* CREDITS + NEXT */
-    .es-credits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--es-bdr); }
-    .es-cred { padding: 24px 0; }
-    .es-cred + .es-cred { padding-left: 24px; border-left: 1px solid var(--es-bdr); }
-    .es-cred__dt { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-t3); margin-bottom: 8px; }
-    .es-cred__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--es-t1); }
-    .es-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--es-bdr); padding-top: 28px;
-    }
-    .es-next__lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--es-t3); margin-bottom: 12px; }
-    .es-next__link { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s; }
-    .es-next__link--prev { font-size: 20px; color: var(--es-t3); }
-    .es-next__link--prev:hover { color: var(--es-t1); }
-    .es-next__link--next { font-size: 28px; color: var(--es-t1); }
-    .es-next__link--next:hover { color: var(--es); }
-    .es-next__arrow { transition: transform 0.2s; }
-    .es-next__link--next:hover .es-next__arrow { transform: translateX(5px); }
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .es-features { grid-template-columns: 1fr 1fr; }
-      .es-color-notes { grid-template-columns: 1fr; }
-      .es-outcomes { grid-template-columns: 1fr 1fr; }
-      .es-screens { flex-wrap: wrap; }
-    }
-    @media (max-width: 768px) {
-      :root { --es-sec: 56px; --es-blk: 32px; }
-      .es-hero { padding-top: calc(var(--nav-h, 64px) + 2.5rem); }
-      .es-hero__title { font-size: clamp(44px, 14vw, 72px); }
-      .es-features { grid-template-columns: 1fr; }
-      .es-outcomes { grid-template-columns: 1fr; }
-      .es-credits { grid-template-columns: 1fr 1fr; }
-      .es-cred { padding: 18px; }
-      .es-cred + .es-cred { border-left: none; }
-      .es-reflection { padding: 40px 24px; }
-      .es-swatches { flex-direction: column; }
-      .es-insight { padding: 20px 24px; }
-      .es-insight__txt { font-size: 17px; }
-      .es-screens { padding: 32px 24px; gap: 12px; }
-      .es-screen { width: 160px; }
-    }
-
-    /* FEATURE SCREEN GROUPS */
-    .es-screens--noborder { border-top: none; }
-    .es-fgroup { background: var(--es-off); }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .es-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .es-insight::before, .es-insight::after { display: none !important; }
-    .es-insight__label { display: none !important; }
-    .es-insight__txt, .es-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .es-insight__txt em, .es-insight__text em, .es-insight__txt strong, .es-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .es-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .es-outcome, .es-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .es-outcome::before, .es-out::before, .es-outcome::after, .es-out::after { display: none !important; }
-    .es-outcome > *, .es-out > * { grid-column: 2; margin: 0 !important; }
-    .es-outcome .es-outcome__title, .es-out .es-outcome__title, .es-outcome .es-out__h, .es-out .es-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .es-outcome .es-out__lbl, .es-out .es-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .es-outcome .es-outcome__label, .es-out .es-outcome__label { display: none !important; }
-    .es-outcome .es-outcome__desc, .es-out .es-outcome__desc, .es-outcome .es-outcome__body, .es-out .es-outcome__body, .es-outcome .es-out__body, .es-out .es-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .es-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .es-reflection::before, .es-reflection::after { display: none !important; }
-    .es-reflection__inner { max-width: 720px; }
-    .es-reflection__label, .es-reflection__lbl { color: var(--t3) !important; }
-    .es-reflection__quote, .es-reflection__txt, .es-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .es-reflection__quote em, .es-reflection__txt em, .es-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .es-reflection__quote::before, .es-reflection__quote::after, .es-reflection__txt::before, .es-reflection__txt::after { content: none !important; display: none !important; }
-    .es-reflection__body, .es-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .es-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .es-outcome, .es-out { grid-template-columns: 1fr; }
-      .es-outcome .es-outcome__title, .es-out .es-outcome__title, .es-outcome .es-out__h, .es-out .es-out__h { grid-row: auto; }
-      .es-outcome > *, .es-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="neulpureun.html" class="proj-pager__link">← Neulpureun</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="nunchi.html" class="proj-pager__link">Nunchi →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"  class="mobile-link">About</a></li>
-      <li><a href="profile.html"      class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"   class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- HERO -->
-  <header class="es-hero">
-    <div class="es">
-      <a href="neulpureun.html" class="es-back">← Neulpureun</a>
-
-      <div class="es-hero__eyebrow">
-        <span>UX/UI Design, Team Project</span>
-        <span class="es-hero__eyebrow-yr">&ensp;2025</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>Edustay, Jang Hoon Min</title>
+    <meta name="description" content="홈스테이로 유학하는 학생을 위해 학습과 숙박을 잇는 플랫폼입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Edustay, Jang Hoon Min">
+    <meta property="og:description" content="홈스테이로 유학하는 학생을 위해 학습과 숙박을 잇는 플랫폼입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-edustay.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#6722FF" data-page="edustay">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">UX/UI Design, Team Project</a></span>
       </div>
 
-      <h1 class="es-hero__title">
-        Edu<span>stay</span>
-      </h1>
-      <p class="es-hero__sub">
-        해외 홈스테이로 유학을 떠나는 미성년 학생들을 위한<br />
-        학습과 숙박을 잇는 플랫폼 UX/UI 디자인
-      </p>
-      <div class="es-hero__award">
-        제8회 GCD4FE, 동아시아 우수 기획상 (Best Planning Award)
-      </div>
-
-      <div class="es-meta">
-        <div class="es-meta__item">
-          <p class="es-meta__dt">Role</p>
-          <p class="es-meta__dd">Key Visual, UX/UI Design, Motion Video</p>
-        </div>
-        <div class="es-meta__item">
-          <p class="es-meta__dt">Type</p>
-          <p class="es-meta__dd">4인 팀</p>
-        </div>
-        <div class="es-meta__item">
-          <p class="es-meta__dt">Year</p>
-          <p class="es-meta__dd">2025</p>
-        </div>
-        <div class="es-meta__item">
-          <p class="es-meta__dt">Scope</p>
-          <p class="es-meta__dd">UX Research, App Design</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="es-cover">
-    <img src="메인 이미지/9. Edustay/edustay 썸네일.webp" alt="Edustay 썸네일" />
-  </div>
-
-  <!-- 01 BACKGROUND -->
-  <section class="es-sec">
-    <div class="es">
-      <div class="es-lbl">Background</div>
-
-      <p class="es-lead">
-        해외 홈스테이로 유학을 떠나는 미성년 학생들.<br />
-        언어, 호스트 정보, 학습 관리에서 어려움을 겪습니다.
-      </p>
-
-      <p class="es-body mt-blk">
-        호스트와 말이 잘 통하지 않고, 호스트를 믿을 만한 정보가 부족하며, 머무는 동안 공부 관리가 끊기기 쉽습니다.<br />
-        Edustay는 이 세 가지를 한 앱에서 해결하려고 했습니다.
-      </p>
-
-      <div class="es-insight">
-        <p class="es-insight__txt">머무는 집과 호스트도 학습 환경의 일부라고 보고 기능을 정했습니다.</p>
-      </div>
-
-      <div class="es-obs">
-        <div class="es-ob">
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
           <div>
-            <p class="es-ob__title">호스트와 언어가 통하지 않습니다</p>
-            <p class="es-ob__body">
-              입실 일정이나 생활 정보를 묻고 싶어도 언어가 달라 어렵습니다. 번역 앱을 따로 켜야 하고, 번역이 어색할 때도 많습니다.
-            </p>
+            <h1 style="--ink-x:-1.9px">Edustay</h1>
+            <p>홈스테이로 유학하는 학생을 위해 학습과 숙박을 잇는 플랫폼입니다.</p>
+            <p class="award">제8회 GCD4FE, 동아시아 우수 기획상 (Best Planning Award)</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2025</span></div>
         </div>
-        <div class="es-ob">
-          <div>
-            <p class="es-ob__title">호스트에 대한 정보가 부족합니다</p>
-            <p class="es-ob__body">
-              기존 플랫폼은 별점과 후기 위주라, 호스트의 직업이나 가족 구성처럼 낯선 집에 머물기 전에 알고 싶은 정보가 부족했습니다.
-            </p>
-          </div>
-        </div>
-        <div class="es-ob">
-          <div>
-            <p class="es-ob__title">체류 중 학습 관리가 끊깁니다</p>
-            <p class="es-ob__body">
-              홈스테이 기간에 일정과 진도를 관리할 도구가 없어 공부가 끊기기 쉬웠습니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/edustay-cover.webp" aria-label="Edustay 크게 보기"><img src="img/thumb-edustay.webp" alt="Edustay" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <div class="es-fgroup">
-    <div class="es-imgblk__bar">
-      <div class="es">
-        <div class="es-imgblk__inner">
-          <span class="es-imgblk__name">서비스 개요</span>
-        </div>
-      </div>
-    </div>
-    <div class="es-imgblk">
-      <img src="메인 이미지/9. Edustay/edustay 2p.webp" alt="Edustay 배경, 문제 정의, 방향 정리" />
-    </div>
-  </div>
-
-  <!-- 02 CONCEPT -->
-  <section class="es-sec es-sec--off">
-    <div class="es">
-      <div class="es-lbl">UX Concept</div>
-
-      <p class="es-lead">
-        주요 기능 세 가지<br />
-        학습 관리, 번역 채팅, 신원 인증
-      </p>
-
-      <p class="es-body mt-blk">
-        숙소 예약뿐 아니라 머무는 동안의 공부까지 도울 수 있도록 AI 코치, AI 번역, 신원 인증 기능을 넣었습니다.
-      </p>
-
-      <div class="es-features">
-        <div class="es-feature">
-          <p class="es-feature__name">AI 학습 코치, EduChat</p>
-          <p class="es-feature__kw">AI Coach, Learning Plan</p>
-          <p class="es-feature__desc">
-            홈 화면에서 AI 학습 코치가 학습 계획을 제안합니다. 일정, 진도, 포트폴리오, 활동 기록을 한곳에서 봅니다.
-          </p>
-        </div>
-        <div class="es-feature">
-          <p class="es-feature__name">AI 자동번역 채팅</p>
-          <p class="es-feature__kw">Chat, Auto-Translation</p>
-          <p class="es-feature__desc">
-            채팅 화면에서 AI 번역 버튼을 누르면 한국어와 영어를 바로 바꿔 볼 수 있습니다. 여러 호스트와의 대화를 한 목록에서 관리합니다.
-          </p>
-        </div>
-        <div class="es-feature">
-          <p class="es-feature__name">신분인증, 호스트 정보</p>
-          <p class="es-feature__kw">Trust, Verification</p>
-          <p class="es-feature__desc">
-            주민등록증과 여권으로 4단계 신원 인증을 거칩니다. 호스트 프로필에는 직업, 가족 구성, 편의시설을 보여 줍니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="es-fgroup">
-    <div class="es-imgblk__bar">
-      <div class="es">
-        <div class="es-imgblk__inner">
-          <span class="es-imgblk__name">키비주얼, 앱 화면, 영상</span>
-        </div>
-      </div>
-    </div>
-    <div class="es-imgblk">
-      <img src="메인 이미지/9. Edustay/edustay 3p.webp" alt="Edustay 키비주얼 포스터, 주요 앱 화면, 영상 콘티" />
-    </div>
-  </div>
-
-  <!-- 03 VISUAL SYSTEM -->
-  <section class="es-sec">
-    <div class="es">
-      <div class="es-lbl">Visual System</div>
-
-      <p class="es-lead">
-        메인 색은<br />
-        보라색입니다.
-      </p>
-
-      <p class="es-body mt-blk">
-        공부 앱이지만 너무 딱딱하지 않고, 여행 서비스의 느낌도 함께 낼 수 있는 보라색을 골랐습니다.
-      </p>
-
-      <div class="es-swatches">
-        <div class="es-sw" style="background:#6C47D4;">
-          <span class="es-sw__label" style="color:rgba(255,255,255,0.9);">#6C47D4  Edu Purple</span>
-        </div>
-        <div class="es-sw" style="background:#EDE8FD; border:1px solid rgba(0,0,0,0.06);">
-          <span class="es-sw__label" style="color:#6C47D4;">#EDE8FD  Light Lavender</span>
-        </div>
-        <div class="es-sw" style="background:#4A2FA8;">
-          <span class="es-sw__label" style="color:rgba(255,255,255,0.9);">#4A2FA8  Deep Purple</span>
-        </div>
-        <div class="es-sw" style="background:#111111;">
-          <span class="es-sw__label" style="color:rgba(255,255,255,0.7);">#111111  Dark</span>
-        </div>
-        <div class="es-sw" style="background:#F8F6FE; border:1px solid rgba(0,0,0,0.06);">
-          <span class="es-sw__label" style="color:#999;">#F8F6FE  Off White</span>
-        </div>
-      </div>
-
-      <div class="es-color-notes">
-        <div class="es-cn">
-          <div class="es-cn__dot" style="background:#6C47D4;"></div>
-          <p class="es-cn__name">Edu Purple #6C47D4</p>
-          <p class="es-cn__why">
-            앱 전체의 기본 색입니다.
-          </p>
-        </div>
-        <div class="es-cn">
-          <div class="es-cn__dot" style="background:#4A2FA8;"></div>
-          <p class="es-cn__name">Deep Purple #4A2FA8</p>
-          <p class="es-cn__why">
-            버튼, 헤더, 강조 요소에 씁니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 OUTCOME -->
-  <section class="es-sec es-sec--off">
-    <div class="es">
-      <div class="es-lbl">Outcome</div>
-
-      <p class="es-lead">
-        GCD4FE 동아시아 우수 기획상 수상.<br />
-        
-      </p>
-
-      <p class="es-body mt-blk">
-        4명이 한 팀으로 서비스를 기획하고 디자인했습니다. 저는 키비주얼, UX/UI 디자인, 30초 소개 영상 편집을 맡았습니다.<br />
-        <strong>제8회 GCD4FE에서 동아시아 우수 기획상을 받았습니다.</strong>
-      </p>
-
-      <div class="es-outcomes">
-        <div class="es-outcome">
-          <p class="es-outcome__title">AI 학습 코치, EduChat</p>
-          <p class="es-outcome__desc">홈 화면에서 AI 코치가 학습 계획, 진도, 포트폴리오를 관리합니다.</p>
-        </div>
-        <div class="es-outcome">
-          <p class="es-outcome__title">AI 자동번역 채팅</p>
-          <p class="es-outcome__desc">한국어와 영어를 바로 바꿔 보며 호스트와 대화합니다.</p>
-        </div>
-        <div class="es-outcome">
-          <p class="es-outcome__title">철저한 신분인증</p>
-          <p class="es-outcome__desc">주민등록증과 여권으로 4단계 신원 인증을 합니다.</p>
-        </div>
-        <div class="es-outcome">
-          <p class="es-outcome__title">투명한 호스트 정보</p>
-          <p class="es-outcome__desc">직업, 가족 구성, 편의시설을 보여 줍니다.</p>
-        </div>
-        <div class="es-outcome">
-          <p class="es-outcome__title">학습 플랜, 활동 로그</p>
-          <p class="es-outcome__desc">일정, 미션, 진도율을 한 화면에서 확인합니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REFLECTION -->
-  <div class="es-reflection">
-    <div class="es">
-      <p class="es-reflection__lbl">Design Reflection</p>
-      <p class="es-reflection__txt">
- 팀 프로젝트에서 <em>맡은 역할</em>
- </p>
-      <p class="es-reflection__note">
-        키비주얼과 앱 화면을 디자인하고, 공모전 제출용 30초 영상을 편집했습니다.
-      </p>
-    </div>
-  </div>
-
-  <!-- CREDITS -->
-  <section class="es-sec">
-    <div class="es">
-      <div class="es-credits">
-        <div class="es-cred"><p class="es-cred__dt">Project</p><p class="es-cred__dd">Edustay</p></div>
-        <div class="es-cred"><p class="es-cred__dt">Year</p><p class="es-cred__dd">2025</p></div>
-        <div class="es-cred"><p class="es-cred__dt">Role</p><p class="es-cred__dd">Key Visual, UX/UI Design, Motion Video</p></div>
-        <div class="es-cred"><p class="es-cred__dt">Tools</p><p class="es-cred__dd">Figma, Illustrator, Premiere Pro</p></div>
-      </div>
-
-      <div class="es-next">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="es-next__lbl">Previous</p>
-          <a href="neulpureun.html" class="es-next__link es-next__link--prev">← 늘푸른</a>
+          <dt>과제</dt>
+          <dd>홈스테이로 유학하는 학생은 언어, 호스트 정보, 학습 관리에서 어려움을 겪습니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="es-next__lbl">Next Project</p>
-          <a href="nunchi.html" class="es-next__link es-next__link--next">
-            눈치코치 <span class="es-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>학습 관리, 번역 채팅, 신원 인증을 한 앱에 모았습니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>키비주얼, 앱 화면, 소개 영상</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Key Visual, UX/UI Design, Motion Video<br>공모전 작업, 4인 팀<br>Figma, Illustrator, Premiere Pro</dd>
+        </div>
+      </dl>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">기존 홈스테이 플랫폼은 숙소 연결에 머물러 있습니다</p>
+            <p>청소년이 안심하고 머물며 공부하기에는 부족한 점이 있었습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="ls">
+            <div><b>신뢰 부족</b><span>호스트 검증이 부족해 청소년 게스트가 안심하고 고르기 어렵습니다.</span></div>
+            <div><b>생활 방식 불일치</b><span>식습관, 가족 구성, 언어 수준을 모른 채 매칭되어 갈등이 생깁니다.</span></div>
+            <div><b>학습 지원 부재</b><span>머무는 동안 언어와 문화를 익히도록 돕는 체계적인 장치가 없습니다.</span></div>
+          </div>
+          <p class="src">사용자 리서치 및 기존 홈스테이 플랫폼 분석, Edustay 디자인 보고서</p>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>교육자 출신 멘토형 호스트와 학생을 연결하는 교육형 홈스테이입니다. 생활 방식과 학습 목적에 맞춘 AI 매칭, 대화 중에 주어지는 언어 미션, 결과를 모아 주는 자동 포트폴리오로 머무는 동안의 공부를 잇습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>신뢰 부족</span> <i>+</i> <span>생활 방식 불일치</span> <i>+</i> <span>학습 지원 부재</span></p>
+            <ol>
+              <li>호스트 검증</li>
+              <li>AI 맞춤 매칭</li>
+              <li>미션과 포트폴리오</li>
+            </ol>
+          </div>
+        </div>
+        <div class="g g3 stp" style="--bd:#F1ECFF">
+          <figure class="c cap2">
+            <button class="shot" aria-label="호스트 검증 크게 보기"><img src="img/edustay-app-5.webp" alt="호스트 검증" width="660" height="1431" loading="lazy" decoding="async" style="--y:52.9%"></button>
+            <figcaption><b>호스트 검증</b>직업, 가족 구성, 후기를 예약 전에 확인합니다.</figcaption>
+          </figure>
+          <figure class="c cap2">
+            <button class="shot" aria-label="AI 맞춤 매칭 크게 보기"><img src="img/edustay-app-2.webp" alt="AI 맞춤 매칭" width="660" height="1431" loading="lazy" decoding="async" style="--y:54.8%"></button>
+            <figcaption><b>AI 맞춤 매칭</b>함께 살 가족과 학습 방식을 고르면 맞는 집을 추천합니다.</figcaption>
+          </figure>
+          <figure class="c cap2">
+            <button class="shot" aria-label="미션과 포트폴리오 크게 보기"><img src="img/edustay-app-3.webp" alt="미션과 포트폴리오" width="660" height="1431" loading="lazy" decoding="async" style="--y:71.3%"></button>
+            <figcaption><b>미션과 포트폴리오</b>언어 미션과 활동 기록이 자동으로 쌓입니다.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#6722FF">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#6722FF" aria-pressed="true" aria-label="배경색 Edu Purple"><i style="background:#6722FF"></i>Edu Purple</button>
+                <button class="hx" data-copy="#6722FF" aria-label="#6722FF 복사">#6722FF</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#EDE8FD" aria-pressed="false" aria-label="배경색 Light Lavender"><i style="background:#EDE8FD"></i>Light Lavender</button>
+                <button class="hx" data-copy="#EDE8FD" aria-label="#EDE8FD 복사">#EDE8FD</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#4A2FA8" aria-pressed="false" aria-label="배경색 Deep Purple"><i style="background:#4A2FA8"></i>Deep Purple</button>
+                <button class="hx" data-copy="#4A2FA8" aria-label="#4A2FA8 복사">#4A2FA8</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#111111" aria-pressed="false" aria-label="배경색 Dark"><i style="background:#111111"></i>Dark</button>
+                <button class="hx" data-copy="#111111" aria-label="#111111 복사">#111111</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F8F6FE" aria-pressed="false" aria-label="배경색 Off White"><i style="background:#F8F6FE"></i>Off White</button>
+                <button class="hx" data-copy="#F8F6FE" aria-label="#F8F6FE 복사">#F8F6FE</button>
+              </div>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="가족 구성 필터, 번역 채팅, 호스트 정보 크게 보기"><img src="img/edustay-three.webp" alt="가족 구성 필터, 번역 채팅, 호스트 정보" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="숙소 검색 크게 보기"><img src="img/edustay-hand.webp" alt="숙소 검색" width="1500" height="1126" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="번역 채팅 크게 보기"><img src="img/edustay-two.webp" alt="번역 채팅" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="소개 영상 크게 보기"><img src="img/edustay-tablet.webp" alt="소개 영상" width="1500" height="1126" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="키비주얼 현수막 크게 보기"><img src="img/edustay-banner.webp" alt="키비주얼 현수막" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="Edustay 로고 크게 보기"><img src="img/edustay-logo.webp" alt="Edustay 로고" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+        <div class="g ">
+          <figure class="c rps">
+            <button class="shot" aria-label="키비주얼 포스터 크게 보기"><img src="img/edustay-poster.webp" alt="키비주얼 포스터" width="1200" height="2700" decoding="async" loading="lazy"></button>
+            <figcaption>키비주얼 포스터</figcaption>
+          </figure>
+          <div class="bed fr s3" style="--bd:#F1ECFF">
+            <figure class="c ">
+              <button class="shot" aria-label="숙소 검색 크게 보기"><img src="img/edustay-app-1.webp" alt="숙소 검색" width="660" height="1431" decoding="async" loading="lazy"></button>
+              <figcaption>숙소 검색</figcaption>
+            </figure>
+            <figure class="c ">
+              <button class="shot" aria-label="AI 학습 코치 크게 보기"><img src="img/edustay-app-3.webp" alt="AI 학습 코치" width="660" height="1431" decoding="async" loading="lazy"></button>
+              <figcaption>AI 학습 코치</figcaption>
+            </figure>
+            <figure class="c ">
+              <button class="shot" aria-label="번역 채팅 크게 보기"><img src="img/edustay-app-4.webp" alt="번역 채팅" width="660" height="1431" decoding="async" loading="lazy"></button>
+              <figcaption>번역 채팅</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="g ">
+          <figure class="c s2 r169 ed">
+            <button class="shot" aria-label="학습 화면 설명 크게 보기"><img src="img/edustay-outcome.webp" alt="학습 화면 설명" width="1800" height="998" decoding="async" loading="lazy"></button>
+            <figcaption>학습 화면</figcaption>
+          </figure>
+          <figure class="c s2 r169 ed">
+            <button class="shot" aria-label="호스트 프로필 등록 설명 크게 보기"><img src="img/edustay-host.webp" alt="호스트 프로필 등록 설명" width="1800" height="1013" decoding="async" loading="lazy"></button>
+            <figcaption>호스트 프로필 등록</figcaption>
+          </figure>
+        </div>
+        <div class="g g3">
+          <figure class="c rvd">
+            <button class="shot" aria-label="소개 영상, 여는 문장 크게 보기"><img src="img/edustay-cut-1.webp" alt="소개 영상, 여는 문장" width="1100" height="619" decoding="async" loading="lazy"></button>
+            <figcaption>소개 영상, 여는 문장</figcaption>
+          </figure>
+          <figure class="c rvd">
+            <button class="shot" aria-label="소개 영상, 호스트 지도 크게 보기"><img src="img/edustay-cut-4.webp" alt="소개 영상, 호스트 지도" width="1100" height="619" decoding="async" loading="lazy"></button>
+            <figcaption>소개 영상, 호스트 지도</figcaption>
+          </figure>
+          <figure class="c rvd">
+            <button class="shot" aria-label="소개 영상, 번역 채팅 크게 보기"><img src="img/edustay-cut-5.webp" alt="소개 영상, 번역 채팅" width="1100" height="619" decoding="async" loading="lazy"></button>
+            <figcaption>소개 영상, 번역 채팅</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>홈스테이로 유학하는 미성년 학생은 언어, 호스트 정보, 학습 관리에서 어려움을 겪습니다</h4>
+            <div class="t">
+              <p>호스트와 말이 잘 통하지 않고, 믿을 만한 정보가 부족하고, 머무는 동안 공부가 끊기기 쉽습니다. Edustay는 이 문제를 한 앱에서 풀었습니다.</p>
+              <p>머무는 집과 호스트도 학습 환경의 일부라고 보고 기능을 정했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">호스트와 언어가 통하지 않습니다</b></div>
+              <div class="s2">
+                <p>입실 일정이나 생활 정보를 묻고 싶어도 언어가 달라 어렵습니다. 번역 앱을 따로 켜야 하고, 번역이 어색할 때도 많습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">호스트에 대한 정보가 부족합니다</b></div>
+              <div class="s2">
+                <p>기존 플랫폼은 별점과 후기 위주라, 호스트의 직업이나 가족 구성처럼 낯선 집에 머물기 전에 알고 싶은 정보가 부족했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">체류 중 학습 관리가 끊깁니다</b></div>
+              <div class="s2">
+                <p>홈스테이 기간에 일정과 진도를 관리할 도구가 없어 공부가 끊기기 쉬웠습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>주요 기능</h3>
+          <div class="s3">
+            <h4>학습 관리, 번역 채팅, 신원 인증</h4>
+            <div class="t">
+              <p>숙소를 예약한 뒤 머무는 동안의 공부도 돕도록 AI 코치, AI 번역, 신원 인증 기능을 넣었습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">AI 학습 코치, EduChat</b></div>
+              <div class="s2">
+                <p>홈 화면에서 AI 학습 코치가 학습 계획을 제안합니다. 일정, 진도, 포트폴리오, 활동 기록을 한곳에서 봅니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">AI 자동번역 채팅</b></div>
+              <div class="s2">
+                <p>채팅 화면에서 AI 번역 버튼을 누르면 한국어와 영어를 바로 바꿔 볼 수 있습니다. 여러 호스트와의 대화를 한 목록에서 관리합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">신원 인증, 호스트 정보</b></div>
+              <div class="s2">
+                <p>신분증과 여권으로 4단계 신원 인증을 거칩니다. 호스트 프로필에는 직업, 가족 구성, 편의시설을 보여 줍니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>메인 색은 보라색입니다</h4>
+            <div class="t">
+              <p>공부 앱의 딱딱함을 덜고 여행 서비스의 느낌도 낼 수 있는 보라색을 골랐습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Edu Purple #6722FF</b></div>
+              <div class="s2">
+                <p>앱 전체의 기본 색입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Deep Purple #4A2FA8</b></div>
+              <div class="s2">
+                <p>버튼, 헤더, 강조 요소에 씁니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>제8회 GCD4FE 동아시아 우수 기획상</h4>
+            <div class="t">
+              <p>네 명이 한 팀으로 서비스를 기획하고 디자인했습니다. 저는 키비주얼과 UX/UI 디자인, 소개 영상 편집을 맡았습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <h4>팀 프로젝트에서 맡은 역할</h4>
+            <div class="t">
+              <p>키비주얼과 앱 화면을 디자인하고, 공모전에 낼 소개 영상을 편집했습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="nunchi.html">
+        <div class="im"><img src="img/thumb-nunchi.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>눈치코치</b></div>
+        <p class="s2">처음 겪는 상황을 미리 연습하는 앱과 웹</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/edustay.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-

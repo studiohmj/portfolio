@@ -1,1046 +1,445 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>Vogrodi | Jang Hoon Min</title>
-  <meta name="description" content="Vogrodi | 패션 경매 앱 브랜드 아이덴티티 & UX 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: Vogrodi
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --vg:       #3E62AD;
-      --vg-05:    rgba(62, 98, 173, 0.05);
-      --vg-10:    rgba(62, 98, 173, 0.10);
-      --vg-off:   #F5F5F7;
-      --vg-t1:    #0D0E14;
-      --vg-t2:    #363840;
-      --vg-t3:    #8D8F9E;
-      --vg-bdr:   #E2E3EA;
-      --vg-pad:   80px;
-      --vg-gap:   24px;
-      --vg-sec:   80px;
-      --vg-blk:   40px;
-      --vg-el:    16px;
-      --vg-font:  'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
-    }
-    html.dark-mode {
-      --vg-t1:  #FFFFFF;
-      --vg-t2:  #D6E8F5;
-      --vg-t3:  rgba(255, 255, 255, 0.6);
-      --vg-bdr: rgba(255, 255, 255, 0.1);
-      --vg-off: #0C1527;
-      --vg:     #7BADEE;
-      --vg-05:  rgba(90, 140, 230, 0.08);
-      --vg-10:  rgba(90, 140, 230, 0.14);
-    }
-    html.dark-mode .vg-imgblk__bar { background: var(--vg-off); }
-    html.dark-mode .vg-feat        { background: var(--vg-off); }
-    html.dark-mode .vg-out         { background: var(--vg-off); }
-
-    /* ── Wrapper & Grid ─────────────────────────── */
-    .vg {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--vg-pad);
-      padding-right: var(--vg-pad);
-    }
-    .vg-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--vg-gap);
-    }
-    .vg-aside { grid-column: 1 / span 3; }
-    .vg-main  { grid-column: 4 / span 9; }
-
-    /* ── Section ────────────────────────────────── */
-    .vg-sec {
-      padding-top: var(--vg-sec);
-      padding-bottom: var(--vg-sec);
-      border-top: 1px solid var(--vg-bdr);
-    }
-    .vg-sec--off { background: var(--vg-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .vg-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--vg-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--vg);
-      margin-bottom: var(--vg-blk);
-    }
-    .vg-lbl__bar { width: 20px; height: 1px; background: var(--vg); flex-shrink: 0; }
-
-    /* ── Type scale ─────────────────────────────── */
-    .vg-h1 {
-      font-family: var(--vg-font);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      color: var(--vg-t1);
-    }
-    .vg-lead {
-      font-family: var(--vg-font);
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.65;
-      letter-spacing: -0.015em;
-      color: var(--vg-t1);
-    }
-    .vg-body {
-      font-family: var(--vg-font);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.85;
-      color: var(--vg-t2);
-    }
-    .vg-body + .vg-body { margin-top: var(--vg-el); }
-    .vg-body strong { font-weight: 600; color: var(--vg-t1); }
-    .vg-body em     { font-style: normal; color: var(--vg); font-weight: 600; }
-    .vg-cap  { font-family: var(--vg-font); font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--vg-t3); }
-    .vg-sub  { font-family: var(--vg-font); font-size: 13px; font-weight: 600; color: var(--vg); }
-
-    .mt-blk { margin-top: var(--vg-blk); }
-    .mt-el  { margin-top: var(--vg-el); }
-    .mt-12  { margin-top: 12px; }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .vg-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--vg-sec);
-      border-bottom: 1px solid var(--vg-bdr);
-    }
-    .vg-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--vg-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--vg-t3);
-      text-decoration: none;
-      margin-bottom: var(--vg-blk);
-      transition: color 0.2s;
-    }
-    .vg-back:hover { color: var(--vg); }
-    .vg-hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--vg-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--vg);
-      margin-bottom: 32px;
-    }
-    .vg-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--vg); }
-    .vg-hero__eyebrow-yr   { color: var(--vg-t3); }
-    .vg-hero__title {
-      font-family: var(--vg-font);
-      font-size: clamp(64px, 9vw, 108px);
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 0.9;
-      color: var(--vg);
-      margin-bottom: 28px;
-    }
-    .vg-hero__sub {
-      font-family: var(--vg-font);
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--vg-t2);
-      max-width: 560px;
-    }
-    .vg-meta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--vg-bdr);
-      margin-top: var(--vg-blk);
-    }
-    .vg-meta__item { padding: 20px 0; }
-    .vg-meta__item + .vg-meta__item { padding-left: 24px; border-left: 1px solid var(--vg-bdr); }
-    .vg-meta__dt {
-      font-family: var(--vg-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--vg-t3);
-      margin-bottom: 8px;
-    }
-    .vg-meta__dd {
-      font-family: var(--vg-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--vg-t1);
-    }
-
-    /* ════════════════════════════════════════════
-       COVER & IMAGE BLOCKS
-    ════════════════════════════════════════════ */
-    .vg-cover { width: 100%; line-height: 0; background: var(--vg-off); }
-    .vg-cover img { display: block; width: 100%; height: auto; }
-    .vg-imgblk { background: var(--vg-off); }
-    .vg-imgblk__bar { background: #fff; border-top: 1px solid var(--vg-bdr); border-bottom: 1px solid var(--vg-bdr); }
-    .vg-imgblk__inner { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
-    .vg-imgblk__name {
-      font-family: var(--vg-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--vg-t3);
-      white-space: nowrap;
-    }
-    .vg-imgblk__rule { flex: 1; height: 1px; background: var(--vg-bdr); }
-    .vg-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ── Stat ───────────────────────────────────── */
-    .vg-stat { border-top: 1px solid rgba(128,128,128,0.25); padding-top: 20px; }
-    .vg-stat__n {
-      display: block;
-      font-family: var(--vg-font);
-      font-size: 56px;
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 1;
-      color: var(--vg);
-      margin-bottom: 12px;
-    }
-    .vg-stat__n sup { font-size: 0.38em; vertical-align: super; font-weight: 700; }
-    .vg-stat__txt { font-family: var(--vg-font); font-size: 13px; font-weight: 500; line-height: 1.6; color: var(--vg-t3); }
-
-    /* ── Insight callout ────────────────────────── */
-    .vg-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--vg-05);
-      margin-top: var(--vg-blk);
-      margin-bottom: var(--vg-blk);
-    }
-    .vg-insight__txt {
-      font-family: var(--vg-font);
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: var(--vg-t1);
-    }
-    .vg-insight__txt em { font-style: normal; color: var(--vg); }
-
-    /* ── Observation list ───────────────────────── */
-    .vg-obs { margin-top: var(--vg-blk); }
-    .vg-ob {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--vg-bdr);
-      align-items: start;
-    }
-    .vg-ob:first-child { border-top: 1px solid var(--vg-bdr); }
-    .vg-ob__n { font-family: var(--vg-font); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--vg); padding-top: 2px; }
-    .vg-ob__title { font-family: var(--vg-font); font-size: 15px; font-weight: 700; color: var(--vg-t1); margin-bottom: 8px; }
-    .vg-ob__body  { font-family: var(--vg-font); font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--vg-t2); }
-
-    /* ── Decision list ──────────────────────────── */
-    .vg-decisions { margin-top: var(--vg-blk); }
-    .vg-dec {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--vg-bdr);
-      align-items: start;
-    }
-    .vg-dec:first-child { border-top: 1px solid var(--vg-bdr); }
-    .vg-dec__n     { font-family: var(--vg-font); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--vg); padding-top: 3px; }
-    .vg-dec__title { font-family: var(--vg-font); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--vg-t1); margin-bottom: 10px; }
-    .vg-dec__body  { font-family: var(--vg-font); font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--vg-t2); }
-    .vg-dec__why   { margin-top: 12px; display: flex; gap: 10px; align-items: flex-start; font-family: var(--vg-font); font-size: 13px; font-weight: 400; line-height: 1.65; color: var(--vg-t3); }
-    .vg-dec__why-tag { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vg); padding-top: 2px; flex-shrink: 0; }
-
-    /* ── Feature grid ───────────────────────────── */
-    .vg-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--vg-bdr);
-      border: 1px solid var(--vg-bdr);
-      margin-top: var(--vg-blk);
-    }
-    .vg-feat { background: #fff; padding: 40px 32px; }
-    .vg-feat--off { background: var(--vg-off); }
-    .vg-feat__n { font-family: var(--vg-font); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vg); margin-bottom: 20px; }
-    .vg-feat__title { font-family: var(--vg-font); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--vg-t1); margin-bottom: 12px; }
-    .vg-feat__body  { font-family: var(--vg-font); font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--vg-t2); }
-    .vg-feat__why { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--vg-bdr); font-family: var(--vg-font); font-size: 13px; font-weight: 400; line-height: 1.65; color: var(--vg-t3); }
-    .vg-feat__why-tag { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vg); margin-bottom: 6px; }
-
-    /* ── Color swatches ─────────────────────────── */
-    .vg-swatches { display: flex; gap: 1px; background: var(--vg-bdr); border: 1px solid var(--vg-bdr); margin-top: var(--vg-blk); }
-    .vg-sw { flex: 1; min-height: 128px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; }
-    .vg-sw--blue  { background: #3E62AD; flex: 2; }
-    .vg-sw--black { background: #231916; }
-    .vg-sw--cream { background: #EAE4D1; }
-    .vg-sw--slate { background: #7B87A8; }
-    .vg-sw--white { background: #FFFFFF; border: 1px solid var(--vg-bdr); }
-    .vg-sw__name { font-family: var(--vg-font); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
-    .vg-sw--blue .vg-sw__name  { color: rgba(255,255,255,0.9); }
-    .vg-sw--black .vg-sw__name { color: rgba(255,255,255,0.9); }
-    .vg-sw--slate .vg-sw__name { color: rgba(255,255,255,0.9); }
-    .vg-sw--cream .vg-sw__name { color: var(--vg-t1); }
-    .vg-sw--white .vg-sw__name { color: var(--vg-t1); }
-    .vg-sw__hex { font-family: var(--vg-font); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; margin-top: 4px; }
-    .vg-sw--blue .vg-sw__hex  { color: rgba(255,255,255,0.5); }
-    .vg-sw--black .vg-sw__hex { color: rgba(255,255,255,0.4); }
-    .vg-sw--slate .vg-sw__hex { color: rgba(255,255,255,0.5); }
-    .vg-sw--cream .vg-sw__hex { color: var(--vg-t3); }
-    .vg-sw--white .vg-sw__hex { color: var(--vg-t3); }
-
-    .vg-color-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-    .vg-color-note { padding: 24px; background: var(--vg-off); border: 1px solid var(--vg-bdr); }
-    .vg-color-note__lbl { font-family: var(--vg-font); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vg); margin-bottom: 10px; }
-    .vg-color-note__txt { font-family: var(--vg-font); font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--vg-t2); }
-
-    /* type specimen */
-    .vg-type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: var(--vg-blk); border-top: 1px solid var(--vg-bdr); padding-top: var(--vg-blk); }
-    .vg-type-item__lbl { font-family: var(--vg-font); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vg-t3); margin-bottom: 14px; }
-
-    /* ── Outcome grid ───────────────────────────── */
-    .vg-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--vg-bdr); border: 1px solid var(--vg-bdr); margin-top: var(--vg-blk); }
-    .vg-out { background: #fff; padding: 40px 32px; }
-    .vg-out__bar { width: 32px; height: 2px; background: var(--vg); margin-bottom: 28px; }
-    .vg-out__h { font-family: var(--vg-font); font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: var(--vg); margin-bottom: 8px; line-height: 1.1; }
-    .vg-out__lbl { font-family: var(--vg-font); font-size: 14px; font-weight: 600; color: var(--vg-t1); margin-bottom: 14px; letter-spacing: -0.01em; }
-    .vg-out__body { font-family: var(--vg-font); font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--vg-t2); }
-
-    /* reflection */
-    .vg-reflection { background: var(--vg); padding: 64px; margin-top: var(--vg-blk); }
-    .vg-reflection__txt { font-family: var(--vg-font); font-size: 22px; font-weight: 600; line-height: 1.65; letter-spacing: -0.02em; color: rgba(255,255,255,0.88); max-width: 640px; }
-    .vg-reflection__txt em { font-style: normal; color: #fff; font-weight: 800; }
-    .vg-reflection__attr { margin-top: 36px; font-family: var(--vg-font); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
-    .vg-reflection__note { font-family: var(--vg-font); font-size: 14px; font-weight: 400; line-height: 1.8; color: rgba(255,255,255,0.5); margin-top: 24px; max-width: 560px; }
-
-    /* ── Credits + Next ─────────────────────────── */
-    .vg-credits { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--vg-bdr); }
-    .vg-cred { padding: 24px 0; }
-    .vg-cred + .vg-cred { padding-left: 24px; border-left: 1px solid var(--vg-bdr); }
-    .vg-cred__dt { font-family: var(--vg-font); font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--vg-t3); margin-bottom: 8px; }
-    .vg-cred__dd { font-family: var(--vg-font); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--vg-t1); }
-    .vg-next { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 56px; border-top: 1px solid var(--vg-bdr); padding-top: 28px; }
-    .vg-next__lbl { font-family: var(--vg-font); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vg-t3); margin-bottom: 12px; }
-    .vg-next__link { display: inline-flex; align-items: center; gap: 10px; font-family: var(--vg-font); font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s; }
-    .vg-next__link--prev { font-size: 20px; color: var(--vg-t3); }
-    .vg-next__link--prev:hover { color: var(--vg-t1); }
-    .vg-next__link--next { font-size: 32px; color: var(--vg-t1); }
-    .vg-next__link--next:hover { color: var(--vg); }
-    .vg-next__arrow { transition: transform 0.2s; }
-    .vg-next__link--next:hover .vg-next__arrow { transform: translateX(6px); }
-
-    /* ── Responsive ─────────────────────────────── */
-    @media (max-width: 1024px) {
-      :root { --vg-pad: 48px; }
-      .vg-features { grid-template-columns: 1fr; }
-      .vg-color-notes { grid-template-columns: 1fr; }
-      .vg-type-row { grid-template-columns: 1fr 1fr; }
-      .vg-outcomes { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root { --vg-pad: 24px; --vg-sec: 56px; --vg-blk: 32px; }
-      .vg-aside, .vg-main { grid-column: 1 / -1; }
-      .vg-hero { padding-top: calc(var(--nav-h, 64px) + 2.5rem); }
-      .vg-hero__title { font-size: clamp(52px, 15vw, 84px); }
-      .vg-meta { grid-template-columns: 1fr 1fr; }
-      .vg-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .vg-outcomes { grid-template-columns: 1fr; }
-      .vg-credits { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--vg-bdr); }
-      .vg-cred { padding: 18px; }
-      .vg-cred + .vg-cred { border-left: none; }
-      .vg-reflection { padding: 40px 24px; }
-      .vg-reflection__txt { font-size: 18px; }
-      .vg-swatches { flex-direction: column; }
-      .vg-sw { min-height: 80px; }
-      .vg-next__link--next { font-size: 22px; }
-      .vg-type-row { grid-template-columns: 1fr; }
-      .vg-insight { padding: 20px 24px; }
-      .vg-insight__txt { font-size: 17px; }
-      .vg-h1 { font-size: 28px; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .vg-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .vg-insight::before, .vg-insight::after { display: none !important; }
-    .vg-insight__label { display: none !important; }
-    .vg-insight__txt, .vg-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .vg-insight__txt em, .vg-insight__text em, .vg-insight__txt strong, .vg-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .vg-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .vg-outcome, .vg-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .vg-outcome::before, .vg-out::before, .vg-outcome::after, .vg-out::after { display: none !important; }
-    .vg-outcome > *, .vg-out > * { grid-column: 2; margin: 0 !important; }
-    .vg-outcome .vg-outcome__title, .vg-out .vg-outcome__title, .vg-outcome .vg-out__h, .vg-out .vg-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .vg-outcome .vg-out__lbl, .vg-out .vg-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .vg-outcome .vg-outcome__label, .vg-out .vg-outcome__label { display: none !important; }
-    .vg-outcome .vg-outcome__desc, .vg-out .vg-outcome__desc, .vg-outcome .vg-outcome__body, .vg-out .vg-outcome__body, .vg-outcome .vg-out__body, .vg-out .vg-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .vg-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .vg-reflection::before, .vg-reflection::after { display: none !important; }
-    .vg-reflection__inner { max-width: 720px; }
-    .vg-reflection__label, .vg-reflection__lbl { color: var(--t3) !important; }
-    .vg-reflection__quote, .vg-reflection__txt, .vg-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .vg-reflection__quote em, .vg-reflection__txt em, .vg-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .vg-reflection__quote::before, .vg-reflection__quote::after, .vg-reflection__txt::before, .vg-reflection__txt::after { content: none !important; display: none !important; }
-    .vg-reflection__body, .vg-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .vg-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .vg-outcome, .vg-out { grid-template-columns: 1fr; }
-      .vg-outcome .vg-outcome__title, .vg-out .vg-outcome__title, .vg-outcome .vg-out__h, .vg-out .vg-out__h { grid-row: auto; }
-      .vg-outcome > *, .vg-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="ikseondong.html" class="proj-pager__link">← Ikseondong</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="pacemaker.html" class="proj-pager__link">Pacemaker →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"   class="mobile-link">About</a></li>
-      <li><a href="profile.html"       class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"    class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards"  class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="vg-hero">
-    <div class="vg">
-
-      <a href="index.html#work" class="vg-back fade-in">← All Work</a>
-
-      <div class="vg-hero__eyebrow fade-in">
-        <span>Brand Identity, App Design</span>
-        <span class="vg-hero__eyebrow-yr">2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>Vogrodi, Jang Hoon Min</title>
+    <meta name="description" content="믿고 거래할 수 있는 패션 리셀 경매 플랫폼입니다. 라이브 경매와 정품 인증 기능을 넣고 브랜드와 앱을 함께 디자인했습니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vogrodi, Jang Hoon Min">
+    <meta property="og:description" content="믿고 거래할 수 있는 패션 리셀 경매 플랫폼입니다. 라이브 경매와 정품 인증 기능을 넣고 브랜드와 앱을 함께 디자인했습니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-vogrodi.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#3E62AD" data-page="vogrodi">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding, App Design</a></span>
       </div>
 
-      <h1 class="vg-hero__title fade-in">Vogrodi</h1>
-
-      <p class="vg-hero__sub fade-in">
-        믿고 거래할 수 있는 패션 리셀 경매 플랫폼입니다.<br />
-        <span style="font-size:15px;color:var(--vg-t3);">라이브 경매와 정품 인증을 중심으로 브랜드와 앱을 함께 디자인했습니다.</span>
-      </p>
-
-      <div class="vg-meta fade-in">
-        <div class="vg-meta__item">
-          <div class="vg-meta__dt">Role</div>
-          <div class="vg-meta__dd">Brand Designer<br />UX/UI Designer</div>
-        </div>
-        <div class="vg-meta__item">
-          <div class="vg-meta__dt">Type</div>
-          <div class="vg-meta__dd">Academic Project<br />Brand, App</div>
-        </div>
-        <div class="vg-meta__item">
-          <div class="vg-meta__dt">Scope</div>
-          <div class="vg-meta__dd">Logo, App UI<br />Brand System</div>
-        </div>
-        <div class="vg-meta__item">
-          <div class="vg-meta__dt">Year</div>
-          <div class="vg-meta__dd">2024</div>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
-  <div class="vg-cover fade-in">
-    <img src="메인 이미지/3. Vogload/vogload (1).webp" alt="Vogrodi 브랜드 커버" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       01 — BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Background</span>
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:-0.1px">Vogrodi</h1>
+            <p>믿고 거래할 수 있는 패션 리셀 경매 플랫폼입니다. 라이브 경매와 정품 인증 기능을 넣고 브랜드와 앱을 함께 디자인했습니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-vogrodi.webp" aria-label="Vogrodi 크게 보기"><img src="img/thumb-vogrodi.webp" alt="Vogrodi" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            리셀 시장이 커지면서<br />함께 커진 불안
-          </h2>
-          <p class="vg-lead mt-blk">
-            한국 패션 리셀 시장은 20~30대를 중심으로 빠르게 커졌습니다. 한정판 스니커즈, 명품 액세서리, 빈티지 의류처럼 구하기 어려운 상품이 활발하게 거래됩니다.
-          </p>
-          <p class="vg-body mt-el">
-            거래가 늘면서 가품, 들쭉날쭉한 가격, 사기 피해도 함께 늘었습니다.
-            <strong>사고 싶어도 믿을 수 없어서</strong> 망설이는 사람이 많아졌습니다.
-          </p>
-          <p class="vg-body mt-el">
-            번개장터, 크림 같은 기존 플랫폼도 검수를 하고 있지만, 사용자가 검수 과정을 직접 보기는 어렵습니다.
-            <em>그래서 거래하는 과정을 사용자가 직접 볼 수 있게</em> 하는 것을 목표로 잡았습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       02 — PROBLEM
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec vg-sec--off">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Problem</span>
-          </div>
-        </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            리셀 거래가<br />불안한 이유
-          </h2>
-          <p class="vg-lead mt-blk">
-            사용자가 불안한 가장 큰 이유는 진품인지 <strong>미리 확인하기 어렵기 때문</strong>입니다. 불안한 이유를 세 가지로 정리했습니다.
-          </p>
-
-          <div class="vg-obs">
-            <div class="vg-ob">
-              <div>
-                <div class="vg-ob__title">구매 전 진품 여부를 확인할 방법이 없습니다</div>
-                <p class="vg-ob__body">
-                  정품 검수가 대부분 결제 후에 이뤄져서, 비싼 상품일수록 구매를 망설이게 됩니다.
-                </p>
-              </div>
-            </div>
-            <div class="vg-ob">
-              <div>
-                <div class="vg-ob__title">적정 가격을 알 수 없어 항상 손해 보는 느낌이 듭니다</div>
-                <p class="vg-ob__body">
-                  리셀 가격은 플랫폼마다, 상품 상태마다 달라서 제값에 사는 건지 알기 어렵습니다.
-                </p>
-              </div>
-            </div>
-            <div class="vg-ob">
-              <div>
-                <div class="vg-ob__title">판매자의 신뢰도를 거래 전에 파악할 수 없습니다</div>
-                <p class="vg-ob__body">
-                  처음 거래하는 판매자를 믿어도 되는지 판단할 정보가 부족합니다.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="vg-insight">
-            <p class="vg-insight__txt">
- 믿어도 된다고 말하는 것보다 <em>거래 과정을 직접 보여 주는 편이</em> 더 믿음을 줍니다.
- </p>
-          </div>
-
-          <p class="vg-body">
-            정리한 질문은 이렇습니다.<br />
-            <strong>거래 전, 거래 중, 거래 후에 사용자가 직접 확인할 수 있는 정보를 어떻게 보여 줄까?</strong>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Identity System Image -->
-  <div class="vg-imgblk fade-in">
-    <div class="vg-imgblk__bar">
-      <div class="vg vg-imgblk__inner">
-        <span class="vg-imgblk__name">Identity System</span>
-      </div>
-    </div>
-    <div class="vg">
-      <img src="메인 이미지/3. Vogload/vogload (2).webp" alt="Vogrodi 아이덴티티 시스템" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       03 — INSIGHT
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Insight</span>
-          </div>
-        </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            라이브 경매를<br />선택한 이유
-          </h2>
-          <p class="vg-lead mt-blk">
-            사용자는 "정품입니다"라는 설명보다 상품을 직접 보는 것을 더 믿습니다.
-          </p>
-          <p class="vg-body mt-el">
-            판매자가 카메라 앞에서 상품의 여러 면을 실시간으로 보여 줘야 하면 가품을 팔기 어려워집니다.
-            <strong>보여 주는 방식 자체가 검증 역할을 합니다.</strong>
-          </p>
-          <p class="vg-body mt-el">
-            경매 방식도 도움이 됩니다. 여러 사람이 함께 입찰하면 판매자 혼자 가격을 정할 때보다 가격이 납득하기 쉬워집니다.
-            <em>제값에 샀다는 느낌</em>을 줄 수 있습니다.
-          </p>
-          <p class="vg-body mt-el">
-            브랜드 인상도 고려했습니다. 기존 리셀 플랫폼은 중고 거래 앱처럼 보이거나 아주 고급스럽게 보이는 쪽으로 나뉘어 있어서, Vogrodi는 그 중간에서 <strong>패션 매거진처럼 단정하면서도 쓰기 편한</strong> 브랜드를 목표로 했습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       04 — SOLUTION
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec vg-sec--off">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Solution</span>
-          </div>
-        </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            브랜드와 앱에서<br />정한 것들
-          </h2>
-          <p class="vg-body mt-blk">
-            거래를 시작하기 전부터 "여기는 믿을 만하다"고 느끼게 하는 것을 기준으로 정했습니다.
-          </p>
-
-          <div class="vg-decisions">
-
-            <div class="vg-dec">
-              <div>
-                <div class="vg-dec__title">Vogue와 Rodinia를 합친 브랜드 이름</div>
-                <p class="vg-dec__body">
-                  Vogrodi는 Vogue(유행)와 Rodinia(하나로 합쳐진 고대 대륙)를 합친 이름입니다. 유행하는 상품을 한곳에서 안심하고 거래한다는 뜻을 담았습니다.
-                </p>
-                <p class="vg-dec__why">
-                  <span class="vg-dec__why-tag">이유</span>
-                  기존 플랫폼 이름과 겹치지 않으면서 발음하기 쉽고 기억에 남는 이름을 찾았습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="vg-dec">
-              <div>
-                <div class="vg-dec__title">V를 넣은 정사각형 로고 심볼</div>
-                <p class="vg-dec__body">
-                  심볼은 V를 정사각형 안에 넣은 글자 마크입니다. 패션 매거진의 단정한 타이포그래피를 참고했습니다.
-                </p>
-                <p class="vg-dec__why">
-                  <span class="vg-dec__why-tag">이유</span>
-                  장식적인 그림보다 글자 중심의 단순한 형태가 믿음직한 인상을 준다고 판단했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="vg-dec">
-              <div>
-                <div class="vg-dec__title">실시간 라이브 경매 UX</div>
-                <p class="vg-dec__body">
-                  라이브 영상과 실시간 입찰을 한 화면에 배치했습니다. 판매자와 상품, 입찰 현황을 모든 참여자가 함께 봅니다.
-                </p>
-                <p class="vg-dec__why">
-                  <span class="vg-dec__why-tag">이유</span>
-                  글 설명보다 영상이 더 믿음을 주고, 실시간 영상은 편집할 수 없어서 영상이 곧바로 확인 수단이 됩니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="vg-dec">
-              <div>
-                <div class="vg-dec__title">정품 인증 QR 시스템</div>
-                <p class="vg-dec__body">
-                  모든 상품에 QR 코드를 붙여, 구매 전에 앱에서 바로 정품 인증 결과를 확인할 수 있게 했습니다.
-                </p>
-                <p class="vg-dec__why">
-                  <span class="vg-dec__why-tag">이유</span>
-                  다른 사이트로 이동해야 하면 확인을 건너뛰기 쉬워서, 구매 화면 안에서 바로 확인하도록 했습니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- App Design Image -->
-  <div class="vg-imgblk fade-in">
-    <div class="vg-imgblk__bar">
-      <div class="vg vg-imgblk__inner">
-        <span class="vg-imgblk__name">App Design</span>
-      </div>
-    </div>
-    <div class="vg">
-      <img src="메인 이미지/3. Vogload/vogload (3).webp" alt="Vogrodi 앱 디자인" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       05 — EXPERIENCE
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Experience</span>
-          </div>
-        </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            거래 단계별<br />주요 기능
-          </h2>
-          <p class="vg-body mt-blk">
-            거래 전, 거래 중, 거래 후에 각각 확인할 수 있는 기능을 하나씩 두었습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="vg-features fade-in">
-        <div class="vg-feat">
-          <div class="vg-feat__n">Live Auction</div>
-          <div class="vg-feat__title">거래 과정을 실시간으로 공개합니다</div>
-          <p class="vg-feat__body">
-            판매자가 라이브 방송으로 상품을 보여 주며 경매를 진행합니다. 구매자는 보고 싶은 부분을 요청할 수 있고, 다른 사람의 입찰 현황도 실시간으로 봅니다.
-          </p>
-          <div class="vg-feat__why">
-            <span class="vg-feat__why-tag">이유</span>
-            상품을 보면서 바로 입찰할 수 있도록 영상과 입찰을 한 화면에 두었습니다.
-          </div>
-        </div>
-        <div class="vg-feat vg-feat--off">
-          <div class="vg-feat__n">Authentication</div>
-          <div class="vg-feat__title">구매 전에 정품 여부를 직접 확인합니다</div>
-          <p class="vg-feat__body">
-            등록된 상품마다 QR 코드가 있고, 앱에서 찍으면 인증 결과와 거래 이력을 볼 수 있습니다. 인증 마크는 상품 카드와 경매 화면에 항상 보입니다.
-          </p>
-          <div class="vg-feat__why">
-            <span class="vg-feat__why-tag">이유</span>
-            인증을 받았어도 눈에 띄지 않으면 소용이 없어서, 가격만큼 잘 보이는 위치에 두었습니다.
-          </div>
-        </div>
-        <div class="vg-feat">
-          <div class="vg-feat__n">Community</div>
-          <div class="vg-feat__title">거래 이력이 신뢰의 증거가 됩니다</div>
-          <p class="vg-feat__body">
-            판매자와 구매자의 거래 이력, 후기, 정품 인증 비율을 프로필에 보여 줘서 처음 거래하는 상대도 미리 확인할 수 있습니다.
-          </p>
-          <div class="vg-feat__why">
-            <span class="vg-feat__why-tag">이유</span>
-            따로 찾아보지 않아도 되도록 거래 화면 안에서 상대의 정보를 볼 수 있게 했습니다.
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       06 — VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec vg-sec--off">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Visual System</span>
-          </div>
-        </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            믿음직하면서<br />세련된 인상
-          </h2>
-          <p class="vg-body mt-blk">
-            처음 보는 사람이 "믿을 만하다"와 "세련됐다"를 함께 느끼는 것을 기준으로 색과 글꼴을 정했습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="vg-swatches mt-blk fade-in">
-        <div class="vg-sw vg-sw--blue">
-          <span class="vg-sw__name">Medium Blue</span>
-          <span class="vg-sw__hex">#3E62AD</span>
-        </div>
-        <div class="vg-sw vg-sw--black">
-          <span class="vg-sw__name">Deep Black</span>
-          <span class="vg-sw__hex">#231916</span>
-        </div>
-        <div class="vg-sw vg-sw--slate">
-          <span class="vg-sw__name">Blue Slate</span>
-          <span class="vg-sw__hex">#7B87A8</span>
-        </div>
-        <div class="vg-sw vg-sw--cream">
-          <span class="vg-sw__name">Warm Cream</span>
-          <span class="vg-sw__hex">#EAE4D1</span>
-        </div>
-        <div class="vg-sw vg-sw--white">
-          <span class="vg-sw__name">White</span>
-          <span class="vg-sw__hex">#FFFFFF</span>
-        </div>
-      </div>
-
-      <div class="vg-color-notes fade-in">
-        <div class="vg-color-note">
-          <div class="vg-color-note__lbl">미디엄 블루를 쓴 이유</div>
-          <p class="vg-color-note__txt">
-            짙은 남색은 너무 딱딱하고 밝은 파랑은 너무 가벼워 보여서, 그 사이의 #3E62AD를 골랐습니다.
-          </p>
-        </div>
-        <div class="vg-color-note">
-          <div class="vg-color-note__lbl">블랙과 크림을 함께 쓴 이유</div>
-          <p class="vg-color-note__txt">
-            블랙 #231916은 고급스러운 인상을, 크림 #EAE4D1은 따뜻한 인상을 줍니다. 두 색을 함께 써서 고급스럽지만 차갑지 않게 했습니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="vg-type-row fade-in">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="vg-type-item__lbl">Display 800</p>
-          <p style="font-family:var(--vg-font);font-size:32px;font-weight:800;letter-spacing:-0.05em;line-height:1;color:var(--vg);margin-bottom:12px;">Vogrodi</p>
-          <p class="vg-cap">800 weight, −0.05em tracking<br />브랜드 노출 및 헤드라인</p>
+          <dt>과제</dt>
+          <dd>패션 리셀에서는 진품인지 미리 확인하기 어려워 구매를 망설입니다.</dd>
         </div>
         <div>
-          <p class="vg-type-item__lbl">Heading 700</p>
-          <p style="font-family:var(--vg-font);font-size:22px;font-weight:700;letter-spacing:-0.025em;color:var(--vg-t1);margin-bottom:12px;">지금 경매 진행 중</p>
-          <p class="vg-cap">700 weight, −0.025em tracking<br />앱 섹션 타이틀 및 카드 헤드라인</p>
+          <dt>해결</dt>
+          <dd>라이브 경매와 정품 인증 QR로 거래 과정을 직접 볼 수 있게 했습니다.</dd>
         </div>
         <div>
-          <p class="vg-type-item__lbl">Body 400</p>
-          <p style="font-family:var(--vg-font);font-size:15px;font-weight:400;line-height:1.8;color:var(--vg-t2);margin-bottom:12px;">정품 인증 완료.<br />이 상품의 거래 이력을 확인하세요.</p>
-          <p class="vg-cap">400 weight, 15~16px, 1.8 line-height<br />앱 본문 및 인증 안내 텍스트</p>
+          <dt>결과물</dt>
+          <dd>이름, 로고, 앱 화면, 적용물</dd>
         </div>
-      </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer, UX/UI Designer<br>Academic Project, Solo<br>Illustrator, Photoshop, Figma</dd>
+        </div>
+      </dl>
 
-    </div>
-  </section>
-
-
-  <!-- Mockup Collection Image -->
-  <div class="vg-imgblk fade-in">
-    <div class="vg-imgblk__bar">
-      <div class="vg vg-imgblk__inner">
-        <span class="vg-imgblk__name">Mockup Collection</span>
-      </div>
-    </div>
-    <img src="메인 이미지/3. Vogload/vogload (4).webp" alt="Vogrodi 목업 컬렉션" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       07 — OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec">
-    <div class="vg">
-      <div class="vg-grid">
-
-        <div class="vg-aside fade-in">
-          <div class="vg-lbl">
-            <span>Outcome</span>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">리셀 시장이 커지면서 웃돈과 가품도 늘었습니다</p>
+            <p>한정판 거래가 늘면서 구매자가 겪는 불편을 정리했습니다.</p>
           </div>
         </div>
-
-        <div class="vg-main fade-in">
-          <h2 class="vg-h1">
-            기대한<br />변화
-          </h2>
-          <p class="vg-body mt-blk">
-            사기를 완전히 막을 수는 없지만, 사기가 일어나기 어려운 <strong>거래 방식</strong>을 만드는 데 집중했습니다.
-          </p>
+        <div class="pn ch">
+          <div class="ls">
+            <div><b>가격 폭등</b><span>한정판의 리셀가가 발매가보다 지나치게 높아 구매 부담이 커집니다.</span></div>
+            <div><b>가품 유통</b><span>브랜드의 명성과 시장의 신뢰를 떨어뜨립니다.</span></div>
+            <div><b>구매자 보호 미비</b><span>거래 과정에서 소비자가 피해를 입을 위험이 있습니다.</span></div>
+            <div><b>그 밖의 문제</b><span>상품 독점, 불법 거래, 품질 저하</span></div>
+          </div>
         </div>
+      </section>
 
-      </div>
-
-      <div class="vg-outcomes fade-in">
-        <div class="vg-out">
-          <div class="vg-out__h">진입 장벽</div>
-          <div class="vg-out__lbl">처음 거래하는 부담을 줄입니다</div>
-          <p class="vg-out__body">
-            정품 인증과 라이브 영상으로 처음 쓰는 사람도 덜 망설이고 거래를 시작할 수 있습니다.
-          </p>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>경매를 라이브로 보여 주고, 상품마다 정품 인증서를 붙였습니다. 사용자끼리 이야기하는 커뮤니티도 넣었습니다.</p>
+          </div>
         </div>
-        <div class="vg-out">
-          <div class="vg-out__h">반복 거래</div>
-          <div class="vg-out__lbl">좋은 경험이 다음 거래로 이어집니다</div>
-          <p class="vg-out__body">
-            믿을 수 있는 거래를 해 본 사용자는 다음에도 같은 플랫폼을 찾게 됩니다.
-          </p>
+        <div class="pn">
+          <div class="fl">
+            <p><span>신뢰성 문제</span> <i>+</i> <span>리셀 시장의 성장</span></p>
+            <ol>
+              <li>실시간 라이브</li>
+              <li>소비자 참여</li>
+              <li>정품 인증</li>
+            </ol>
+          </div>
         </div>
-        <div class="vg-out">
-          <div class="vg-out__h">플랫폼 신뢰도</div>
-          <div class="vg-out__lbl">거래 이력이 쌓일수록 믿을 만해집니다</div>
-          <p class="vg-out__body">
-            좋은 거래 이력을 가진 사용자가 늘어날수록 플랫폼 전체가 믿을 만해집니다.
-          </p>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>이름은 Vogue와 초대륙 Rodinia를 합친 말로, 최신 유행을 한곳에 모은다는 뜻입니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
         </div>
-      </div>
-
-      <div class="vg-reflection fade-in">
-        <p class="vg-reflection__txt">
- 믿어 달라고 하기보다 <em>직접 보여 주는</em>플랫폼
- </p>
-        <p class="vg-reflection__attr">Vogrodi 브랜드 메시지</p>
-        <p class="vg-reflection__note">
-          브랜드와 앱을 함께 디자인하면서, 로고의 인상과 앱의 사용 경험이 같은 메시지를 전해야 한다는 걸 배웠습니다.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       CREDITS + NEXT PROJECT
-  ════════════════════════════════════════════ -->
-  <section class="vg-sec">
-    <div class="vg">
-
-      <div class="vg-credits fade-in">
-        <div class="vg-cred">
-          <div class="vg-cred__dt">Project</div>
-          <div class="vg-cred__dd">Vogrodi</div>
+        <div class="pn cons geo size fill" data-cons data-u="0.19231" style="--n:610;--t:119;--b:498;--a:#ee6a2c;--sl:#3e62ad">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 2</i><i>타원 6</i><i>직선 10</i><i>앵커 70</i><i>100 : 62.1</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
         </div>
-        <div class="vg-cred">
-          <div class="vg-cred__dt">Year</div>
-          <div class="vg-cred__dd">2024</div>
-        </div>
-        <div class="vg-cred">
-          <div class="vg-cred__dt">Role</div>
-          <div class="vg-cred__dd">Brand Designer<br />UX/UI Designer</div>
-        </div>
-        <div class="vg-cred">
-          <div class="vg-cred__dt">Tools</div>
-          <div class="vg-cred__dd">Illustrator<br />Photoshop, Figma</div>
-        </div>
-        <div class="vg-cred">
-          <div class="vg-cred__dt">Scope</div>
-          <div class="vg-cred__dd">Logo, App UI<br />Brand System</div>
-        </div>
-      </div>
+        <ul class="cl">
+          <li><b>별</b><span>제품의 품질</span></li>
+          <li><b>정장</b><span>고전적인 스타일</span></li>
+        </ul>
+      </section>
 
-      <div class="vg-next fade-in">
-        <div>
-          <p class="vg-next__lbl">Previous</p>
-          <a href="ikseondong.html" class="vg-next__link vg-next__link--prev">← 청정익선</a>
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>뉴트로와 정장, 별에서 모양을 가져왔습니다.</p>
+          </div>
         </div>
-        <div style="text-align:right;">
-          <p class="vg-next__lbl">Next Project</p>
-          <a href="pacemaker.html" class="vg-next__link vg-next__link--next">
-            Pacemaker <span class="vg-next__arrow">→</span>
-          </a>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>뉴트로</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>정장</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>별</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
         </div>
-      </div>
+        <div class="g play" data-play data-main="#3E62AD">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#3E62AD" aria-pressed="true" aria-label="배경색 Medium Blue"><i style="background:#3E62AD"></i>Medium Blue</button>
+                <button class="hx" data-copy="#3E62AD" aria-label="#3E62AD 복사">#3E62AD</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#231916" aria-pressed="false" aria-label="배경색 Deep Black"><i style="background:#231916"></i>Deep Black</button>
+                <button class="hx" data-copy="#231916" aria-label="#231916 복사">#231916</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#7B87A8" aria-pressed="false" aria-label="배경색 Blue Slate"><i style="background:#7B87A8"></i>Blue Slate</button>
+                <button class="hx" data-copy="#7B87A8" aria-label="#7B87A8 복사">#7B87A8</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#EAE4D1" aria-pressed="false" aria-label="배경색 Warm Cream"><i style="background:#EAE4D1"></i>Warm Cream</button>
+                <button class="hx" data-copy="#EAE4D1" aria-label="#EAE4D1 복사">#EAE4D1</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
 
-    </div>
-  </section>
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="적용물 모음 크게 보기"><img src="img/vogrodi-1.webp" alt="적용물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="포스터 크게 보기"><img src="img/vogrodi-2.webp" alt="포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="앱 화면 크게 보기"><img src="img/vogrodi-3.webp" alt="앱 화면" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="키링 크게 보기"><img src="img/vogrodi-4.webp" alt="키링" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="출입증 크게 보기"><img src="img/vogrodi-5.webp" alt="출입증" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43 big">
+            <button class="shot" aria-label="티셔츠 크게 보기"><img src="img/vogrodi-6.webp" alt="티셔츠" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43 big">
+            <button class="shot" aria-label="포장 봉투 크게 보기"><img src="img/vogrodi-7.webp" alt="포장 봉투" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
 
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>커지는 리셀 시장과 가품 문제</h4>
+            <div class="t">
+              <p class="lead">한국 패션 리셀 시장은 20~30대를 중심으로 빠르게 커졌습니다. 한정판 스니커즈, 명품 액세서리, 빈티지 의류처럼 구하기 어려운 상품이 활발하게 거래됩니다.</p>
+              <p>거래가 늘면서 가품, 들쭉날쭉한 가격, 사기 피해도 함께 늘었습니다. 사고 싶어도 믿을 수 없어서 망설이는 사람이 많아졌습니다.</p>
+              <p>번개장터, 크림 같은 기존 플랫폼도 검수를 하고 있지만, 사용자가 검수 과정을 직접 보기는 어렵습니다. 그래서 거래 과정을 사용자가 직접 볼 수 있게 했습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>문제</h3>
+          <div class="s3">
+            <h4>리셀 거래가 불안한 이유</h4>
+            <div class="t">
+              <p class="lead">사용자가 가장 불안해하는 것은 진품인지 미리 확인하기 어렵다는 점입니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">구매 전 진품 여부를 확인할 방법이 없습니다</b></div>
+              <div class="s2">
+                <p>정품 검수가 대부분 결제 후에 이뤄져서, 비싼 상품일수록 구매를 망설이게 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">적정 가격을 알기 어렵습니다</b></div>
+              <div class="s2">
+                <p>리셀 가격은 플랫폼마다, 상품 상태마다 달라서 제값에 사는지 확인하기 어렵습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">판매자를 미리 알아볼 수 없습니다</b></div>
+              <div class="s2">
+                <p>처음 거래하는 판매자를 믿어도 되는지 판단할 정보가 부족합니다.</p>
+              </div>
+            </div>
+            <div class="t">
+              <p>그래서 거래 과정을 직접 보여 주기로 했습니다. 거래 전과 거래 중, 거래 후에 확인할 정보를 나눠 정리했습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>발견</h3>
+          <div class="s3">
+            <h4>라이브 경매를 선택한 이유</h4>
+            <div class="t">
+              <p class="lead">상품을 여러 각도에서 직접 보면 상태를 판단하기 쉽습니다.</p>
+              <p>판매자가 카메라 앞에서 상품의 여러 면을 실시간으로 보여 줘야 하면 가품을 팔기 어려워집니다.</p>
+              <p>경매 방식도 도움이 됩니다. 여러 사람이 함께 입찰한 가격은 판매자 혼자 정한 가격보다 납득하기 쉽습니다.</p>
+              <p>기존 리셀 플랫폼은 중고 거래 앱처럼 보이거나 아주 고급스럽게 보입니다. Vogrodi는 그 중간에서 패션 매거진처럼 단정하고 쓰기 편한 브랜드로 잡았습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>해결</h3>
+          <div class="s3">
+            <h4>브랜드와 앱에서 정한 것들</h4>
+            <div class="t">
+              <p>거래를 시작하기 전부터 "여기는 믿을 만하다"고 느끼게 하는 것을 기준으로 정했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Vogue와 Rodinia를 합친 브랜드 이름</b></div>
+              <div class="s2">
+                <p>Vogrodi는 Vogue(유행)와 Rodinia(하나로 합쳐진 고대 대륙)를 합친 이름입니다. 유행하는 상품을 한곳에서 안심하고 거래한다는 뜻을 담았습니다.</p>
+                <p>기존 플랫폼 이름과 겹치지 않으면서 발음하기 쉽고 기억에 남는 이름을 찾았습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">글자를 쌓아 만든 로고 심볼</b></div>
+              <div class="s2">
+                <p>심볼은 VOGRODI의 글자를 네모난 블록처럼 쌓아 만든 글자 마크입니다. 패션 매거진의 단정한 타이포그래피를 참고했습니다.</p>
+                <p>글자 안에 별과 정장의 깃을 단순하게 넣고, 그 밖의 장식은 뺐습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">실시간 라이브 경매 UX</b></div>
+              <div class="s2">
+                <p>라이브 영상과 실시간 입찰을 한 화면에서 보도록 기획했습니다. 판매자와 상품, 입찰 현황을 모든 참여자가 함께 봅니다.</p>
+                <p>실시간 영상은 편집할 수 없어서 상품 상태를 그대로 확인할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">정품 인증 QR 시스템</b></div>
+              <div class="s2">
+                <p>검수를 마친 상품에 QR 코드를 붙여, 구매 전에 앱에서 정품 인증 결과를 확인하도록 했습니다.</p>
+                <p>다른 사이트로 이동해야 하면 확인을 건너뛰기 쉬워서, 구매 화면 안에서 바로 확인하도록 했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>경험</h3>
+          <div class="s3">
+            <h4>거래 단계별 주요 기능</h4>
+            <div class="t">
+              <p>거래 전, 거래 중, 거래 후에 각각 확인할 수 있는 기능을 하나씩 두었습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">라이브 경매</b></div>
+              <div class="s2">
+                <p>판매자가 라이브 방송으로 상품을 보여 주며 경매를 진행합니다. 구매자는 보고 싶은 부분을 요청할 수 있고, 다른 사람의 입찰 현황도 실시간으로 봅니다.</p>
+                <p>상품을 보면서 바로 입찰할 수 있도록 영상과 입찰을 한 화면에 두었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">정품 인증</b></div>
+              <div class="s2">
+                <p>등록된 상품마다 QR 코드가 있고, 앱에서 찍으면 인증 결과와 거래 이력을 볼 수 있습니다. 인증 마크는 상품 카드와 경매 화면에 항상 보입니다.</p>
+                <p>인증을 받았어도 눈에 띄지 않으면 소용이 없어서, 가격만큼 잘 보이는 위치에 두었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">거래 이력</b></div>
+              <div class="s2">
+                <p>판매자와 구매자의 거래 이력, 후기, 정품 인증 비율을 프로필에 보여 줘서 처음 거래하는 상대도 미리 확인할 수 있습니다.</p>
+                <p>따로 찾아보지 않아도 되도록 거래 화면 안에서 상대의 정보를 볼 수 있게 했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>믿음직하면서 세련된 인상</h4>
+            <div class="li">
+              <div><b class="h">Medium Blue</b></div>
+              <div class="s2">
+                <p>짙은 남색은 너무 딱딱하고 밝은 파랑은 너무 가벼워 보여서, 그 사이의 #3E62AD를 골랐습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Deep Black, Warm Cream</b></div>
+              <div class="s2">
+                <p>블랙 #231916만 쓰면 차가워 보여서 크림 #EAE4D1을 함께 썼습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">로고타입</b></div>
+              <div class="s2">
+                <p>Vogrodi</p>
+                <p>브랜드 이름과 큰 제목</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">제목</b></div>
+              <div class="s2">
+                <p>지금 경매 진행 중</p>
+                <p>앱의 구역 제목과 카드 제목</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">본문</b></div>
+              <div class="s2">
+                <p>정품 인증 완료. 이 상품의 거래 이력을 확인하세요.</p>
+                <p>앱 본문과 인증 안내</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>기대한 변화</h4>
+            <div class="t">
+              <p>사기가 일어나기 어려운 거래 방식을 만드는 데 집중했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">첫 거래</b></div>
+              <div class="s2">
+                <p>정품 인증과 라이브 영상으로 처음 쓰는 사람도 덜 망설이고 거래를 시작할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">반복 거래</b></div>
+              <div class="s2">
+                <p>믿을 수 있는 거래를 해 본 사용자는 다음에도 같은 플랫폼을 찾게 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">신뢰</b></div>
+              <div class="s2">
+                <p>좋은 거래 이력을 가진 사용자가 늘어날수록 플랫폼 전체가 믿을 만해집니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>로고와 앱 화면이 한 브랜드로 보이도록 맞추는 데 신경 썼습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+      <!-- 다음 작업 -->
+      <a class="g next" href="pacemaker.html">
+        <div class="im"><img src="img/thumb-pacemaker.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>Pacemaker</b></div>
+        <p class="s2">20대 취업 조력 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/vogrodi.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-

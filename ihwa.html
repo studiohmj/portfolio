@@ -1,561 +1,276 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>이화공부방 | Jang Hoon Min</title>
-  <meta name="description" content="이화공부방 | 30년 경력 원장의 교육 철학을 담은 초등 학습 전문 공부방 랜딩 페이지 디자인" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <style>
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --iw: #1A6BFF;
-      --iw-dk: #1255D4;
-      --iw-lt: #EBF2FF;
-      --iw-or: #FF6B35;
-      --iw-dark: #0D1B40;
-    }
-
-    /* ── Hero ── */
-    .iw-hero { padding: 120px 0 80px; border-bottom: 1px solid var(--border); }
-    .iw-hero__inner { max-width: 860px; }
-    .iw-hero__back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--t3); text-decoration: none; margin-bottom: 48px; transition: color 0.2s;
-    }
-    .iw-hero__back:hover { color: var(--t1); }
-    .iw-hero__kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-    .iw-hero__cat {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--iw); background: color-mix(in srgb, var(--iw) 10%, transparent);
-      padding: 4px 10px; border-radius: 2px;
-    }
-    .iw-hero__year { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: var(--t3); }
-    .iw-hero__title {
-      font-size: clamp(52px, 8vw, 96px); font-weight: 900; letter-spacing: -0.04em;
-      line-height: 0.95; color: var(--iw); margin-bottom: 8px;
-    }
-    .iw-hero__title span { display: inline; }
-    .iw-hero__title .iw-accent { color: inherit; }
-    .iw-hero__tagline {
-      font-size: clamp(16px, 2.2vw, 20px); color: var(--t2); letter-spacing: -0.02em;
-      line-height: 1.6; margin: 28px 0 48px; max-width: 600px;
-    }
-    .iw-hero__dl {
-      display: flex;
-      gap: 0;
-      border-top: 1px solid var(--border);
-    }
-    .iw-hero__dl > div {
-      padding: 1.25rem 2.5rem 1.25rem 0;
-      margin-right: 2.5rem;
-      border-right: 1px solid var(--border);
-      border-top: 3px solid transparent;
-    }
-    .iw-hero__dl > div:first-child { border-top-color: var(--iw); }
-    .iw-hero__dl > div:last-child { border-right: none; margin-right: 0; padding-right: 0; }
-    .iw-hero__dl dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 6px;
-    }
-    .iw-hero__dl dd { font-size: 14px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; }
-    .iw-hero__live {
-      color: var(--iw); text-decoration: none; font-size: 14px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s;
-    }
-    .iw-hero__live:hover { opacity: 0.7; }
-
-    /* ── Cover ── */
-    .iw-cover { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-alt); }
-    .iw-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* ── Section wrapper ── */
-    .iw-section { padding: 96px 0; border-top: 1px solid var(--border); }
-    .iw-section--alt { background: color-mix(in srgb, var(--iw) 3%, var(--bg)); }
-    .iw-section__num {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--iw); margin-bottom: 48px; display: block;
-    }
-    .iw-section__label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 48px; display: block;
-    }
-
-    /* ── Split layout ── */
-    .iw-split { display: grid; grid-template-columns: 200px 1fr; gap: 80px; align-items: start; }
-    .iw-split__sticky { position: static; }
-    .iw-split__num {
-      font-size: 64px; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
-      color: color-mix(in srgb, var(--iw) 15%, transparent); margin-bottom: 12px;
-    }
-    html.dark-mode .iw-split__num {
-      color: color-mix(in srgb, var(--iw) 40%, transparent);
-    }
-    .iw-split__title {
-      font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t2);
-    }
-
-    /* ── Typography ── */
-    .iw-lead {
-      font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -0.03em;
-      line-height: 1.4; color: var(--t1); margin-bottom: 28px;
-    }
-    .iw-body { font-size: 16px; line-height: 1.9; color: var(--t2); letter-spacing: -0.01em; margin-bottom: 16px; }
-
-    /* ── Insight ── */
-    .iw-insight {
-      margin: 48px 0; padding: 32px 40px;
-      border-left: none;
-      background: color-mix(in srgb, var(--iw) 6%, transparent);
-    }
-    .iw-insight__label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--iw); margin-bottom: 16px;
-    }
-    .iw-insight__text {
-      font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.025em;
-      line-height: 1.55; color: var(--t1);
-    }
-
-    /* ── Observation list ── */
-    .iw-obs { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
-    .iw-obs__item {
-      background: var(--bg); padding: 28px 32px;
-      border-left: 3px solid transparent; transition: border-color 0.2s;
-    }
-    .iw-obs__item:hover { border-color: var(--iw); }
-    .iw-obs__num {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--iw); display: block; margin-bottom: 8px;
-    }
-    .iw-obs__title {
-      font-size: 17px; font-weight: 700; color: var(--t1); letter-spacing: -0.02em; margin-bottom: 6px;
-    }
-    .iw-obs__body { font-size: 14px; line-height: 1.75; color: var(--t2); }
-
-    /* ── Design decisions grid ── */
-    .iw-decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
-    .iw-decision {
-      background: var(--bg); padding: 36px 40px;
-      border-bottom: 2px solid transparent; transition: border-color 0.2s;
-    }
-    .iw-decision:hover { border-color: var(--iw); }
-    .iw-decision__num {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--iw); margin-bottom: 20px; display: block;
-    }
-    .iw-decision__title {
-      font-size: 18px; font-weight: 800; color: var(--t1); letter-spacing: -0.025em;
-      margin-bottom: 12px; line-height: 1.3;
-    }
-    .iw-decision__body { font-size: 14px; line-height: 1.8; color: var(--t2); }
-
-    /* ── Stats ── */
-    .iw-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 56px; }
-    .iw-stat { background: var(--bg); padding: 40px 32px; text-align: center; }
-    .iw-stat__num {
-      font-size: clamp(36px, 5vw, 52px); font-weight: 900; letter-spacing: -0.04em;
-      color: var(--iw); line-height: 1; margin-bottom: 8px;
-    }
-    .iw-stat__unit { font-size: 0.48em; font-weight: 700; vertical-align: text-top; margin-top: 8px; display: inline-block; }
-    .iw-stat__label { font-size: 13px; color: var(--t2); font-weight: 500; margin-top: 8px; }
-
-    /* ── Visual swatches ── */
-    .iw-swatches { display: flex; gap: 2px; margin-top: 48px; }
-    .iw-swatch {
-      flex: 1; height: 100px; display: flex; align-items: flex-end; padding: 12px 14px;
-    }
-    .iw-swatch__hex { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; }
-    .iw-swatch__name { font-size: 10px; letter-spacing: 0.05em; margin-top: 2px; opacity: 0.8; }
-
-    .iw-color-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 2px; }
-    .iw-color-note { background: var(--bg); padding: 24px 28px; }
-    .iw-color-note__dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 14px; }
-    .iw-color-note__title { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 6px; letter-spacing: -0.01em; }
-    .iw-color-note__body { font-size: 12px; line-height: 1.7; color: var(--t2); }
-
-    /* ── Philosophy grid ── */
-    .iw-philosophy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
-    .iw-phi { background: var(--bg); padding: 36px 32px; text-align: center; }
-    .iw-phi__situation {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 14px;
-    }
-    .iw-phi__text { font-size: 18px; font-weight: 800; color: var(--t1); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .iw-phi__sub { font-size: 13px; color: var(--t2); line-height: 1.6; }
-
-    /* ── Outcome grid ── */
-    .iw-outcome { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 48px; }
-    .iw-outcome__item { background: var(--bg); padding: 36px 40px; }
-    .iw-outcome__label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 16px; display: block;
-    }
-    .iw-outcome__title { font-size: 17px; font-weight: 700; color: var(--t1); letter-spacing: -0.02em; margin-bottom: 10px; }
-    .iw-outcome__body { font-size: 14px; color: var(--t2); line-height: 1.75; }
-
-    /* ── Reflection ── */
-    .iw-reflection { background: var(--iw-dark); padding: 120px 0; }
-    .iw-reflection__inner { max-width: 720px; }
-    .iw-reflection__label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
-      color: rgba(26,107,255,0.7); margin-bottom: 40px; display: block;
-    }
-    .iw-reflection__quote {
-      font-size: clamp(24px, 3.5vw, 40px); font-weight: 700; letter-spacing: -0.03em;
-      line-height: 1.45; color: rgba(255,255,255,0.95); margin-bottom: 48px;
-    }
-    .iw-reflection__body { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.55); }
-
-    /* ── Credits ── */
-    .iw-credits { padding: 80px 0 56px; border-bottom: 1px solid var(--border); }
-    .iw-credits__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .iw-credits__label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 28px; display: block;
-    }
-    .iw-credits__dl { display: flex; flex-direction: column; gap: 12px; }
-    .iw-credits__dl div { display: flex; gap: 20px; align-items: baseline; }
-    .iw-credits__dl dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--t3); min-width: 56px; flex-shrink: 0;
-    }
-    .iw-credits__dl dd { font-size: 14px; color: var(--t1); font-weight: 500; }
-
-    /* ── Next nav ── */
-    .iw-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--border); padding-top: 28px;
-    }
-    .iw-next__lbl {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 12px;
-    }
-    .iw-next__link {
-      display: inline-flex; align-items: center; gap: 10px; font-weight: 700;
-      letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s;
-    }
-    .iw-next__link--prev { font-size: 20px; color: var(--t3); }
-    .iw-next__link--next { font-size: 28px; color: var(--t1); }
-    .iw-next__link--next:hover { color: var(--iw); }
-    .iw-next__arrow { transition: transform 0.2s; }
-    .iw-next__link--next:hover .iw-next__arrow { transform: translateX(4px); }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .iw-split { grid-template-columns: 1fr; gap: 40px; }
-      .iw-split__sticky { position: static; }
-      .iw-decisions { grid-template-columns: 1fr; }
-      .iw-stats { grid-template-columns: 1fr 1fr; }
-      .iw-color-notes { grid-template-columns: 1fr; }
-      .iw-philosophy { grid-template-columns: 1fr; }
-      .iw-outcome { grid-template-columns: 1fr; }
-      .iw-credits__inner { grid-template-columns: 1fr; gap: 40px; }
-    }
-    @media (max-width: 600px) {
-      .iw-hero { padding: 80px 0 60px; }
-      .iw-swatches { flex-wrap: wrap; }
-      .iw-swatch { flex: 0 0 calc(50% - 1px); }
-      .iw-next__link--next { font-size: 22px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="glow" aria-hidden="true"></div>
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-toggle__icon">☽</span></button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="kk.html" class="proj-pager__link">← KK Futsal Park</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="naturia.html" class="proj-pager__link">Naturia →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about" class="mobile-link">About</a></li>
-      <li><a href="profile.html" class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work" class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- Hero -->
-  <section class="iw-hero">
-    <div class="container">
-      <div class="iw-hero__inner">
-        <a href="kk.html" class="iw-hero__back">← KK Futsal Park</a>
-        <div class="iw-hero__kicker fade-in">
-          <span class="iw-hero__cat">Web Design, Freelance</span>
-          <span class="iw-hero__year">2026</span>
-        </div>
-        <h1 class="iw-hero__title fade-in">
-          <span>이화</span>
-          <span class="iw-accent">공부방</span>
-        </h1>
-        <p class="iw-hero__tagline fade-in">아이의 기초를 제대로 잡아주는 곳<br>30년 운영한 공부방의 첫 홈페이지</p>
-        <dl class="iw-hero__dl fade-in">
-          <div><dt>Role</dt><dd>Web Designer</dd></div>
-          <div><dt>Client</dt><dd>이화공부방</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Tools</dt><dd>HTML, CSS, JS, Figma</dd></div>
-          <div><dt>Live</dt><dd><a href="https://studiohmj.github.io/ihwa-academy/" target="_blank" rel="noopener" class="iw-hero__live">Visit Site ↗</a></dd></div>
-        </dl>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>이화공부방, Jang Hoon Min</title>
+    <meta name="description" content="30년 운영한 공부방의 첫 홈페이지입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="이화공부방, Jang Hoon Min">
+    <meta property="og:description" content="30년 운영한 공부방의 첫 홈페이지입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-ihwa.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#15171c" data-page="ihwa">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Web Design, Client Work</a></span>
       </div>
-    </div>
-  </section>
 
-  <!-- Cover image -->
-  <div class="iw-cover fade-in">
-    <img src="메인 이미지/13. 웹디자인/ihwa 썸네일.webp" alt="이화공부방 랜딩 페이지" />
-  </div>
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:-1.6px">이화공부방</h1>
+            <p>30년 운영한 공부방의 첫 홈페이지입니다.</p>
+          </div>
+          <div class="btns">
+            <span style="color:var(--soft)">2026</span>
+            <a class="btn" href="https://studiohmj.github.io/ihwa-academy/" target="_blank" rel="noopener">사이트 보기</a>
+          </div>
+        </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-ihwa.webp" aria-label="이화공부방 크게 보기"><img src="img/thumb-ihwa.webp" alt="이화공부방" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- 01 Background -->
-  <section class="iw-section">
-    <div class="container">
-      <span class="iw-section__num fade-in">Background</span>
-      <div class="iw-split fade-in">
-        <div class="iw-split__sticky">
-          <div class="iw-split__title">문제</div>
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
+        <div>
+          <dt>과제</dt>
+          <dd>30년 운영했지만 홈페이지가 없어 지인 소개가 아니면 정보를 얻기 어려웠습니다.</dd>
         </div>
         <div>
-          <p class="iw-lead">30년 운영했지만 홈페이지가 없었습니다.</p>
-          <p class="iw-body">이화공부방은 경기도 의정부에서 30년 넘게 운영된 소수 정예 초등 공부방입니다. 그동안 입소문으로 원생을 모아 왔지만 온라인 창구가 없어서, 지인 소개가 아니면 정보를 얻기 어려웠습니다.</p>
-          <p class="iw-body">처음 보는 학부모에게도 원장님의 지도 방식과 경력을 보여 줄 페이지가 필요했습니다.</p>
-
-
-          <div class="iw-obs fade-in">
-            <div class="iw-obs__item">
-              <p class="iw-obs__title">검색되지 않음</p>
-              <p class="iw-obs__body">이름을 알아도 검색으로 찾을 수 없었습니다.</p>
-            </div>
-            <div class="iw-obs__item">
-              <p class="iw-obs__title">정보를 다시 볼 곳이 없음</p>
-              <p class="iw-obs__body">과목, 수업 방식, 원장 소개, 운영 시간을 말로만 안내해서 다시 확인하거나 주변에 소개하기 어려웠습니다.</p>
-            </div>
-            <div class="iw-obs__item">
-              <p class="iw-obs__title">상담 신청 경로 없음</p>
-              <p class="iw-obs__body">관심이 생겨도 바로 상담을 신청할 방법이 없었습니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 Design Decisions -->
-  <section class="iw-section iw-section--alt">
-    <div class="container">
-      <span class="iw-section__num fade-in">Design Decisions</span>
-      <div class="iw-split fade-in">
-        <div class="iw-split__sticky">
-          <div class="iw-split__title">구성</div>
+          <dt>해결</dt>
+          <dd>교육 철학, 경력과 과목, 상담 순으로 학부모가 궁금해하는 내용을 놓았습니다.</dd>
         </div>
         <div>
-          <p class="iw-lead">학부모가 궁금해하는 순서로 구성했습니다.</p>
-          <p class="iw-body">학부모는 아이에게 맞는 곳인지, 믿을 만한 곳인지 확인한 뒤 연락 방법을 찾습니다. 페이지도 교육 철학, 경력과 과목, 상담 순으로 놓았습니다.</p>
-
-          <div class="iw-decisions fade-in">
-            <div class="iw-decision">
-              <p class="iw-decision__title">원장님의 말로 연 첫 화면</p>
-              <p class="iw-decision__body">"때로는 친구처럼, 때로는 엄마처럼, 때로는 엄격하게." 원장님이 실제로 하시는 말을 그대로 첫 화면 문구로 썼습니다.</p>
-            </div>
-            <div class="iw-decision">
-              <p class="iw-decision__title">경력과 정원을 숫자로</p>
-              <p class="iw-decision__body">30년 운영 경력, 20명 정원, 5개 과목, 6년 이상 재원율 90%를 숫자로 크게 적었습니다.</p>
-            </div>
-            <div class="iw-decision">
-              <p class="iw-decision__title">과목 안내</p>
-              <p class="iw-decision__body">학부모가 가장 먼저 묻는 과목 정보를 위쪽에 두었습니다. 국어, 영어, 수학, 사회, 과학과 선택 미술 프로그램을 안내합니다.</p>
-            </div>
-            <div class="iw-decision">
-              <p class="iw-decision__title">카카오톡 채널로 받는 상담</p>
-              <p class="iw-decision__body">전화보다 부담이 적고 학부모에게 익숙한 카카오톡 채널을 상담 버튼으로 연결했습니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 Visual System -->
-  <section class="iw-section">
-    <div class="container">
-      <span class="iw-section__label fade-in">Visual System</span>
-      <p class="iw-lead fade-in">파랑과 주황</p>
-      <p class="iw-body fade-in">기본은 파랑, 포인트는 주황으로 정했습니다. 학원 사이트처럼 딱딱해 보이지 않게 주황을 조금 섞었습니다.</p>
-
-      <div class="iw-swatches fade-in">
-        <div class="iw-swatch" style="background:#1A6BFF;">
-          <div>
-            <div class="iw-swatch__hex" style="color:rgba(255,255,255,0.95);">#1A6BFF</div>
-            <div class="iw-swatch__name" style="color:rgba(255,255,255,0.7);">Primary Blue</div>
-          </div>
-        </div>
-        <div class="iw-swatch" style="background:#1255D4;">
-          <div>
-            <div class="iw-swatch__hex" style="color:rgba(255,255,255,0.95);">#1255D4</div>
-            <div class="iw-swatch__name" style="color:rgba(255,255,255,0.7);">Dark Blue</div>
-          </div>
-        </div>
-        <div class="iw-swatch" style="background:#EBF2FF; border:1px solid rgba(0,0,0,0.06);">
-          <div>
-            <div class="iw-swatch__hex" style="color:#1A6BFF;">#EBF2FF</div>
-            <div class="iw-swatch__name" style="color:#1A6BFF; opacity:0.7;">Light Blue</div>
-          </div>
-        </div>
-        <div class="iw-swatch" style="background:#FF6B35;">
-          <div>
-            <div class="iw-swatch__hex" style="color:rgba(255,255,255,0.95);">#FF6B35</div>
-            <div class="iw-swatch__name" style="color:rgba(255,255,255,0.7);">Orange Accent</div>
-          </div>
-        </div>
-        <div class="iw-swatch" style="background:#111827;">
-          <div>
-            <div class="iw-swatch__hex" style="color:rgba(255,255,255,0.9);">#111827</div>
-            <div class="iw-swatch__name" style="color:rgba(255,255,255,0.6);">Text Dark</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="iw-color-notes fade-in">
-        <div class="iw-color-note">
-          <div class="iw-color-note__dot" style="background:#1A6BFF;"></div>
-          <p class="iw-color-note__title">Primary Blue</p>
-          <p class="iw-color-note__body">제목과 버튼, 강조할 곳에 썼습니다.</p>
-        </div>
-        <div class="iw-color-note">
-          <div class="iw-color-note__dot" style="background:#FF6B35;"></div>
-          <p class="iw-color-note__title">Orange Accent</p>
-          <p class="iw-color-note__body">상담 버튼처럼 꼭 눈에 띄어야 하는 곳에만 썼습니다.</p>
-        </div>
-        <div class="iw-color-note">
-          <div class="iw-color-note__dot" style="background:#EBF2FF;"></div>
-          <p class="iw-color-note__title">Light Blue</p>
-          <p class="iw-color-note__body">섹션과 카드 배경에 쓴 밝은 파랑입니다.</p>
-        </div>
-      </div>
-
-      <span class="iw-section__label fade-in" style="margin-top:64px;">Brand Philosophy</span>
-      <p class="iw-body fade-in">원장님의 교육 철학을 세 문장으로 정리했습니다.</p>
-      <div class="iw-philosophy fade-in">
-        <div class="iw-phi">
-          <div class="iw-phi__situation">아이가 힘들 때</div>
-          <div class="iw-phi__text">때로는 친구처럼</div>
-          <div class="iw-phi__sub">마음을 먼저 들어줍니다</div>
-        </div>
-        <div class="iw-phi">
-          <div class="iw-phi__situation">아이가 지칠 때</div>
-          <div class="iw-phi__text">때로는 엄마처럼</div>
-          <div class="iw-phi__sub">곁에서 다독여 줍니다</div>
-        </div>
-        <div class="iw-phi">
-          <div class="iw-phi__situation">아이가 해이해질 때</div>
-          <div class="iw-phi__text">때로는 엄격하게</div>
-          <div class="iw-phi__sub">바른 습관을 잡아줍니다</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 Outcome -->
-  <section class="iw-section iw-section--alt">
-    <div class="container">
-      <span class="iw-section__num fade-in">Outcome</span>
-      <p class="iw-lead fade-in">30년 만에 온라인 창구가 생겼습니다.</p>
-      <p class="iw-body fade-in">이제 지인 소개가 없어도 학부모가 과목과 수업 방식을 직접 보고 바로 상담을 신청할 수 있습니다.</p>
-
-      <div class="iw-outcome fade-in">
-        <div class="iw-outcome__item">
-          <p class="iw-outcome__title">반응형 랜딩 페이지</p>
-          <p class="iw-outcome__body">휴대폰, 태블릿, 컴퓨터 화면에 맞춰 배치가 바뀝니다.</p>
-        </div>
-        <div class="iw-outcome__item">
-          <p class="iw-outcome__title">카카오톡 채널 상담 연결</p>
-          <p class="iw-outcome__body">페이지에서 바로 카카오톡 채널로 상담을 신청할 수 있습니다.</p>
-        </div>
-        <div class="iw-outcome__item">
-          <p class="iw-outcome__title">검색 노출을 위한 기본 설정</p>
-          <p class="iw-outcome__body">검색에 잡히도록 페이지 제목과 설명 정보를 넣었습니다.</p>
-        </div>
-        <div class="iw-outcome__item">
-          <p class="iw-outcome__title">경력과 철학 소개</p>
-          <p class="iw-outcome__body">30년 경력, 6년 이상 재원율 90%, 원장님의 교육 철학을 첫 화면 가까이에 두었습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reflection -->
-  <section class="iw-section">
-    <div class="container">
-      <span class="iw-section__label fade-in">Reflection</span>
-      <p class="iw-body fade-in" style="max-width:720px;">원장님과 이야기하며 학부모가 자주 묻는 질문을 정리했고, 그 순서대로 페이지를 구성했습니다. 기획부터 디자인, 개발까지 직접 맡았습니다.</p>
-    </div>
-  </section>
-
-  <!-- Credits + Next nav -->
-  <section class="iw-credits">
-    <div class="container">
-      <div class="iw-credits__inner fade-in">
-        <div>
-          <span class="iw-credits__label">Credits</span>
-          <dl class="iw-credits__dl">
-            <div><dt>Project</dt><dd>이화공부방 랜딩 페이지</dd></div>
-            <div><dt>Client</dt><dd>이화공부방 (의정부)</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-            <div><dt>Role</dt><dd>Web Designer (기획, 디자인, 개발)</dd></div>
-            <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Figma</dd></div>
-            <div><dt>Live</dt><dd><a href="https://studiohmj.github.io/ihwa-academy/" target="_blank" rel="noopener" style="color:var(--iw); font-weight:700; text-decoration:none;">studiohmj.github.io/ihwa-academy ↗</a></dd></div>
-          </dl>
+          <dt>결과물</dt>
+          <dd>반응형 랜딩 페이지, 상담 문의 안내</dd>
         </div>
         <div>
-          <div class="iw-next">
-            <div>
-              <p class="iw-next__lbl">Previous</p>
-              <a href="kk.html" class="iw-next__link iw-next__link--prev">← KK Futsal Park</a>
+          <dt>역할</dt>
+          <dd>Web Designer (기획, 디자인, 개발)<br>이화공부방 (의정부)<br>HTML, CSS, JavaScript, Figma</dd>
+        </div>
+      </dl>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g">
+          <figure class="c s2 r1610 ed">
+            <button class="shot" aria-label="과목 안내 크게 보기"><img src="img/ihwa-2.webp" alt="과목 안내" width="1920" height="1200" decoding="async" loading="lazy"></button>
+            <figcaption><b>과목 안내</b>누른 과목의 수업 내용이 오른쪽에 나옵니다</figcaption>
+          </figure>
+          <figure class="c s2 r1610 ed">
+            <button class="shot" aria-label="상담 문의 크게 보기"><img src="img/ihwa-1.webp" alt="상담 문의" width="1920" height="1200" decoding="async" loading="lazy"></button>
+            <figcaption><b>상담 문의</b>전화번호, 상담 시간, 위치, 주차</figcaption>
+          </figure>
+          <figure class="c s4 r215">
+            <button class="shot" aria-label="휴대폰 화면 크게 보기"><img src="img/ihwa-3.webp" alt="휴대폰 화면" width="1902" height="882" decoding="async" loading="lazy"></button>
+            <figcaption><b>휴대폰 화면</b>첫 화면, 과목 안내, 미술 프로그램, 상담 문의</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 코드가 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="sws">
+          <button class="sw" data-copy="#1A6BFF" aria-label="Primary Blue #1A6BFF 복사" style="background:#1A6BFF;color:#fff"><b>Primary Blue</b><span>#1A6BFF</span></button>
+          <button class="sw" data-copy="#1255D4" aria-label="Dark Blue #1255D4 복사" style="background:#1255D4;color:#fff"><b>Dark Blue</b><span>#1255D4</span></button>
+          <button class="sw" data-copy="#EBF2FF" aria-label="Light Blue #EBF2FF 복사" style="background:#EBF2FF;color:#15171c;box-shadow:inset 0 0 0 1px #e4e5e8"><b>Light Blue</b><span>#EBF2FF</span></button>
+          <button class="sw" data-copy="#FF6B35" aria-label="Orange Accent #FF6B35 복사" style="background:#FF6B35;color:#15171c"><b>Orange Accent</b><span>#FF6B35</span></button>
+          <button class="sw" data-copy="#111827" aria-label="Text Dark #111827 복사" style="background:#111827;color:#fff"><b>Text Dark</b><span>#111827</span></button>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>30년 운영했지만 홈페이지가 없었습니다</h4>
+            <div class="t">
+              <p>이화공부방은 경기도 의정부에서 30년 넘게 운영된 소수 정예 초등 공부방입니다. 그동안 입소문으로 원생을 모아 왔지만 온라인 창구가 없어서, 지인 소개가 아니면 정보를 얻기 어려웠습니다.</p>
+              <p>처음 보는 학부모에게도 원장님의 지도 방식과 경력을 보여 줄 페이지가 필요했습니다.</p>
             </div>
-            <div style="text-align:right;">
-              <p class="iw-next__lbl">Next Project</p>
-              <a href="naturia.html" class="iw-next__link iw-next__link--next">Naturia <span class="iw-next__arrow">→</span></a>
+            <div class="li">
+              <div><b class="h">검색되지 않음</b></div>
+              <div class="s2">
+                <p>이름을 알아도 검색으로 찾을 수 없었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">정보를 다시 볼 곳이 없음</b></div>
+              <div class="s2">
+                <p>과목, 수업 방식, 원장 소개, 운영 시간을 말로만 안내해서 다시 확인하거나 주변에 소개하기 어려웠습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">상담 신청 경로 없음</b></div>
+              <div class="s2">
+                <p>관심이 생겨도 바로 상담을 신청할 방법이 없었습니다.</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="g blk">
+          <h3>주요 결정</h3>
+          <div class="s3">
+            <h4>학부모가 궁금해하는 순서로 구성했습니다</h4>
+            <div class="t">
+              <p>학부모는 아이에게 맞는 곳인지, 믿을 만한 곳인지 확인한 뒤 연락 방법을 찾습니다. 페이지도 교육 철학, 경력과 과목, 상담 순으로 놓았습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">원장님의 말을 그대로</b></div>
+              <div class="s2">
+                <p>"때로는 친구처럼, 때로는 엄마처럼, 때로는 엄격하게." 원장님이 실제로 하시는 말을 첫 화면 바로 아래에 그대로 옮겼습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">경력과 정원을 숫자로</b></div>
+              <div class="s2">
+                <p>30년 운영 경력, 20명 정원, 5개 과목, 6년 이상 재원율 90%를 숫자로 크게 적었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">과목 안내</b></div>
+              <div class="s2">
+                <p>학부모가 가장 먼저 묻는 과목 정보를 위쪽에 두었습니다. 국어, 영어, 수학, 사회, 과학과 선택 미술 프로그램을 안내합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">화면 위에 고정한 상담 버튼</b></div>
+              <div class="s2">
+                <p>어느 위치에서든 버튼을 누르면 전화번호와 상담 시간, 위치를 모아 둔 곳으로 이동합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>파랑과 주황</h4>
+            <div class="t">
+              <p>기본은 파랑, 포인트는 주황으로 정했습니다. 학원 사이트처럼 딱딱해 보이지 않게 주황을 조금 섞었습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Primary Blue</b></div>
+              <div class="s2">
+                <p>제목과 버튼, 강조할 곳에 썼습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Orange Accent</b></div>
+              <div class="s2">
+                <p>미술 프로그램처럼 따로 눈에 띄어야 하는 곳에만 썼습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Light Blue</b></div>
+              <div class="s2">
+                <p>섹션과 카드 배경에 쓴 밝은 파랑입니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>교육 철학</h3>
+          <div class="s3">
+            <div class="t">
+              <p>원장님의 교육 철학을 세 문장으로 정리했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">아이가 힘들 때</b></div>
+              <div class="s2">
+                <p>때로는 친구처럼</p>
+                <p>마음을 먼저 들어 줍니다</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">아이가 지칠 때</b></div>
+              <div class="s2">
+                <p>때로는 엄마처럼</p>
+                <p>곁에서 다독여 줍니다</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">아이가 해이해질 때</b></div>
+              <div class="s2">
+                <p>때로는 엄격하게</p>
+                <p>바른 습관을 잡아 줍니다</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>30년 만에 온라인 창구가 생겼습니다</h4>
+            <div class="t">
+              <p>이제 지인 소개가 없어도 학부모가 과목과 수업 방식을 직접 보고 전화로 상담을 문의할 수 있습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">반응형 랜딩 페이지</b></div>
+              <div class="s2">
+                <p>휴대폰, 태블릿, 컴퓨터 화면에 맞춰 배치가 바뀝니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">상담 문의 안내</b></div>
+              <div class="s2">
+                <p>전화번호와 상담 시간, 위치, 주차를 한곳에 모았습니다. 휴대폰에서는 번호를 누르면 바로 전화로 이어집니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">누르면 바뀌는 과목 안내</b></div>
+              <div class="s2">
+                <p>국어, 영어, 수학, 사회, 과학을 누르면 그 과목의 수업 내용이 나옵니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">경력과 철학 소개</b></div>
+              <div class="s2">
+                <p>30년 경력, 6년 이상 재원율 90%, 원장님의 교육 철학을 첫 화면 가까이에 두었습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>원장님과 이야기하며 학부모가 자주 묻는 질문을 정리했고, 그 순서대로 페이지를 구성했습니다. 기획부터 디자인, 개발까지 직접 맡았습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
-  <script src="script.js"></script>
-</body>
+      <!-- 다음 작업 -->
+      <a class="g next" href="naturia.html">
+        <div class="im"><img src="img/thumb-naturia.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>Naturia</b></div>
+        <p class="s2">헤어케어 브랜드 공식몰 리뉴얼 제안과 카페24 적용</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-

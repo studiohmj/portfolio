@@ -1,530 +1,389 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>눈치코치 | Jang Hoon Min</title>
-  <meta name="description" content="눈치코치 | 사회적 상황 시뮬레이션 앱 & 웹 서비스 UX/UI 디자인" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <style>
-    :root {
-      --primary:      #FF5500;
-      --primary-soft: #FF7733;
-      --accent:       #FF5500;
-      --accent-dim:   rgba(255, 85, 0, 0.08);
-      --accent-mid:   rgba(255, 85, 0, 0.16);
-      --accent-light: #FFF2EE;
-    }
-    html.dark-mode {
-      --primary:      #FF7733;
-      --primary-soft: #FF9966;
-      --accent:       #FF7733;
-      --accent-light: #2A1000;
-    }
-    .proj-hero__title { color: #FF5500; }
-    .proj-hero__back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--t3); text-decoration: none; margin-bottom: 48px; transition: color 0.2s;
-    }
-    .proj-hero__back::after { display: none; }
-    .proj-hero__back:hover { color: var(--t1); }
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .nunchi-concept {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
-    .nunchi-concept__item {
-      background: var(--bg);
-      padding: 2.5rem 2.8rem;
-    }
-    .nunchi-concept__num {
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--t3);
-      margin-bottom: 1rem;
-    }
-    .nunchi-concept__title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 0.7rem;
-      letter-spacing: -0.02em;
-    }
-    .nunchi-concept__body {
-      font-size: 0.875rem;
-      color: var(--t2);
-      line-height: 1.75;
-    }
-    .nunchi-flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr;
-      align-items: center;
-      gap: 0;
-      margin-top: 3rem;
-    }
-    .nunchi-flow__step {
-      background: var(--bg);
-      padding: 2rem 1.8rem;
-      text-align: center;
-    }
-    .nunchi-flow__num {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #FF5500;
-      line-height: 1;
-      margin-bottom: 0.6rem;
-    }
-    .nunchi-flow__label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 0.4rem;
-    }
-    .nunchi-flow__desc {
-      font-size: 0.75rem;
-      color: var(--t2);
-      line-height: 1.6;
-    }
-    .nunchi-flow__arrow {
-      font-size: 1.2rem;
-      color: var(--t3);
-      padding: 0 0.5rem;
-    }
-    .nunchi-cats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 3rem;
-    }
-    .nunchi-cat {
-      background: var(--bg);
-      padding: 2rem 1.8rem;
-    }
-    .nunchi-cat__icon {
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: #FF5500;
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-    .nunchi-cat__name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--t1);
-      margin-bottom: 0.5rem;
-    }
-    .nunchi-cat__desc {
-      font-size: 0.78rem;
-      color: var(--t2);
-      line-height: 1.65;
-    }
-    .nunchi-palette {
-      display: flex;
-      gap: 2px;
-      margin-bottom: 0;
-    }
-    .nunchi-swatch {
-      flex: 1;
-      height: 80px;
-      display: flex;
-      align-items: flex-end;
-      padding: 0.7rem 0.9rem;
-    }
-    .nunchi-swatch__label {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-    }
-    .nunchi-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 3rem;
-    }
-    .nunchi-stat {
-      background: var(--bg);
-      padding: 2rem 1.8rem;
-      text-align: center;
-    }
-    .nunchi-stat__num {
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: #FF5500;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    .nunchi-stat__label {
-      font-size: 0.78rem;
-      color: var(--t2);
-    }
-    @media (max-width: 768px) {
-      .nunchi-concept { grid-template-columns: 1fr; }
-      .nunchi-concept__item { padding: 1.75rem 1.5rem; }
-      .nunchi-flow { grid-template-columns: 1fr; }
-      .nunchi-flow__step { padding: 1.5rem 1.25rem; }
-      .nunchi-flow__arrow { display: none; }
-      .nunchi-cats { grid-template-columns: 1fr 1fr; }
-      .nunchi-cat { padding: 1.5rem 1.25rem; }
-      .nunchi-palette { flex-wrap: wrap; }
-      .nunchi-palette .nunchi-swatch { flex: 0 0 calc(50% - 1px); }
-      .nunchi-stats { grid-template-columns: 1fr 1fr; }
-      .nunchi-stat { padding: 1.5rem 1.25rem; }
-    }
-    @media (max-width: 480px) {
-      .nunchi-cats { grid-template-columns: 1fr; }
-      .nunchi-stats { grid-template-columns: 1fr 1fr; }
-    }
-    .nunchi-meta {
-      display: flex;
-      gap: 0;
-      border-top: 1px solid var(--border);
-    }
-    .nunchi-meta > div {
-      padding: 1.25rem 2.5rem 1.25rem 0;
-      margin-right: 2.5rem;
-      border-right: 1px solid var(--border);
-      border-top: 3px solid transparent;
-    }
-    .nunchi-meta > div:first-child { border-top-color: var(--primary); }
-    .nunchi-meta > div:last-child { border-right: none; margin-right: 0; padding-right: 0; }
-    .nunchi-meta dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 6px;
-    }
-    .nunchi-meta dd { font-size: 14px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; }
-    .nunchi-live-btn {
-      display: inline-block;
-      margin-top: 1.5rem;
-      padding: 0.65rem 1.4rem;
-      border: 1px solid #FF5500;
-      color: #FF5500;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nunchi-live-btn:hover {
-      background: #FF5500;
-      color: #fff;
-    }
-    .nunchi-inter-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-    .nunchi-inter__item {
-      background: var(--bg);
-      padding: 2rem 1.8rem;
-    }
-    .nunchi-inter__num {
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--t3);
-      margin-bottom: 0.8rem;
-    }
-    .nunchi-inter__title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--t1);
-      margin-bottom: 0.5rem;
-    }
-    .nunchi-inter__body {
-      font-size: 0.78rem;
-      color: var(--t2);
-      line-height: 1.7;
-    }
-    @media (max-width: 768px) {
-      .nunchi-inter-grid { grid-template-columns: 1fr; }
-      .nunchi-inter__item { padding: 1.5rem 1.25rem; }
-    }
-  </style>
-</head>
-<body>
-  <div class="glow" aria-hidden="true"></div>
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-toggle__icon">☽</span></button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="edustay.html" class="proj-pager__link">← Edustay</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="bloom.html" class="proj-pager__link">HANDS BLOOM →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about" class="mobile-link">About</a></li>
-      <li><a href="profile.html" class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work" class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <header class="proj-hero">
-    <div class="container">
-      <div class="proj-hero__inner">
-        <a href="edustay.html" class="proj-hero__back">← Edustay</a>
-        <div class="proj-hero__meta fade-in">
-          <span class="proj-hero__cat">App / Web Design</span>
-          <span class="proj-hero__sep">/</span>
-          <span class="proj-hero__year">2026</span>
-        </div>
-        <h1 class="proj-hero__title fade-in">눈치코치</h1>
-        <p class="proj-hero__tagline fade-in">사회적 상황을 데이터로 익히는 시뮬레이션 앱 &amp; 웹 서비스</p>
-        <dl class="nunchi-meta fade-in">
-          <div><dt>Role</dt><dd>UX/UI Design, Web Publishing, Interaction</dd></div>
-          <div><dt>Type</dt><dd>Academic Project</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Scope</dt><dd>App, Web, Brand Identity</dd></div>
-          <div><dt>Web</dt><dd><a href="https://studiohmj.github.io/noonchiweb/" target="_blank" rel="noopener" class="proj-hero__live-link">Visit Site ↗</a></dd></div>
-          <div><dt>App</dt><dd><a href="https://studiohmj.github.io/coachapp/" target="_blank" rel="noopener" class="proj-hero__live-link">Visit App ↗</a></dd></div>
-          <div><dt>Interaction</dt><dd><a href="https://studiohmj.github.io/nonchiinter/" target="_blank" rel="noopener" class="proj-hero__live-link">Visit ↗</a></dd></div>
-        </dl>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>눈치코치, Jang Hoon Min</title>
+    <meta name="description" content="처음 겪는 사회생활 상황을 미리 연습하는 앱과 웹 서비스입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="눈치코치, Jang Hoon Min">
+    <meta property="og:description" content="처음 겪는 사회생활 상황을 미리 연습하는 앱과 웹 서비스입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-nunchi.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#FF5500" data-page="nunchi">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">App, Web Design</a></span>
       </div>
-    </div>
-  </header>
 
-  <div class="img-section fade-in">
-    <div class="img-section__label">눈치코치</div>
-    <div class="proj-img proj-img--full" style="border:none;">
-      <img src="메인 이미지/11. 눈치코치/눈치 썸네일.webp" alt="눈치코치 썸네일" class="proj-img__el" />
-    </div>
-  </div>
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:-0.5px">눈치코치</h1>
+            <p>처음 겪는 사회생활 상황을 미리 연습하는 앱과 웹 서비스입니다.</p>
+          </div>
+          <div class="btns">
+            <span style="color:var(--soft)">2026</span>
+            <a class="btn" href="https://studiohmj.github.io/noonchiweb/" target="_blank" rel="noopener">웹 보기</a>
+            <a class="btn" href="https://studiohmj.github.io/coachapp/" target="_blank" rel="noopener">앱 보기</a>
+            <a class="btn" href="https://studiohmj.github.io/nonchiinter/" target="_blank" rel="noopener">인터랙션 보기</a>
+          </div>
+        </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/nunchi-cover.webp" aria-label="눈치코치 크게 보기"><img src="img/thumb-nunchi.webp" alt="눈치코치" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- Overview -->
-  <section class="proj-section">
-    <div class="container">
-      <div class="proj-split fade-in">
-        <div class="proj-split__label">
-          <p class="proj-overline proj-overline--ko">개요</p>
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
+        <div>
+          <dt>과제</dt>
+          <dd>장례식이나 회식처럼 처음 겪는 자리에서는 어떻게 행동할지 막막합니다.</dd>
         </div>
-        <div class="proj-split__body">
-          <p class="proj-body">장례식, 결혼식, 회식, 직장처럼 처음 겪는 자리에서는 어떻게 행동해야 할지 막막합니다. 눈치코치는 이런 상황을 미리 연습해 보는 예절 가이드 앱과 웹 서비스입니다.</p>
-          <p class="proj-body">정답을 정해 주기보다, 같은 상황에서 다른 사람들이 어떤 선택을 했는지 비율로 보여 줍니다. 사용자는 그 결과를 보며 스스로 판단해 볼 수 있습니다.</p>
+        <div>
+          <dt>해결</dt>
+          <dd>상황을 골라 연습하고, 다른 사람들의 선택을 비율로 보여 줍니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>앱, 웹, 손 인식 인터랙션 버전</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>UX/UI Design, Web Publishing, Interaction<br>Academic Project, Solo<br>Figma, HTML, CSS, JavaScript, MediaPipe</dd>
+        </div>
+      </dl>
 
-  <!-- Design Concept -->
-  <section class="proj-section section--alt">
-    <div class="container">
-      <div class="fade-in" style="margin-bottom:2.5rem;">
-        <p class="proj-overline proj-overline--ko">기획</p>
-      </div>
-      <div class="nunchi-concept fade-in">
-        <div class="nunchi-concept__item">
-          <p class="nunchi-concept__num">Problem</p>
-          <p class="nunchi-concept__title">예절을 배울 곳이 마땅치 않습니다</p>
-          <p class="nunchi-concept__body">예절을 몰라 실수하면 관계가 어색해지지만, 따로 가르쳐 주는 곳은 드뭅니다. 글로 읽기만 해서는 실제 상황에서 떠올리기 어렵습니다.</p>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">처음 겪는 자리에서는 어떻게 행동할지 막막합니다</p>
+            <p>누구나 한 번쯤 겪는 여섯 가지 상황을 골랐습니다.</p>
+          </div>
         </div>
-        <div class="nunchi-concept__item">
-          <p class="nunchi-concept__num">Insight</p>
-          <p class="nunchi-concept__title">다른 사람의 선택을 보여 줍니다</p>
-          <p class="nunchi-concept__body">예를 들어 "78%가 두 손으로 잔을 받았습니다"처럼 비율로 보여 주면 긴 설명 없이도 이해하기 쉽습니다.</p>
+        <div class="pn ch">
+          <div class="cells">
+            <div><b>장례식</b><span>처음 가는 장례식, 어디서 절을 하고 뭐라고 말해야 할까?</span></div>
+            <div><b>결혼식</b><span>친한 친구 결혼식 축의금, 얼마가 적당할까?</span></div>
+            <div><b>회식</b><span>팀장이 첫 잔을 권할 때, 어떻게 받아야 할까?</span></div>
+            <div><b>직장</b><span>처음 만나는 거래처 담당자, 명함은 어떻게 주고받을까?</span></div>
+            <div><b>경조사</b><span>선배가 승진했을 때, 어떻게 축하 인사를 전할까?</span></div>
+            <div><b>병문안</b><span>처음 병문안을 갈 때, 무엇을 들고 가야 할까?</span></div>
+          </div>
         </div>
-        <div class="nunchi-concept__item">
-          <p class="nunchi-concept__num">Solution</p>
-          <p class="nunchi-concept__title">상황을 골라 연습합니다</p>
-          <p class="nunchi-concept__body">상황을 보고 선택지를 고른 뒤, 다른 사람들의 선택 비율을 확인합니다. 여러 상황을 반복해 연습할 수 있습니다.</p>
-        </div>
-        <div class="nunchi-concept__item">
-          <p class="nunchi-concept__num">Scope</p>
-          <p class="nunchi-concept__title">앱과 웹</p>
-          <p class="nunchi-concept__body">앱에서는 짧은 시뮬레이션과 커뮤니티를, 웹 랜딩 페이지에서는 서비스 소개와 다운로드 안내를 맡습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Brand Color & Simulation Flow -->
-  <section class="proj-section">
-    <div class="container">
-      <div class="fade-in">
-        <p class="proj-overline proj-overline--ko">색</p>
-        <p class="proj-body" style="margin-bottom:2rem;">밝고 친근한 오렌지를 메인 색으로 썼습니다. 예절 서비스가 딱딱해 보이지 않고 가볍게 연습하는 느낌을 주려고 했습니다.</p>
-        <div class="nunchi-palette">
-          <div class="nunchi-swatch" style="background:#FF5500;">
-            <span class="nunchi-swatch__label" style="color:rgba(255,255,255,0.9);">#FF5500  Primary</span>
-          </div>
-          <div class="nunchi-swatch" style="background:#FF7733;">
-            <span class="nunchi-swatch__label" style="color:rgba(255,255,255,0.9);">#FF7733  Light</span>
-          </div>
-          <div class="nunchi-swatch" style="background:#FFF2EE;">
-            <span class="nunchi-swatch__label" style="color:#FF5500;">#FFF2EE  Pale</span>
-          </div>
-          <div class="nunchi-swatch" style="background:#1A1A1A;">
-            <span class="nunchi-swatch__label" style="color:rgba(255,255,255,0.7);">#1A1A1A  Black</span>
-          </div>
-          <div class="nunchi-swatch" style="background:#F5F5F5; border:1px solid rgba(0,0,0,0.06);">
-            <span class="nunchi-swatch__label" style="color:#7A7A7A;">#F5F5F5  Surface</span>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>같은 상황에서 다른 사람들이 무엇을 골랐는지 비율로 보여 줍니다. 웹에서는 서비스를 소개하고 시뮬레이션을 미리 체험하게 했고, 모바일 앱에서는 상황 검색과 AI 분석, 커뮤니티를 담았습니다.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="pn">
+          <div class="fl">
+            <p><span>낯선 상황</span> <i>+</i> <span>정답에 대한 부담</span></p>
+            <ol>
+              <li>상황 확인</li>
+              <li>나의 선택</li>
+              <li>다른 사람의 선택 비율</li>
+            </ol>
+          </div>
+        </div>
+        <div class="g g3 stp" style="--bd:#FFEFE5">
+          <figure class="c cap2">
+            <button class="shot" aria-label="상황 제시 크게 보기"><img src="img/nunchi-q-1.webp" alt="상황 제시" width="800" height="2133" loading="lazy" decoding="async" style="--y:18.7%"></button>
+            <figcaption><b>상황 제시</b>실제로 있을 법한 장면을 카드로 보여 줍니다.</figcaption>
+          </figure>
+          <figure class="c cap2">
+            <button class="shot" aria-label="선택지 고르기 크게 보기"><img src="img/nunchi-q-2.webp" alt="선택지 고르기" width="800" height="2133" loading="lazy" decoding="async" style="--y:18.7%"></button>
+            <figcaption><b>선택지 고르기</b>세 가지 가운데 내가 할 행동을 고릅니다.</figcaption>
+          </figure>
+          <figure class="c cap2">
+            <button class="shot" aria-label="결과 확인 크게 보기"><img src="img/nunchi-q-3.webp" alt="결과 확인" width="800" height="2133" loading="lazy" decoding="async" style="--y:52.8%"></button>
+            <figcaption><b>결과 확인</b>같은 선택을 한 비율과 이유를 봅니다.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-  <!-- Simulation Flow & Categories -->
-  <section class="proj-section section--alt">
-    <div class="container">
-      <div class="fade-in">
-        <p class="proj-overline proj-overline--ko">체험 흐름</p>
-        <p class="proj-body">시뮬레이션은 세 단계로 진행됩니다.</p>
-        <div class="nunchi-flow">
-          <div class="nunchi-flow__step">
-            <div class="nunchi-flow__label">상황 제시</div>
-            <div class="nunchi-flow__desc">실제 일어날 법한 사회적 장면이 카드 형식으로 주어집니다</div>
-          </div>
-          <div class="nunchi-flow__arrow">→</div>
-          <div class="nunchi-flow__step">
-            <div class="nunchi-flow__label">선택지 고르기</div>
-            <div class="nunchi-flow__desc">세 가지 반응 중 자신이라면 어떻게 할지 선택합니다</div>
-          </div>
-          <div class="nunchi-flow__arrow">→</div>
-          <div class="nunchi-flow__step">
-            <div class="nunchi-flow__label">결과 확인</div>
-            <div class="nunchi-flow__desc">실제 사람들의 선택 비율과 그 결과를 수치로 확인합니다</div>
+      <!-- 손동작 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Interaction</h2>
+          <div class="s2">
+            <p class="ld">손동작으로 화면의 분위기를 바꿉니다</p>
+            <p>웹캠 앞의 손동작을 MediaPipe로 읽습니다. 아래 동작을 누르면 실제 웹과 같은 순서로 바뀝니다.</p>
           </div>
         </div>
-        <div class="nunchi-cats">
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">장례식</div>
-            <div class="nunchi-cat__desc">조문 순서, 복장, 위로의 말</div>
+        <div class="mood" data-mood>
+          <div class="scr">
+            <img src="img/nunchi-mood-1.webp" alt="기본 분위기" width="1800" height="860">
+            <img src="img/nunchi-mood-2.webp" alt="결혼식 분위기" width="1800" height="860" loading=lazy>
+            <img src="img/nunchi-mood-3.webp" alt="장례식 분위기" width="1800" height="860" loading=lazy>
+            <img src="img/nunchi-mood-4.webp" alt="회식 분위기" width="1800" height="860" loading=lazy>
+            <img src="img/nunchi-mood-5.webp" alt="직장 분위기" width="1800" height="860" loading=lazy>
+            <img src="img/nunchi-mood-6.webp" alt="다크 모드" width="1800" height="860" loading=lazy>
           </div>
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">결혼식</div>
-            <div class="nunchi-cat__desc">축의금 금액, 부조 방법, 하객 예절까지</div>
-          </div>
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">회식</div>
-            <div class="nunchi-cat__desc">잔 받는 법, 자리 배치, 음주 거절</div>
-          </div>
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">직장</div>
-            <div class="nunchi-cat__desc">명함 교환, 업무 대화, 상사와 대화하는 법</div>
-          </div>
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">경조사</div>
-            <div class="nunchi-cat__desc">승진 축하, 출산 선물, 경조사 메시지 작성법</div>
-          </div>
-          <div class="nunchi-cat">
-            <div class="nunchi-cat__name">병문안</div>
-            <div class="nunchi-cat__desc">무엇을 가져가야 할지, 어떤 말이 위로가 되는지</div>
+          <div class="gs">
+            <button data-g="dark"><i data-hand="point"></i><span><b>검지 세우기</b><small>1.5초 유지하면 다크 모드로 바뀝니다.</small></span></button>
+            <button data-g="prev"><i data-hand="open"></i><span><b>손 펴기</b><small>2초 유지하면 이전 분위기로 넘어갑니다.</small></span></button>
+            <button data-g="next"><i data-hand="fist"></i><span><b>주먹 쥐기</b><small>2초 유지하면 다음 분위기로 넘어갑니다.</small></span></button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <p class="mn" role="status"></p>
+      </section>
 
-  <div class="img-section fade-in">
-    <div class="img-section__label">서비스 개요</div>
-    <div class="proj-img proj-img--full" style="border:none;">
-      <img src="메인 이미지/11. 눈치코치/눈치 2p.webp" alt="눈치코치 배경과 방향 정리" class="proj-img__el" />
-    </div>
-  </div>
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#FF5500">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#FF5500" aria-pressed="true" aria-label="배경색 Primary"><i style="background:#FF5500"></i>Primary</button>
+                <button class="hx" data-copy="#FF5500" aria-label="#FF5500 복사">#FF5500</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FF7733" aria-pressed="false" aria-label="배경색 Light"><i style="background:#FF7733"></i>Light</button>
+                <button class="hx" data-copy="#FF7733" aria-label="#FF7733 복사">#FF7733</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFF2EE" aria-pressed="false" aria-label="배경색 Pale"><i style="background:#FFF2EE"></i>Pale</button>
+                <button class="hx" data-copy="#FFF2EE" aria-label="#FFF2EE 복사">#FFF2EE</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#1A1A1A" aria-pressed="false" aria-label="배경색 Black"><i style="background:#1A1A1A"></i>Black</button>
+                <button class="hx" data-copy="#1A1A1A" aria-label="#1A1A1A 복사">#1A1A1A</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F5F5F5" aria-pressed="false" aria-label="배경색 Surface"><i style="background:#F5F5F5"></i>Surface</button>
+                <button class="hx" data-copy="#F5F5F5" aria-label="#F5F5F5 복사">#F5F5F5</button>
+              </div>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
 
-  <div class="img-section fade-in">
-    <div class="img-section__label">웹, 인터랙션, 모바일 앱</div>
-    <div class="proj-img proj-img--full" style="border:none;">
-      <img src="메인 이미지/11. 눈치코치/눈치 3p.webp" alt="눈치코치 웹 랜딩, 인터랙션 웹, 모바일 앱 화면" class="proj-img__el" />
-    </div>
-  </div>
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="노트북으로 본 웹 첫 화면 크게 보기"><img src="img/nunchi-lap.webp" alt="노트북으로 본 웹 첫 화면" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="휴대폰으로 본 커뮤니티 크게 보기"><img src="img/nunchi-sofa.webp" alt="휴대폰으로 본 커뮤니티" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="시뮬레이션 크게 보기"><img src="img/nunchi-two.webp" alt="시뮬레이션" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="눈치코치 로고 크게 보기"><img src="img/nunchi-logo.webp" alt="눈치코치 로고" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="결혼식 분위기 크게 보기"><img src="img/nunchi-wed.webp" alt="결혼식 분위기" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="직장 분위기 크게 보기"><img src="img/nunchi-work.webp" alt="직장 분위기" width="1500" height="1125" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+        <div class="g ">
+          <div class="s2 stk">
+            <figure class="c rnh ed">
+              <button class="shot" aria-label="웹, 첫 화면 크게 보기"><img src="img/nunchi-web.webp" alt="웹, 첫 화면" width="1800" height="985" decoding="async" loading="lazy"></button>
+              <figcaption>웹, 첫 화면</figcaption>
+            </figure>
+            <div class="g two2">
+              <figure class="c rnw ed">
+                <button class="shot" aria-label="웹, 상황 안내 크게 보기"><img src="img/nunchi-web-2.webp" alt="웹, 상황 안내" width="1600" height="773" decoding="async" loading="lazy"></button>
+                <figcaption>웹, 상황 안내</figcaption>
+              </figure>
+              <figure class="c rnw ed">
+                <button class="shot" aria-label="웹, 시뮬레이션 체험 크게 보기"><img src="img/nunchi-web-3.webp" alt="웹, 시뮬레이션 체험" width="1600" height="773" decoding="async" loading="lazy"></button>
+                <figcaption>웹, 시뮬레이션 체험</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="s2 g apps">
+            <figure class="c ed">
+              <button class="shot" aria-label="홈과 AI 분석 크게 보기"><img src="img/nunchi-app-1.webp" alt="홈과 AI 분석" width="800" height="2646" decoding="async" loading="lazy"></button>
+              <figcaption>홈과 AI 분석</figcaption>
+            </figure>
+            <figure class="c ed">
+              <button class="shot" aria-label="시뮬레이션 크게 보기"><img src="img/nunchi-app-2.webp" alt="시뮬레이션" width="800" height="2646" decoding="async" loading="lazy"></button>
+              <figcaption>시뮬레이션</figcaption>
+            </figure>
+            <figure class="c ed">
+              <button class="shot" aria-label="커뮤니티 크게 보기"><img src="img/nunchi-app-3.webp" alt="커뮤니티" width="800" height="2646" decoding="async" loading="lazy"></button>
+              <figcaption>커뮤니티</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
-  <!-- Interaction Layer -->
-  <section class="proj-section section--alt">
-    <div class="container">
-      <div class="proj-split fade-in">
-        <div class="proj-split__label">
-          <p class="proj-overline proj-overline--ko">인터랙션 버전</p>
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>개요</h3>
+          <div class="s3">
+            <div class="t">
+              <p>장례식, 결혼식, 회식, 직장처럼 처음 겪는 자리에서는 어떻게 행동해야 할지 막막합니다. 눈치코치는 이런 상황을 미리 연습해 보는 예절 가이드 앱과 웹 서비스입니다.</p>
+              <p>같은 상황에서 다른 사람들이 어떤 선택을 했는지 비율로 보여 줍니다. 사용자는 그 결과를 보며 스스로 판단해 볼 수 있습니다.</p>
+            </div>
+          </div>
         </div>
-        <div class="proj-split__body">
-          <p class="proj-body">웹 랜딩 페이지에 카메라 손 인식 기능을 더한 버전입니다. Three.js 배경, MediaPipe 손 인식, 상황별 테마 전환으로 구성했습니다.</p>
-          <p class="proj-body">인터랙션 모드를 켜면 카메라가 손 제스처를 인식합니다. 결혼식, 장례식, 회식, 직장 테마를 고르면 색, 카드 애니메이션, 배경이 함께 바뀝니다.</p>
-          <a href="https://studiohmj.github.io/nonchiinter/" target="_blank" rel="noopener" class="nunchi-live-btn">Visit Interaction ↗</a>
+        <div class="g blk">
+          <h3>기획</h3>
+          <div class="s3">
+            <div class="li">
+              <div><b class="h">예절을 배울 곳이 마땅치 않습니다</b></div>
+              <div class="s2">
+                <p>예절을 몰라 실수하면 관계가 어색해지지만, 따로 가르쳐 주는 곳은 드뭅니다. 글로 읽기만 해서는 실제 상황에서 떠올리기 어렵습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">다른 사람의 선택을 보여 줍니다</b></div>
+              <div class="s2">
+                <p>"53%가 같은 선택을 했어요"처럼 비율을 먼저 보여 주고, 권하는 행동과 이유를 이어서 알려 줍니다. 화면의 비율과 이용자 수는 예시입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">상황을 골라 연습합니다</b></div>
+              <div class="s2">
+                <p>상황을 보고 선택지를 고른 뒤, 다른 사람들의 선택 비율을 확인합니다. 여러 상황을 반복해 연습할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">앱과 웹</b></div>
+              <div class="s2">
+                <p>앱은 짧은 시뮬레이션과 커뮤니티를, 웹은 서비스 소개와 다운로드 안내를 맡습니다.</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="nunchi-inter-grid fade-in">
-        <div class="nunchi-inter__item">
-          <p class="nunchi-inter__title">Three.js Atmospheric Background</p>
-          <p class="nunchi-inter__body">페이지 뒤에 깔린 배경 캔버스입니다. 테마를 바꾸면 배경 색과 조명도 함께 바뀝니다.</p>
+        <div class="g blk">
+          <h3>색</h3>
+          <div class="s3">
+            <div class="t">
+              <p>밝고 친근한 오렌지를 메인 색으로 썼습니다. 예절 서비스가 딱딱해 보이지 않고 가볍게 연습하는 느낌을 주려고 했습니다.</p>
+            </div>
+          </div>
         </div>
-        <div class="nunchi-inter__item">
-          <p class="nunchi-inter__title">MediaPipe Hand Tracking</p>
-          <p class="nunchi-inter__body">카메라로 손 제스처를 인식합니다. 화면 구석에 카메라 화면과 제스처 안내가 표시되고, 버튼이나 제스처로 인터랙션 모드를 켜고 끕니다.</p>
+        <div class="g blk">
+          <h3>상황별 내용</h3>
+          <div class="s3">
+            <div class="t">
+              <p>상황마다 다루는 내용입니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">장례식</b></div>
+              <div class="s2">
+                <p>조문 순서, 복장, 위로의 말</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">결혼식</b></div>
+              <div class="s2">
+                <p>축의금 금액, 부조 방법, 하객 예절</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">회식</b></div>
+              <div class="s2">
+                <p>잔 받는 법, 자리 배치, 음주 거절</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">직장</b></div>
+              <div class="s2">
+                <p>명함 교환, 업무 대화, 상사와의 대화</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">경조사</b></div>
+              <div class="s2">
+                <p>승진 축하, 출산 선물, 경조사 메시지</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">병문안</b></div>
+              <div class="s2">
+                <p>가져갈 것, 위로가 되는 말</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="nunchi-inter__item">
-          <p class="nunchi-inter__title">상황별 테마 시스템</p>
-          <p class="nunchi-inter__body">결혼식, 장례식, 회식, 직장 4개 테마가 있습니다. 스와이프나 버튼으로 테마를 바꿉니다.</p>
+        <div class="g blk">
+          <h3>인터랙션 버전</h3>
+          <div class="s3">
+            <div class="t">
+              <p>웹 랜딩 페이지에 카메라 손 인식 기능을 더한 버전입니다. Three.js 배경, MediaPipe 손 인식, 상황별 테마 전환으로 구성했습니다.</p>
+              <p>인터랙션 모드를 켜면 카메라가 손 제스처를 인식합니다. 결혼식, 장례식, 회식, 직장 테마를 고르면 색, 카드 애니메이션, 배경이 함께 바뀝니다.</p>
+              <p><a class="btn" href="https://studiohmj.github.io/nonchiinter/" target="_blank" rel="noopener">인터랙션 보기</a></p>
+            </div>
+            <div class="li">
+              <div><b class="h">Three.js 배경</b></div>
+              <div class="s2">
+                <p>페이지 뒤에 깔린 배경 캔버스입니다. 테마를 바꾸면 배경 색과 조명도 함께 바뀝니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">MediaPipe 손 인식</b></div>
+              <div class="s2">
+                <p>카메라로 손 제스처를 인식합니다. 화면 구석에 카메라 화면과 제스처 안내가 표시되고, 버튼이나 제스처로 인터랙션 모드를 켜고 끕니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">상황별 테마</b></div>
+              <div class="s2">
+                <p>결혼식, 장례식, 회식, 직장 4개 테마가 있습니다. 스와이프나 버튼으로 테마를 바꿉니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">따로 켜는 다크 모드</b></div>
+              <div class="s2">
+                <p>다크 모드와 상황 테마를 따로 켜고 끌 수 있습니다. 둘이 겹칠 때는 CSS 우선순위를 조정해 테마 색이 먼저 적용되게 했습니다.</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="nunchi-inter__item">
-          <p class="nunchi-inter__title">다크모드와 테마 독립 구조</p>
-          <p class="nunchi-inter__body">다크모드와 상황 테마를 따로 켜고 끌 수 있습니다. 둘이 겹칠 때는 CSS 우선순위를 조정해 테마 색이 먼저 적용되게 했습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </details>
 
-  <section class="proj-section proj-section--close">
-    <div class="container">
-      <div class="proj-close fade-in">
-        <div class="proj-close__meta">
-          <dl class="proj-close__dl">
-            <div><dt>Project</dt><dd>눈치코치</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-            <div><dt>Role</dt><dd>UX/UI Design, Web Publishing, Interaction</dd></div>
-            <div><dt>Web</dt><dd><a href="https://studiohmj.github.io/noonchiweb/" target="_blank" rel="noopener" style="color:var(--primary);">studiohmj.github.io ↗</a></dd></div>
-            <div><dt>App</dt><dd><a href="https://studiohmj.github.io/coachapp/" target="_blank" rel="noopener" style="color:var(--primary);">coachapp ↗</a></dd></div>
-            <div><dt>Interaction</dt><dd><a href="https://studiohmj.github.io/nonchiinter/" target="_blank" rel="noopener" style="color:var(--primary);">nonchiinter ↗</a></dd></div>
-            <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript, MediaPipe</dd></div>
-          </dl>
-        </div>
-        <div class="proj-close__nav">
-          <a href="edustay.html" class="proj-close__prev">
-            <span class="proj-close__arrow-left">←</span>
-            Edustay
-          </a>
-          <span class="proj-overline">Next Project</span>
-          <a href="bloom.html" class="proj-close__next">HANDS BLOOM <span class="proj-close__arrow">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
-  <script src="script.js"></script>
-</body>
+      <!-- 다음 작업 -->
+      <a class="g next" href="bloom.html">
+        <div class="im"><img src="img/thumb-bloom.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>Hands Bloom</b></div>
+        <p class="s2">손을 펼치면 꽃이 피는 인터랙티브 웹</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/nunchi.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-

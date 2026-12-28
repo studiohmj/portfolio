@@ -1,1461 +1,439 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>Pacemaker | Jang Hoon Min</title>
-  <meta name="description" content="Pacemaker | 20대 취업 조력 브랜드 UX 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: Pacemaker
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --pm:       #E83921;
-      --pm-05:    rgba(232, 57, 33, 0.05);
-      --pm-10:    rgba(232, 57, 33, 0.10);
-      --pm-off:   #F7F5F4;
-      --pm-t1:    #0E0A09;
-      --pm-t2:    #3D3430;
-      --pm-t3:    #9A8F8B;
-      --pm-bdr:   #E8E2E0;
-      --pm-pad:   80px;
-      --pm-gap:   24px;
-      --pm-sec:   80px;
-      --pm-blk:   40px;
-      --pm-el:    16px;
-      --pm-font:  'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --pm-t1:  #FFFFFF;
-      --pm-t2:  #D6E8F5;
-      --pm-t3:  rgba(255, 255, 255, 0.6);
-      --pm-bdr: rgba(255, 255, 255, 0.1);
-      --pm-off: #0C1527;
-    }
-    html.dark-mode .pm-imgblk__bar { background: var(--pm-off); }
-    html.dark-mode .pm-out         { background: var(--pm-off); }
-
-    /* ── Wrapper & Grid ─────────────────────────── */
-    .pm {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--pm-pad);
-      padding-right: var(--pm-pad);
-    }
-    .pm-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--pm-gap);
-    }
-    .pm-aside { grid-column: 1 / span 3; }
-    .pm-main  { grid-column: 4 / span 9; }
-
-    /* ── Section ────────────────────────────────── */
-    .pm-sec {
-      padding-top: var(--pm-sec);
-      padding-bottom: var(--pm-sec);
-      border-top: 1px solid var(--pm-bdr);
-    }
-    .pm-sec--off { background: var(--pm-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .pm-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--pm);
-      margin-bottom: var(--pm-blk);
-    }
-    .pm-lbl__bar {
-      width: 20px;
-      height: 1px;
-      background: var(--pm);
-      flex-shrink: 0;
-    }
-
-    /* ── Type scale ─────────────────────────────── */
-    .pm-h1 {
-      font-family: var(--pm-font);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      color: var(--pm-t1);
-    }
-    .pm-h2 {
-      font-family: var(--pm-font);
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-      color: var(--pm-t1);
-    }
-    .pm-lead {
-      font-family: var(--pm-font);
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.65;
-      letter-spacing: -0.015em;
-      color: var(--pm-t1);
-    }
-    .pm-body {
-      font-family: var(--pm-font);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.85;
-      color: var(--pm-t2);
-    }
-    .pm-body + .pm-body { margin-top: var(--pm-el); }
-    .pm-body strong { font-weight: 600; color: var(--pm-t1); }
-    .pm-body em     { font-style: normal; color: var(--pm); font-weight: 600; }
-    .pm-cap {
-      font-family: var(--pm-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--pm-t3);
-    }
-    .pm-sub {
-      font-family: var(--pm-font);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pm);
-      letter-spacing: 0.01em;
-    }
-
-    /* ── Spacing ────────────────────────────────── */
-    .mt-blk { margin-top: var(--pm-blk); }
-    .mt-el  { margin-top: var(--pm-el); }
-    .mt-12  { margin-top: 12px; }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .pm-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--pm-sec);
-      border-bottom: 1px solid var(--pm-bdr);
-    }
-    .pm-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--pm-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      text-decoration: none;
-      margin-bottom: var(--pm-blk);
-      transition: color 0.2s;
-    }
-    .pm-back:hover { color: var(--pm); }
-
-    .pm-hero__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--pm-font);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--pm);
-      margin-bottom: 32px;
-    }
-    .pm-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--pm); }
-    .pm-hero__eyebrow-yr   { color: var(--pm-t3); }
-
-    .pm-hero__title {
-      font-family: var(--pm-font);
-      font-size: clamp(64px, 9vw, 108px);
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 0.9;
-      color: var(--pm);
-      margin-bottom: 28px;
-    }
-    .pm-hero__sub {
-      font-family: var(--pm-font);
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--pm-t2);
-      max-width: 560px;
-    }
-
-    /* meta strip */
-    .pm-meta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--pm-bdr);
-      margin-top: var(--pm-blk);
-    }
-    .pm-meta__item { padding: 20px 0; }
-    .pm-meta__item + .pm-meta__item {
-      padding-left: 24px;
-      border-left: 1px solid var(--pm-bdr);
-    }
-    .pm-meta__dt {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      margin-bottom: 8px;
-    }
-    .pm-meta__dd {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--pm-t1);
-    }
-
-    /* ════════════════════════════════════════════
-       COVER & IMAGE BLOCKS
-    ════════════════════════════════════════════ */
-    .pm-cover { width: 100%; line-height: 0; background: var(--pm-off); }
-    .pm-cover img { display: block; width: 100%; height: auto; }
-
-    .pm-imgblk { background: var(--pm-off); }
-    .pm-imgblk__bar {
-      background: #fff;
-      border-top: 1px solid var(--pm-bdr);
-      border-bottom: 1px solid var(--pm-bdr);
-    }
-    .pm-imgblk__inner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-top: 14px;
-      padding-bottom: 14px;
-    }
-    .pm-imgblk__name {
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      white-space: nowrap;
-    }
-    .pm-imgblk__rule { flex: 1; height: 1px; background: var(--pm-bdr); }
-    .pm-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       STAT
-    ════════════════════════════════════════════ */
-    .pm-stat {
-      border-top: 1px solid rgba(128,128,128,0.25);
-      padding-top: 20px;
-    }
-    .pm-stat__n {
-      display: block;
-      font-family: var(--pm-font);
-      font-size: 56px;
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 1;
-      color: var(--pm);
-      margin-bottom: 12px;
-    }
-    .pm-stat__n sup { font-size: 0.38em; vertical-align: super; font-weight: 700; }
-    .pm-stat__txt {
-      font-family: var(--pm-font);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.6;
-      color: var(--pm-t3);
-    }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .pm-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--pm-05);
-      margin-top: var(--pm-blk);
-      margin-bottom: var(--pm-blk);
-    }
-    .pm-insight__txt {
-      font-family: var(--pm-font);
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: var(--pm-t1);
-    }
-    .pm-insight__txt em { font-style: normal; color: var(--pm); }
-
-    /* ════════════════════════════════════════════
-       OBSERVATION LIST (Problem)
-    ════════════════════════════════════════════ */
-    .pm-obs {
-      margin-top: var(--pm-blk);
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .pm-ob {
-      padding: 28px 0;
-      border-bottom: 1px solid var(--pm-bdr);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .pm-ob:first-child { border-top: 1px solid var(--pm-bdr); }
-    .pm-ob__n {
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--pm);
-      padding-top: 2px;
-    }
-    .pm-ob__title {
-      font-family: var(--pm-font);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--pm-t1);
-      margin-bottom: 8px;
-    }
-    .pm-ob__body {
-      font-family: var(--pm-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--pm-t2);
-    }
-
-    /* ════════════════════════════════════════════
-       DECISION LIST (Solution)
-    ════════════════════════════════════════════ */
-    .pm-decisions { margin-top: var(--pm-blk); }
-    .pm-dec {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--pm-bdr);
-      align-items: start;
-    }
-    .pm-dec:first-child { border-top: 1px solid var(--pm-bdr); }
-    .pm-dec__n {
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--pm);
-      padding-top: 3px;
-    }
-    .pm-dec__title {
-      font-family: var(--pm-font);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--pm-t1);
-      margin-bottom: 10px;
-    }
-    .pm-dec__body {
-      font-family: var(--pm-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--pm-t2);
-    }
-    .pm-dec__why {
-      margin-top: 12px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-family: var(--pm-font);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.65;
-      color: var(--pm-t3);
-    }
-    .pm-dec__why-tag {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--pm);
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    /* ════════════════════════════════════════════
-       EXPERIENCE TOUCHPOINTS
-    ════════════════════════════════════════════ */
-    .pm-touch {
-      margin-top: var(--pm-blk);
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .pm-tp {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 80px;
-      padding: 48px 0;
-      border-bottom: 1px solid var(--pm-bdr);
-      align-items: start;
-    }
-    .pm-tp:first-child { border-top: 1px solid var(--pm-bdr); }
-    .pm-tp__head {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .pm-tp__n {
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--pm);
-    }
-    .pm-tp__title {
-      font-family: var(--pm-font);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--pm-t1);
-    }
-    .pm-tp__body {
-      font-family: var(--pm-font);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: var(--pm-t2);
-    }
-    .pm-tp__aside {}
-    .pm-tp__label {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      margin-bottom: 14px;
-    }
-    .pm-tp__behavior {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.7;
-      color: var(--pm-t2);
-      padding: 20px;
-      background: var(--pm-off);
-      border: 1px solid var(--pm-bdr);
-    }
-    .pm-tp__behavior strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pm);
-      margin-bottom: 6px;
-      letter-spacing: 0.04em;
-    }
-
-    /* ════════════════════════════════════════════
-       VISUAL SYSTEM — COLOR
-    ════════════════════════════════════════════ */
-    .pm-swatches {
-      display: flex;
-      gap: 1px;
-      background: var(--pm-bdr);
-      border: 1px solid var(--pm-bdr);
-      margin-top: var(--pm-blk);
-    }
-    .pm-sw {
-      flex: 1;
-      min-height: 128px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .pm-sw--red    { background: #E83921; flex: 2; }
-    .pm-sw--dark   { background: #1A0F0D; }
-    .pm-sw--warm   { background: #F2D9C8; }
-    .pm-sw--orange { background: #F5855A; }
-    .pm-sw--white  { background: #FFFFFF; border: 1px solid var(--pm-bdr); }
-    .pm-sw__name {
-      font-family: var(--pm-font);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .pm-sw--red .pm-sw__name    { color: rgba(255,255,255,0.9); }
-    .pm-sw--dark .pm-sw__name   { color: rgba(255,255,255,0.9); }
-    .pm-sw--orange .pm-sw__name { color: rgba(255,255,255,0.9); }
-    .pm-sw--warm .pm-sw__name   { color: var(--pm-t1); }
-    .pm-sw--white .pm-sw__name  { color: var(--pm-t1); }
-    .pm-sw__hex {
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-top: 4px;
-    }
-    .pm-sw--red .pm-sw__hex    { color: rgba(255,255,255,0.5); }
-    .pm-sw--dark .pm-sw__hex   { color: rgba(255,255,255,0.4); }
-    .pm-sw--orange .pm-sw__hex { color: rgba(255,255,255,0.5); }
-    .pm-sw--warm .pm-sw__hex   { color: var(--pm-t3); }
-    .pm-sw--white .pm-sw__hex  { color: var(--pm-t3); }
-
-    .pm-color-notes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 24px;
-    }
-    .pm-color-note {
-      padding: 24px;
-      background: var(--pm-off);
-      border: 1px solid var(--pm-bdr);
-    }
-    .pm-color-note__lbl {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--pm);
-      margin-bottom: 10px;
-    }
-    .pm-color-note__txt {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--pm-t2);
-    }
-
-    /* type specimen */
-    .pm-type-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: var(--pm-blk);
-      border-top: 1px solid var(--pm-bdr);
-      padding-top: var(--pm-blk);
-    }
-    .pm-type-item__lbl {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      margin-bottom: 14px;
-    }
-
-    /* ════════════════════════════════════════════
-       OUTCOME
-    ════════════════════════════════════════════ */
-    .pm-outcomes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--pm-bdr);
-      border: 1px solid var(--pm-bdr);
-      margin-top: var(--pm-blk);
-    }
-    .pm-out {
-      background: #fff;
-      padding: 40px 32px;
-    }
-    .pm-out__bar { width: 32px; height: 2px; background: var(--pm); margin-bottom: 28px; }
-    .pm-out__h {
-      font-family: var(--pm-font);
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--pm);
-      margin-bottom: 8px;
-      line-height: 1.1;
-    }
-    .pm-out__lbl {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--pm-t1);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .pm-out__body {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-      color: var(--pm-t2);
-    }
-
-    /* reflection */
-    .pm-reflection {
-      background: var(--pm);
-      padding: 64px;
-      margin-top: var(--pm-blk);
-    }
-    .pm-reflection__txt {
-      font-family: var(--pm-font);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      color: rgba(255,255,255,0.88);
-      max-width: 640px;
-    }
-    .pm-reflection__txt em {
-      font-style: normal;
-      color: #fff;
-      font-weight: 800;
-    }
-    .pm-reflection__attr {
-      margin-top: 36px;
-      font-family: var(--pm-font);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-    }
-    .pm-reflection__note {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.8;
-      color: rgba(255,255,255,0.5);
-      margin-top: 24px;
-      max-width: 560px;
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .pm-credits {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--pm-bdr);
-    }
-    .pm-cred { padding: 24px 0; }
-    .pm-cred + .pm-cred {
-      padding-left: 24px;
-      border-left: 1px solid var(--pm-bdr);
-    }
-    .pm-cred__dt {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      margin-bottom: 8px;
-    }
-    .pm-cred__dd {
-      font-family: var(--pm-font);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--pm-t1);
-    }
-    .pm-next {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-top: 56px;
-      border-top: 1px solid var(--pm-bdr);
-      padding-top: 28px;
-    }
-    .pm-next__lbl {
-      font-family: var(--pm-font);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--pm-t3);
-      margin-bottom: 12px;
-    }
-    .pm-next__link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--pm-font);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .pm-next__link--prev { font-size: 20px; color: var(--pm-t3); }
-    .pm-next__link--prev:hover { color: var(--pm-t1); }
-    .pm-next__link--next { font-size: 32px; color: var(--pm-t1); }
-    .pm-next__link--next:hover { color: var(--pm); }
-    .pm-next__arrow { transition: transform 0.2s; }
-    .pm-next__link--next:hover .pm-next__arrow { transform: translateX(6px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --pm-pad: 48px; }
-      .pm-touch { gap: 0; }
-      .pm-tp    { grid-template-columns: 1fr; gap: 24px; }
-      .pm-color-notes  { grid-template-columns: 1fr; }
-      .pm-type-row     { grid-template-columns: 1fr 1fr; }
-      .pm-outcomes     { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root {
-        --pm-pad: 24px;
-        --pm-sec: 56px;
-        --pm-blk: 32px;
-      }
-      .pm-aside, .pm-main { grid-column: 1 / -1; }
-      .pm-hero__title     { font-size: clamp(52px, 15vw, 84px); }
-      .pm-meta            { grid-template-columns: 1fr 1fr; }
-      .pm-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .pm-outcomes    { grid-template-columns: 1fr; }
-      .pm-credits     { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--pm-bdr); }
-      .pm-cred        { padding: 18px; }
-      .pm-cred + .pm-cred { border-left: none; }
-      .pm-reflection  { padding: 40px 24px; }
-      .pm-reflection__txt { font-size: 18px; }
-      .pm-swatches    { flex-direction: column; }
-      .pm-sw          { min-height: 80px; }
-      .pm-next__link--next { font-size: 22px; }
-      .pm-type-row    { grid-template-columns: 1fr; }
-      .pm-insight     { padding: 20px 24px; }
-      .pm-insight__txt { font-size: 17px; }
-      .pm-h1          { font-size: 28px; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .pm-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .pm-insight::before, .pm-insight::after { display: none !important; }
-    .pm-insight__label { display: none !important; }
-    .pm-insight__txt, .pm-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .pm-insight__txt em, .pm-insight__text em, .pm-insight__txt strong, .pm-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .pm-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .pm-outcome, .pm-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .pm-outcome::before, .pm-out::before, .pm-outcome::after, .pm-out::after { display: none !important; }
-    .pm-outcome > *, .pm-out > * { grid-column: 2; margin: 0 !important; }
-    .pm-outcome .pm-outcome__title, .pm-out .pm-outcome__title, .pm-outcome .pm-out__h, .pm-out .pm-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .pm-outcome .pm-out__lbl, .pm-out .pm-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .pm-outcome .pm-outcome__label, .pm-out .pm-outcome__label { display: none !important; }
-    .pm-outcome .pm-outcome__desc, .pm-out .pm-outcome__desc, .pm-outcome .pm-outcome__body, .pm-out .pm-outcome__body, .pm-outcome .pm-out__body, .pm-out .pm-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .pm-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .pm-reflection::before, .pm-reflection::after { display: none !important; }
-    .pm-reflection__inner { max-width: 720px; }
-    .pm-reflection__label, .pm-reflection__lbl { color: var(--t3) !important; }
-    .pm-reflection__quote, .pm-reflection__txt, .pm-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .pm-reflection__quote em, .pm-reflection__txt em, .pm-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .pm-reflection__quote::before, .pm-reflection__quote::after, .pm-reflection__txt::before, .pm-reflection__txt::after { content: none !important; display: none !important; }
-    .pm-reflection__body, .pm-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .pm-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .pm-outcome, .pm-out { grid-template-columns: 1fr; }
-      .pm-outcome .pm-outcome__title, .pm-out .pm-outcome__title, .pm-outcome .pm-out__h, .pm-out .pm-out__h { grid-row: auto; }
-      .pm-outcome > *, .pm-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="vogrodi.html" class="proj-pager__link">← Vogrodi</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="yellowhouse.html" class="proj-pager__link">Yellow House →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"   class="mobile-link">About</a></li>
-      <li><a href="profile.html"       class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"    class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards"  class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="pm-hero">
-    <div class="pm">
-
-      <a href="index.html#work" class="pm-back fade-in">← All Work</a>
-
-      <div class="pm-hero__eyebrow fade-in">
-        <span>Branding Design</span>
-        <span class="pm-hero__eyebrow-yr">2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>Pacemaker, Jang Hoon Min</title>
+    <meta name="description" content="취업을 앞둔 20대가 자기 속도로 진로를 찾도록 돕는 브랜드입니다. 성향 검사 JBTI와 팝업 스토어, 앱을 디자인했습니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pacemaker, Jang Hoon Min">
+    <meta property="og:description" content="취업을 앞둔 20대가 자기 속도로 진로를 찾도록 돕는 브랜드입니다. 성향 검사 JBTI와 팝업 스토어, 앱을 디자인했습니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-pacemaker.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#E83921" data-page="pacemaker">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
 
-      <h1 class="pm-hero__title fade-in">Pacemaker</h1>
-
-      <p class="pm-hero__sub fade-in">
-        취업 압박 속에서 20대가 자기 속도를 찾도록 돕는 브랜드입니다.<br />
-        <span style="font-size:15px;color:var(--pm-t3);">성향 검사 JBTI, 팝업 스토어, 앱으로 진로 탐색을 돕습니다.</span>
-      </p>
-
-      <div class="pm-meta fade-in">
-        <div class="pm-meta__item">
-          <div class="pm-meta__dt">Role</div>
-          <div class="pm-meta__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="pm-meta__item">
-          <div class="pm-meta__dt">Type</div>
-          <div class="pm-meta__dd">Academic Project<br />Brand System</div>
-        </div>
-        <div class="pm-meta__item">
-          <div class="pm-meta__dt">Scope</div>
-          <div class="pm-meta__dd">Logo, App, Event<br />JBTI System</div>
-        </div>
-        <div class="pm-meta__item">
-          <div class="pm-meta__dt">Year</div>
-          <div class="pm-meta__dd">2024</div>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="pm-cover fade-in">
-    <img src="메인 이미지/4. pacemaker/Pacemaker 1p-100.webp"
-         alt="Pacemaker 브랜드 커버" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       01 — BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Background</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            진로 탐색이<br />불안한 20대
-          </h2>
-          <p class="pm-lead mt-blk">
-            졸업 후 취업까지의 공백은 흔히 준비가 부족하다는 뜻으로 받아들여집니다.
-          </p>
-          <p class="pm-body mt-el">
-            조사에서 한국인 80%가 졸업 후 취업 압박감을 느낀다고 답했습니다.
-          </p>
-          <p class="pm-body mt-el">
-            졸업하자마자 취업해야 한다는 분위기 속에서 20대는 "무엇을 하고 싶은지"보다 "무엇이 되어야 하는지"를 먼저 고민합니다. 갭이어도 쉬어 가는 시간이라기보다
-            <strong>취업이 늦어진 이유</strong>로 여겨지곤 합니다.
-          </p>
-          <p class="pm-body mt-el">
-            그래서 관심과 상관없이 안정적인 직군을 고르거나, 하고 싶은 일을 찾기 전에 취업 준비부터 시작하게 됩니다. 결국 <em>방향 없이 서두르는</em> 상태가 됩니다.
-          </p>
-          <p class="pm-body mt-el">
-            Pacemaker는 취업 정보를 더 주는 서비스보다
-            <strong>진로를 찾는 시간을 응원하는 브랜드</strong>를 목표로 했습니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       02 — PROBLEM
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec pm-sec--off">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Problem</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            기존 취업 서비스로<br />부족했던 점
-          </h2>
-          <p class="pm-lead mt-blk">
-            취업 정보는 이미 많습니다. 그런데도 불안이 줄지 않는 이유를 세 가지로 정리했습니다.
-          </p>
-
-          <div class="pm-obs">
-
-            <div class="pm-ob">
-              <div>
-                <div class="pm-ob__title">기존 플랫폼은 원하는 직무를 아는 사람을 위한 서비스입니다</div>
-                <p class="pm-ob__body">
-                  잡코리아, 사람인, 링크드인은 직무를 고르고 기업을 찾아 지원하는 흐름입니다. 아직 하고 싶은 일을 모르는 사람에게는 검색할 단어부터 막막합니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-ob">
-              <div>
-                <div class="pm-ob__title">취업 콘텐츠가 오히려 불안을 키웁니다</div>
-                <p class="pm-ob__body">
-                  유튜브와 SNS에는 합격 후기가 넘쳐납니다. 이런 콘텐츠를 볼수록 나와 비교하게 되고,
-                  <strong>남들이 하는 준비를 그대로 따라 하게</strong>됩니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-ob">
-              <div>
-                <div class="pm-ob__title">갭이어는 말로만 있는 선택지입니다</div>
-                <p class="pm-ob__body">
-                  갭이어라는 말은 익숙하지만 실제로 선택하는 사람은 많지 않습니다. 남들 눈치가 보이고 <strong>주변에서 인정받기 어렵기 때문</strong>입니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="pm-insight">
-            <p class="pm-insight__txt">
- 20대에게 필요한 것은 정보보다 <em>진로를 찾는 시간을 당당하게 말할 수 있는 분위기</em>라고 봤습니다.
- </p>
-          </div>
-
-          <p class="pm-body">
-            <strong>진로를 찾는 시간도 의미 있는 과정으로 받아들일 수 있게 돕는 방법을 고민했습니다.</strong>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Identity System Image -->
-  <div class="pm-imgblk fade-in">
-    <div class="pm-imgblk__bar">
-      <div class="pm pm-imgblk__inner">
-        <span class="pm-imgblk__name">Identity System</span>
-      </div>
-    </div>
-    <div class="pm">
-      <img src="메인 이미지/4. pacemaker/Pacemaker 2p-100.webp"
-           alt="Pacemaker 아이덴티티 시스템" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       03 — INSIGHT
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Insight</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            20대는 이미<br />여러 경험을 하고 있습니다
-          </h2>
-          <p class="pm-lead mt-blk">
-            아르바이트, 대외활동, 봉사, 여행, 취미처럼 20대는 이미 다양한 경험을 하고 있습니다.
-          </p>
-          <p class="pm-body mt-el">
-            그런데 취업 준비에서는 이런 경험이 "스펙이 되는 것"과 "안 되는 것"으로만 나뉘고,
-            <strong>스펙이 안 되는 경험은 쉽게 잊힙니다.</strong>
-          </p>
-          <p class="pm-body mt-el">
-            MBTI도 참고했습니다. 20대는 "나는 INFJ야"처럼 MBTI로 자신을 소개하는 데 익숙합니다. 자신을 알아 가는 과정을
-            <em>다른 사람과 쉽게 나눌 수 있는 말</em>로 바꿔 주는 방식이라, 진로 탐색에도 쓸 수 있다고 봤습니다.
-          </p>
-          <p class="pm-body mt-el">
-            마지막으로 뫼비우스의 띠를 떠올렸습니다. 시작과 끝이 없는 띠처럼 진로도 정해진 출발점 없이 어디서 시작해도 이어진다는 뜻을 담고 싶었습니다.
-            <strong>이 형태가 로고의 바탕이 됐습니다.</strong>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       04 — SOLUTION
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec pm-sec--off">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Solution</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            브랜드를 만들며<br />정한 것들
-          </h2>
-          <p class="pm-body mt-blk">
-            사용자가 "나는 아직 진로를 찾는 중이야"라고 편하게 말할 수 있게 하는 것을 기준으로 삼았습니다.
-          </p>
-
-          <div class="pm-decisions">
-
-            <div class="pm-dec">
-              <div>
-                <div class="pm-dec__title">뫼비우스의 띠에서 온 로고</div>
-                <p class="pm-dec__body">
-                  로고 심볼은 뫼비우스의 띠를 단순하게 그린 형태입니다. 시작과 끝이 없는 선으로 속도보다 방향이 중요하다는 메시지를 담았습니다.
-                </p>
-                <p class="pm-dec__why">
-                  <span class="pm-dec__why-tag">이유</span>
-                  달리는 사람이나 화살표처럼 빠른 취업을 떠올리게 하는 그림은 피했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-dec">
-              <div>
-                <div class="pm-dec__title">JBTI 진로 성향 검사</div>
-                <p class="pm-dec__body">
-                  JBTI(Job + MBTI)는 MBTI 형식을 빌린 진로 성향 검사입니다. "어떤 직무가 맞나요?" 대신 "어떤 환경에서 힘이 나나요?"를 묻고, 직업 대신 탐색 방향을 알려 줍니다.
-                </p>
-                <p class="pm-dec__why">
-                  <span class="pm-dec__why-tag">이유</span>
-                  20대에게 익숙한 MBTI 형식이라 처음 해 보는 사람도 부담 없이 참여할 수 있습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-dec">
-              <div>
-                <div class="pm-dec__title">브랜드 이름 Pacemaker</div>
-                <p class="pm-dec__body">
-                  페이스메이커는 마라톤에서 다른 선수가 자기 속도를 지키도록 옆에서 함께 달리는 사람입니다. 이름에
-                  <strong>"당신의 속도를 찾도록 옆에서 돕는다"는 뜻</strong>을 담았습니다.
-                </p>
-                <p class="pm-dec__why">
-                  <span class="pm-dec__why-tag">이유</span>
-                  '취업', '경력' 같은 단어가 들어간 한국어 이름은 기존 취업 서비스와 비슷하게 느껴져서 영어 이름을 골랐습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="pm-dec">
-              <div>
-                <div class="pm-dec__title">주 색상 Bright Red #E83921</div>
-                <p class="pm-dec__body">
-                  빨간색은 에너지와 행동을 떠올리게 합니다. 취업 준비의 압박을 뜻하던 빨간색을
-                  <em>힘을 주는 색</em>으로 바꿔 쓰고 싶었습니다.
-                </p>
-                <p class="pm-dec__why">
-                  <span class="pm-dec__why-tag">이유</span>
-                  청년 브랜드에 흔한 파스텔색은 가볍게 보일 수 있어서, 진지한 고민을 다루는 브랜드에는 선명한 빨강이 더 맞다고 판단했습니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Brand Application Image -->
-  <div class="pm-imgblk fade-in">
-    <div class="pm-imgblk__bar">
-      <div class="pm pm-imgblk__inner">
-        <span class="pm-imgblk__name">Brand Application</span>
-      </div>
-    </div>
-    <div class="pm">
-      <img src="메인 이미지/4. pacemaker/Pacemaker 3p-100.webp"
-           alt="Pacemaker 브랜드 어플리케이션" />
-    </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       05 — EXPERIENCE
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Experience</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            진로 탐색을 돕는<br />세 가지 경험
-          </h2>
-          <p class="pm-body mt-blk">
-            JBTI 검사, 팝업 스토어, 앱이 처음 관심을 갖는 단계부터 일상에서 이어 가는 단계까지 차례로 이어집니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="pm-touch mt-blk fade-in">
-
-        <div class="pm-tp">
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
           <div>
-            <div class="pm-tp__head">
-              <span class="pm-tp__n">JBTI</span>
-              <span class="pm-tp__title">나를 알아보는 첫 단계</span>
-            </div>
-            <p class="pm-tp__body">
-              JBTI 검사로 "나는 무엇을 원하는지"를 처음 정리해 봅니다. 결과는 "회계사가 맞습니다" 같은 직업 이름 대신 "정리된 환경에서 집중이 잘 되는 유형"처럼 성향으로 알려 줘서 더 넓게 고민할 수 있습니다. 결과는 SNS에 공유할 수 있습니다.
-            </p>
+            <h1 style="--ink-x:-1.9px">Pacemaker</h1>
+            <p>취업을 앞둔 20대가 자기 속도로 진로를 찾도록 돕는 브랜드입니다. 성향 검사 JBTI와 팝업 스토어, 앱을 디자인했습니다.</p>
           </div>
-          <div class="pm-tp__aside">
-            <p class="pm-tp__label">바뀌는 점</p>
-            <div class="pm-tp__behavior">
-              <strong>이전</strong>
-              "내가 뭘 원하는지 모르겠다"는 불안을 혼자 안고 있습니다.
-            </div>
-            <div class="pm-tp__behavior" style="margin-top:1px;">
-              <strong>이후</strong>
-              내 성향을 말로 설명하고 친구와 나눌 수 있습니다.
-            </div>
-          </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-pacemaker.webp" aria-label="Pacemaker 크게 보기"><img src="img/thumb-pacemaker.webp" alt="Pacemaker" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-        <div class="pm-tp">
-          <div>
-            <div class="pm-tp__head">
-              <span class="pm-tp__n">Pop-up Store</span>
-              <span class="pm-tp__title">나만 그런 게 아니라는 확인</span>
-            </div>
-            <p class="pm-tp__body">
-              팝업 스토어는 진로를 찾는 중인 20대가 직접 모이는 공간입니다. 정보를 얻는 것보다 <strong>비슷한 고민을 하는 사람을 만나는 것</strong>이 더 중요하다고 봤습니다. 워크숍, JBTI 유형별 모임, 진로 대화 프로그램을 운영합니다.
-            </p>
-          </div>
-          <div class="pm-tp__aside">
-            <p class="pm-tp__label">바뀌는 점</p>
-            <div class="pm-tp__behavior">
-              <strong>이전</strong>
-              "나만 이러는 것 같다"는 생각에 고민을 숨깁니다.
-            </div>
-            <div class="pm-tp__behavior" style="margin-top:1px;">
-              <strong>이후</strong>
-              같은 고민을 하는 사람들과 이야기를 나눕니다.
-            </div>
-          </div>
-        </div>
-
-        <div class="pm-tp">
-          <div>
-            <div class="pm-tp__head">
-              <span class="pm-tp__n">App</span>
-              <span class="pm-tp__title">경험을 기록하는 앱</span>
-            </div>
-            <p class="pm-tp__body">
-              앱에는 채용 공고 대신 일상의 경험을 기록합니다. 읽은 책, 나눈 대화, 가 본 장소를 JBTI 성향과 연결해 보여 주면서
-              <em>진로를 찾아가고 있다는 느낌</em>을 줍니다.
-            </p>
-          </div>
-          <div class="pm-tp__aside">
-            <p class="pm-tp__label">바뀌는 점</p>
-            <div class="pm-tp__behavior">
-              <strong>이전</strong>
-              취업 준비를 못 한 날은 버린 날처럼 느껴집니다.
-            </div>
-            <div class="pm-tp__behavior" style="margin-top:1px;">
-              <strong>이후</strong>
-              하루하루의 경험이 기록으로 남아, 쉬는 기간도 무언가를 해 온 시간으로 보입니다.
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       06 — VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec pm-sec--off">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Visual System</span>
-          </div>
-        </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            브랜드의<br />색, 형태, 타이포그래피
-          </h2>
-          <p class="pm-body mt-blk">
-            처음 본 사람이 기존 취업 서비스와 다르다고 바로 느낄 수 있도록 색과 글꼴을 정했습니다.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="pm-swatches mt-blk fade-in">
-        <div class="pm-sw pm-sw--red">
-          <span class="pm-sw__name">Bright Red</span>
-          <span class="pm-sw__hex">#E83921</span>
-        </div>
-        <div class="pm-sw pm-sw--dark">
-          <span class="pm-sw__name">Deep Black</span>
-          <span class="pm-sw__hex">#1A0F0D</span>
-        </div>
-        <div class="pm-sw pm-sw--orange">
-          <span class="pm-sw__name">Warm Orange</span>
-          <span class="pm-sw__hex">#F5855A</span>
-        </div>
-        <div class="pm-sw pm-sw--warm">
-          <span class="pm-sw__name">Soft Peach</span>
-          <span class="pm-sw__hex">#F2D9C8</span>
-        </div>
-        <div class="pm-sw pm-sw--white">
-          <span class="pm-sw__name">White</span>
-          <span class="pm-sw__hex">#FFFFFF</span>
-        </div>
-      </div>
-
-      <div class="pm-color-notes fade-in">
-        <div class="pm-color-note">
-          <div class="pm-color-note__lbl">레드를 메인으로 쓴 이유</div>
-          <p class="pm-color-note__txt">
-            기존 취업 서비스는 주로 파랑이나 초록을 써서, 빨강으로 차이를 두었습니다. 다그치는 느낌보다 응원하는 느낌이 나도록 따뜻한 오렌지와 피치를 함께 썼습니다.
-          </p>
-        </div>
-        <div class="pm-color-note">
-          <div class="pm-color-note__lbl">서체를 두 가지로 나눈 이유</div>
-          <p class="pm-color-note__txt">
-            손글씨 느낌의 워드마크로 친근함을, 고딕 서체로 정돈된 인상을 주었습니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="pm-type-row fade-in">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="pm-type-item__lbl">Display 800</p>
-          <p style="font-family:var(--pm-font);font-size:32px;font-weight:800;letter-spacing:-0.05em;line-height:1;color:var(--pm);margin-bottom:12px;">Pacemaker</p>
-          <p class="pm-cap">800 weight, −0.05em tracking<br />헤드라인 및 브랜드 노출 상황</p>
+          <dt>과제</dt>
+          <dd>취업 정보는 많지만 진로를 찾는 20대의 불안은 줄지 않습니다.</dd>
         </div>
         <div>
-          <p class="pm-type-item__lbl">Heading 700</p>
-          <p style="font-family:var(--pm-font);font-size:22px;font-weight:700;letter-spacing:-0.025em;color:var(--pm-t1);margin-bottom:12px;">나만의 속도로</p>
-          <p class="pm-cap">700 weight, −0.025em tracking<br />섹션 제목 및 캠페인 카피</p>
+          <dt>해결</dt>
+          <dd>성향 검사 JBTI, 팝업 스토어, 앱으로 진로를 찾는 시간을 응원합니다.</dd>
         </div>
         <div>
-          <p class="pm-type-item__lbl">Body 400</p>
-          <p style="font-family:var(--pm-font);font-size:15px;font-weight:400;line-height:1.8;color:var(--pm-t2);margin-bottom:12px;">지금 진로를 찾고 있다면<br />잘하고 있는 거예요.</p>
-          <p class="pm-cap">400 weight, 15~16px, 1.8 line-height<br />앱 본문 및 안내 텍스트</p>
+          <dt>결과물</dt>
+          <dd>이름, 로고, 검사 카드, 팝업, 앱</dd>
         </div>
-      </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop, Figma</dd>
+        </div>
+      </dl>
 
-    </div>
-  </section>
-
-
-  <!-- Mockup Collection Image -->
-  <div class="pm-imgblk fade-in">
-    <div class="pm-imgblk__bar">
-      <div class="pm pm-imgblk__inner">
-        <span class="pm-imgblk__name">Mockup Collection</span>
-      </div>
-    </div>
-    <img src="메인 이미지/4. pacemaker/Pacemaker 4p-100.webp"
-         alt="Pacemaker 목업 컬렉션" />
-  </div>
-
-
-  <!-- ════════════════════════════════════════════
-       07 — OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec">
-    <div class="pm">
-      <div class="pm-grid">
-
-        <div class="pm-aside fade-in">
-          <div class="pm-lbl">
-            <span>Outcome</span>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">졸업하고 첫 일자리를 얻기까지 평균 11.5개월이 걸렸습니다</p>
+            <p>2024년 조사로, 당시까지 가장 긴 기간이었습니다. 이 공백을 준비 부족으로 여기는 시선이 있습니다.</p>
           </div>
         </div>
-
-        <div class="pm-main fade-in">
-          <h2 class="pm-h1">
-            브랜드로<br />기대한 변화
-          </h2>
-          <p class="pm-body mt-blk">
-            Pacemaker를 경험한 20대가 "나는 아직 진로를 찾는 중"이라고 편하게 말할 수 있게 되는 것을 목표로 했습니다.
-          </p>
+        <div class="pn ch">
+          <div class="hb">
+            <div><span><b>2020년</b></span><i style="--v:0.8333"></i><em>10.0개월</em></div>
+            <div><span><b>2021년</b></span><i style="--v:0.8417"></i><em>10.1개월</em></div>
+            <div><span><b>2022년</b></span><i style="--v:0.9"></i><em>10.8개월</em></div>
+            <div><span><b>2023년</b></span><i style="--v:0.8667"></i><em>10.4개월</em></div>
+            <div class=k><span><b>2024년</b></span><i style="--v:0.9583"></i><em>11.5개월</em></div>
+          </div>
+          <p class="src">청년층(15~29세)이 졸업한 뒤 첫 취업까지 걸린 평균 기간. 통계청 경제활동인구조사 청년층 부가조사, 각 연도 5월</p>
         </div>
+      </section>
 
-      </div>
-
-      <div class="pm-outcomes fade-in">
-        <div class="pm-out">
-          <div class="pm-out__h">프레임 전환</div>
-          <div class="pm-out__lbl">탐색을 과정으로 보기</div>
-          <p class="pm-out__body">
-            기존 서비스가 취업을 목표 지점으로 둔다면, Pacemaker는 진로를 찾는 중인 상태를 자연스러운 출발점으로 둡니다.
-          </p>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>졸업 후의 공백을 방향을 찾고 쉬어 가는 시간으로 봤습니다. 이 시간에 여러 경험을 쌓도록 성향 검사와 팝업 스토어, 앱을 만들었습니다.</p>
+          </div>
         </div>
-        <div class="pm-out">
-          <div class="pm-out__h">커뮤니티 형성</div>
-          <div class="pm-out__lbl">혼자 하던 고민을 함께</div>
-          <p class="pm-out__body">
-            JBTI 공유와 팝업 스토어로 비슷한 고민을 하는 사람들이 모일 수 있게 했습니다.
-          </p>
+        <div class="pn">
+          <div class="fl">
+            <p><span>졸업 후 공백</span> <i>+</i> <span>취업 압박감</span></p>
+            <ol>
+              <li>팝업 스토어</li>
+              <li>접근성 향상</li>
+              <li>MBTI</li>
+            </ol>
+          </div>
         </div>
-        <div class="pm-out">
-          <div class="pm-out__h">경험의 축적</div>
-          <div class="pm-out__lbl">공백을 기록으로</div>
-          <p class="pm-out__body">
-            하루의 경험을 기록하다 보면 아무것도 안 한 것 같던 날에도 진로를 찾고 있었다는 걸 알게 됩니다.
-          </p>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>네 개의 띠가 돌며 이어지는 형태로 자기만의 속도와 방향을 나타냈습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
         </div>
-      </div>
-
-      <div class="pm-reflection fade-in">
-        <p class="pm-reflection__txt">
- 속도보다 방향을 찾는 시간도 <em>충분히 의미 있습니다.</em>
- </p>
-        <p class="pm-reflection__attr">Pacemaker 브랜드 메시지</p>
-        <p class="pm-reflection__note">
-          20대가 이미 하고 있는 경험에 이름을 붙여 주는 것만으로도 진로 고민을 다르게 볼 수 있다는 걸 이 프로젝트에서 배웠습니다.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════
-       CREDITS + NEXT PROJECT
-  ════════════════════════════════════════════ -->
-  <section class="pm-sec">
-    <div class="pm">
-
-      <div class="pm-credits fade-in">
-        <div class="pm-cred">
-          <div class="pm-cred__dt">Project</div>
-          <div class="pm-cred__dd">Pacemaker</div>
+        <div class="pn cons geo size fill" data-cons data-u="0.27778" style="--n:450;--t:140;--b:499;--a:#2f69ea;--sl:#e83921">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>타원 8</i><i>앵커 64</i><i>100 : 90.4</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
         </div>
-        <div class="pm-cred">
-          <div class="pm-cred__dt">Year</div>
-          <div class="pm-cred__dd">2024</div>
-        </div>
-        <div class="pm-cred">
-          <div class="pm-cred__dt">Role</div>
-          <div class="pm-cred__dd">Brand Designer<br />Solo</div>
-        </div>
-        <div class="pm-cred">
-          <div class="pm-cred__dt">Tools</div>
-          <div class="pm-cred__dd">Illustrator<br />Photoshop, Figma</div>
-        </div>
-        <div class="pm-cred">
-          <div class="pm-cred__dt">Scope</div>
-          <div class="pm-cred__dd">Logo, App, Event<br />JBTI System</div>
-        </div>
-      </div>
+        <ul class="cl">
+          <li><b>네 개의 띠</b><span>시작과 끝이 이어지는 흐름</span></li>
+          <li><b>회전</b><span>자기만의 속도와 방향</span></li>
+        </ul>
+      </section>
 
-      <div class="pm-next fade-in">
-        <div>
-          <p class="pm-next__lbl">Previous</p>
-          <a href="vogrodi.html" class="pm-next__link pm-next__link--prev">← Vogrodi</a>
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>뫼비우스의 띠와 속도감, 길에서 모양을 가져왔습니다.</p>
+          </div>
         </div>
-        <div style="text-align:right;">
-          <p class="pm-next__lbl">Next Project</p>
-          <a href="yellowhouse.html" class="pm-next__link pm-next__link--next">
-            Yellow House <span class="pm-next__arrow">→</span>
-          </a>
+        <ul class="pn mot">
+          <li>
+            <div><img src="img/motif-pacemaker-1.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>뫼비우스의 띠</b>
+          </li>
+          <li>
+            <div><img src="img/motif-pacemaker-2.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>속도감</b>
+          </li>
+          <li>
+            <div><img src="img/motif-pacemaker-3.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>길</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
         </div>
-      </div>
+        <div class="g play" data-play data-main="#E83921">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#E83921" aria-pressed="true" aria-label="배경색 Bright Red"><i style="background:#E83921"></i>Bright Red</button>
+                <button class="hx" data-copy="#E83921" aria-label="#E83921 복사">#E83921</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#1A0F0D" aria-pressed="false" aria-label="배경색 Deep Black"><i style="background:#1A0F0D"></i>Deep Black</button>
+                <button class="hx" data-copy="#1A0F0D" aria-label="#1A0F0D 복사">#1A0F0D</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F5855A" aria-pressed="false" aria-label="배경색 Warm Orange"><i style="background:#F5855A"></i>Warm Orange</button>
+                <button class="hx" data-copy="#F5855A" aria-label="#F5855A 복사">#F5855A</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F2D9C8" aria-pressed="false" aria-label="배경색 Soft Peach"><i style="background:#F2D9C8"></i>Soft Peach</button>
+                <button class="hx" data-copy="#F2D9C8" aria-label="#F2D9C8 복사">#F2D9C8</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
 
-    </div>
-  </section>
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="팝업 스토어 크게 보기"><img src="img/pacemaker-1.webp" alt="팝업 스토어" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="JBTI 카드 크게 보기"><img src="img/pacemaker-2.webp" alt="JBTI 카드" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="머그 크게 보기"><img src="img/pacemaker-3.webp" alt="머그" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="거리 포스터 크게 보기"><img src="img/pacemaker-4.webp" alt="거리 포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="적용물 모음 크게 보기"><img src="img/pacemaker-5.webp" alt="적용물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
 
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>진로 탐색이 불안한 20대</h4>
+            <div class="t">
+              <p class="lead">졸업 후 취업까지의 공백을 준비 부족으로 여기는 시선이 있습니다.</p>
+              <p>2024년 통계청 조사에서 청년이 졸업하고 첫 일자리를 얻기까지는 평균 11.5개월이 걸렸습니다.</p>
+              <p>졸업하자마자 취업해야 한다는 분위기 속에서 20대는 "무엇을 하고 싶은지"보다 "무엇이 되어야 하는지"를 먼저 고민합니다. 갭이어도 쉬어 가는 시간이라기보다 취업이 늦어진 이유로 여겨지곤 합니다.</p>
+              <p>그래서 관심과 상관없이 안정적인 직군을 고르거나, 하고 싶은 일을 찾기 전에 취업 준비부터 시작합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>문제</h3>
+          <div class="s3">
+            <h4>기존 취업 서비스로 부족했던 점</h4>
+            <div class="t">
+              <p class="lead">취업 정보는 이미 많습니다. 그런데도 불안이 줄지 않는 이유를 정리했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">기존 플랫폼은 원하는 직무를 아는 사람을 위한 서비스입니다</b></div>
+              <div class="s2">
+                <p>잡코리아, 사람인, 링크드인은 직무를 고르고 기업을 찾아 지원하는 흐름입니다. 아직 하고 싶은 일을 모르는 사람에게는 검색할 단어부터 막막합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">취업 콘텐츠가 오히려 불안을 키웁니다</b></div>
+              <div class="s2">
+                <p>유튜브와 SNS에는 합격 후기가 많습니다. 볼수록 나와 비교하게 되고, 남들이 하는 준비를 그대로 따라 하게 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">갭이어를 실제로 고르기는 어렵습니다</b></div>
+              <div class="s2">
+                <p>갭이어라는 말은 익숙하지만 실제로 선택하는 사람은 많지 않습니다. 남들 눈치가 보이고 주변에서 인정받기 어렵기 때문입니다.</p>
+              </div>
+            </div>
+            <div class="t">
+              <p>진로를 찾는 중이라고 편하게 말할 수 있는 분위기가 필요하다고 봤습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>발견</h3>
+          <div class="s3">
+            <h4>20대는 이미 여러 경험을 하고 있습니다</h4>
+            <div class="t">
+              <p class="lead">아르바이트와 대외활동, 봉사, 여행, 취미도 모두 경험입니다.</p>
+              <p>그런데 취업 준비에서는 이런 경험이 "스펙이 되는 것"과 "안 되는 것"으로만 나뉘고, 스펙이 안 되는 경험은 쉽게 잊힙니다.</p>
+              <p>20대는 "나는 INFJ야"처럼 MBTI로 자신을 소개하는 데 익숙합니다. 진로를 찾는 일도 이렇게 가볍게 말할 수 있으면 좋겠다고 생각했습니다.</p>
+              <p>로고는 뫼비우스의 띠에서 가져왔습니다. 시작과 끝이 없는 띠처럼 진로도 어디서 시작하든 이어진다는 뜻입니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>해결</h3>
+          <div class="s3">
+            <h4>브랜드를 만들며 정한 것들</h4>
+            <div class="li">
+              <div><b class="h">뫼비우스의 띠에서 온 로고</b></div>
+              <div class="s2">
+                <p>로고 심볼은 뫼비우스의 띠를 네 조각으로 나눠 단순하게 그린 형태입니다. 조각이 서로를 따라 도는 모습으로, 어디서 시작해도 이어지는 진로를 뜻합니다.</p>
+                <p>달리는 사람이나 화살표처럼 빠른 취업을 떠올리게 하는 그림은 피했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">JBTI 진로 성향 검사</b></div>
+              <div class="s2">
+                <p>JBTI는 Job과 MBTI를 합친 이름으로, MBTI 형식을 빌린 진로 성향 검사입니다. "어떤 직무가 맞나요?" 대신 "어떤 환경에서 힘이 나나요?"를 묻고, 성향과 함께 어울리는 환경과 직무를 보여 줍니다.</p>
+                <p>20대에게 익숙한 MBTI 형식이라 처음 해 보는 사람도 부담 없이 참여할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">브랜드 이름 Pacemaker</b></div>
+              <div class="s2">
+                <p>페이스메이커는 마라톤에서 다른 선수가 자기 속도를 지키도록 옆에서 함께 달리는 사람입니다. 이름에 "당신의 속도를 찾도록 옆에서 돕는다"는 뜻을 담았습니다.</p>
+                <p>'취업', '경력' 같은 단어가 들어간 한국어 이름은 기존 취업 서비스와 비슷하게 느껴져서 영어 이름을 골랐습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">주 색상 Bright Red #E83921</b></div>
+              <div class="s2">
+                <p>빨간색은 에너지와 행동을 떠올리게 합니다. 압박으로 읽히기 쉬운 색을 응원하는 색으로 썼습니다.</p>
+                <p>청년 브랜드에 흔한 파스텔색은 가볍게 보일 수 있어서, 진지한 고민을 다루는 브랜드에는 선명한 빨강이 더 맞다고 판단했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>경험</h3>
+          <div class="s3">
+            <h4>JBTI 검사, 팝업 스토어, 앱</h4>
+            <div class="t">
+              <p>검사로 관심을 갖고, 팝업에서 사람을 만나고, 앱으로 기록을 이어 갑니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">JBTI 검사</b></div>
+              <div class="s2">
+                <p>무엇을 원하는지 처음 정리해 보는 검사입니다. "정리된 환경에서 집중이 잘되는 유형"처럼 성향을 먼저 알려 주고, 어울리는 직무는 참고로 보여 줍니다. 결과는 SNS에 공유할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">팝업 스토어</b></div>
+              <div class="s2">
+                <p>비슷한 고민을 하는 20대가 직접 모이는 공간입니다. 워크숍, JBTI 유형별 모임, 진로 대화 프로그램을 운영합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">앱</b></div>
+              <div class="s2">
+                <p>검사 결과를 확인하고 일상의 경험을 기록하는 앱입니다. 읽은 책, 나눈 대화, 가 본 장소를 JBTI 성향과 연결해 보여 줍니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>브랜드의 색, 형태, 타이포그래피</h4>
+            <div class="t">
+              <p>처음 본 사람이 기존 취업 서비스와 다르다고 바로 느낄 수 있도록 색과 글꼴을 정했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Bright Red</b></div>
+              <div class="s2">
+                <p>기존 취업 서비스는 주로 파랑이나 초록을 써서, 빨강으로 차이를 두었습니다. 응원하는 느낌이 나도록 따뜻한 오렌지와 피치를 함께 썼습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">서체</b></div>
+              <div class="s2">
+                <p>손글씨 느낌의 워드마크로 친근함을, 고딕 서체로 정돈된 인상을 주었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">로고타입</b></div>
+              <div class="s2">
+                <p>Pacemaker</p>
+                <p>브랜드 이름과 큰 제목</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">제목</b></div>
+              <div class="s2">
+                <p>나만의 속도로</p>
+                <p>구역 제목과 캠페인 문구</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">본문</b></div>
+              <div class="s2">
+                <p>지금 진로를 찾고 있다면 잘하고 있는 거예요.</p>
+                <p>앱 본문과 안내 글</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>브랜드로 기대한 변화</h4>
+            <div class="t">
+              <p>Pacemaker를 경험한 20대가 "나는 아직 진로를 찾는 중"이라고 편하게 말할 수 있게 되는 것을 목표로 했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">진로를 보는 시각</b></div>
+              <div class="s2">
+                <p>기존 서비스는 취업을 도착점으로 둡니다. Pacemaker는 진로를 찾는 중인 지금에서 시작합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">모임</b></div>
+              <div class="s2">
+                <p>JBTI 공유와 팝업 스토어로 비슷한 고민을 하는 사람들이 모일 수 있게 했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">경험 기록</b></div>
+              <div class="s2">
+                <p>하루의 경험을 기록하다 보면 아무것도 안 한 것 같던 날에도 진로를 찾고 있었다는 걸 알게 됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>20대가 이미 하고 있는 경험에 이름을 붙이면 진로 고민을 다르게 볼 수 있다는 걸 배웠습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+      <!-- 다음 작업 -->
+      <a class="g next" href="yellowhouse.html">
+        <div class="im"><img src="img/thumb-yellowhouse.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>Yellow House</b></div>
+        <p class="s2">신진 예술가를 위한 전시 카페 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/pacemaker.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-

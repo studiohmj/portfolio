@@ -1,805 +1,377 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>늘푸른 | Jang Hoon Min</title>
-  <meta name="description" content="늘푸른 | 은퇴 노인을 위한 복합 문화 공간 브랜드 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: 늘푸른
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --np:      #2EA7E0;
-      --np-lt:   #E8F5FD;
-      --np-yw:   #F8F399;
-      --np-dk:   #412210;
-      --np-05:   rgba(46, 167, 224, 0.07);
-      --np-10:   rgba(46, 167, 224, 0.13);
-      --np-off:  #F7FAFE;
-      --np-t1:   #111111;
-      --np-t2:   #444444;
-      --np-t3:   #999999;
-      --np-bdr:  #C8E3F0;
-      --np-pad:  80px;
-      --np-gap:  24px;
-      --np-sec:  80px;
-      --np-blk:  40px;
-      --np-el:   16px;
-      --np-font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --np-t1:  #FFFFFF;
-      --np-t2:  #D6E8F5;
-      --np-t3:  rgba(255, 255, 255, 0.6);
-      --np-bdr: rgba(255, 255, 255, 0.1);
-      --np-off: #0C1527;
-    }
-    html.dark-mode .np-imgblk__bar { background: var(--np-off); }
-    html.dark-mode .np-value       { background: var(--np-off); }
-
-    /* ── Wrapper ────────────────────────────────── */
-    .np {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--np-pad);
-      padding-right: var(--np-pad);
-    }
-
-    /* ── Section ────────────────────────────────── */
-    .np-sec {
-      padding-top: var(--np-sec);
-      padding-bottom: var(--np-sec);
-      border-top: 1px solid var(--np-bdr);
-    }
-    .np-sec--off { background: var(--np-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .np-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--np);
-      margin-bottom: var(--np-blk);
-    }
-    .np-lbl__bar { width: 20px; height: 1px; background: var(--np); flex-shrink: 0; }
-    .np-lbl--dark { color: var(--np-t1); }
-    .np-lbl--dark .np-lbl__bar { background: var(--np-t1); }
-
-    /* ── Type ───────────────────────────────────── */
-    .np-h1 {
-      font-size: 36px; font-weight: 700;
-      line-height: 1.28; letter-spacing: -0.025em;
-      color: var(--np-t1);
-    }
-    .np-lead {
-      font-size: 20px; font-weight: 500;
-      line-height: 1.65; letter-spacing: -0.015em;
-      color: var(--np-t1);
-    }
-    .np-body {
-      font-size: 16px; font-weight: 400;
-      line-height: 1.85; color: var(--np-t2);
-    }
-    .np-body + .np-body { margin-top: var(--np-el); }
-    .np-body strong { font-weight: 600; color: var(--np-t1); }
-    .np-body em { font-style: normal; color: var(--np); font-weight: 600; }
-    .np-cap { font-size: 13px; color: var(--np-t3); line-height: 1.6; }
-
-    /* ── Spacing ────────────────────────────────── */
-    .mt-blk { margin-top: var(--np-blk); }
-    .mt-el  { margin-top: var(--np-el); }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .np-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--np-sec);
-      border-bottom: 1px solid var(--np-bdr);
-      background: var(--np-off);
-    }
-    .np-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--np-t3);
-      text-decoration: none; margin-bottom: var(--np-blk);
-      transition: color 0.2s;
-    }
-    .np-back:hover { color: var(--np-t1); }
-
-    .np-hero__eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--np); margin-bottom: 32px;
-    }
-    .np-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--np); }
-    .np-hero__eyebrow-yr   { color: var(--np-t3); }
-
-    .np-hero__title {
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
-      color: var(--np); margin-bottom: 28px;
-    }
-    .np-hero__title span { color: inherit; }
-    .np-hero__sub {
-      font-size: 18px; font-weight: 400;
-      line-height: 1.7; color: var(--np-t2); max-width: 560px;
-    }
-
-    .np-meta {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--np-bdr); margin-top: var(--np-blk);
-    }
-    .np-meta__item { padding: 20px 0; }
-    .np-meta__item + .np-meta__item { padding-left: 24px; border-left: 1px solid var(--np-bdr); }
-    .np-meta__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--np-t3); margin-bottom: 8px;
-    }
-    .np-meta__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--np-t1); }
-
-    /* ════════════════════════════════════════════
-       IMAGES
-    ════════════════════════════════════════════ */
-    .np-cover { width: 100%; line-height: 0; }
-    .np-cover img { display: block; width: 100%; height: auto; }
-
-    .np-imgblk { background: var(--np-off); }
-    .np-imgblk__bar {
-      background: #fff; border-top: 1px solid var(--np-bdr); border-bottom: 1px solid var(--np-bdr);
-    }
-    .np-imgblk__inner {
-      display: flex; align-items: center; gap: 16px;
-      padding-top: 14px; padding-bottom: 14px;
-    }
-    .np-imgblk__name {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--np-t3); white-space: nowrap;
-    }
-    .np-imgblk__rule { flex: 1; height: 1px; background: var(--np-bdr); }
-    .np-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .np-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--np-05);
-      margin-top: var(--np-blk);
-      margin-bottom: var(--np-blk);
-    }
-    .np-insight__txt {
-      font-size: 19px; font-weight: 600;
-      line-height: 1.65; letter-spacing: -0.02em; color: var(--np-t1);
-    }
-    .np-insight__txt em { font-style: normal; color: var(--np); }
-
-    /* ════════════════════════════════════════════
-       OBSERVATION LIST
-    ════════════════════════════════════════════ */
-    .np-obs { margin-top: var(--np-blk); display: flex; flex-direction: column; }
-    .np-ob {
-      padding: 28px 0; border-bottom: 1px solid var(--np-bdr);
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
-    }
-    .np-ob:first-child { border-top: 1px solid var(--np-bdr); }
-    .np-ob__n {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--np-t3); padding-top: 2px;
-    }
-    .np-ob__title {
-      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
-      color: var(--np-t1); margin-bottom: 8px;
-    }
-    .np-ob__body { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--np-t2); }
-
-    /* ════════════════════════════════════════════
-       SYMBOLS / CONCEPT GRID
-    ════════════════════════════════════════════ */
-    .np-motifs {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--np-blk);
-    }
-    .np-motif {
-      background: var(--np-off);
-      padding: 2rem 1.8rem;
-      border-top: 1px solid rgba(128,128,128,0.25);
-    }
-    .np-motif__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--np-t3); margin-bottom: 0.8rem;
-    }
-    .np-motif__name { font-size: 1.05rem; font-weight: 700; color: var(--np-t1); margin-bottom: 0.25rem; }
-    .np-motif__kw { font-size: 0.72rem; font-weight: 700; color: var(--np); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .np-motif__desc { font-size: 0.85rem; color: var(--np-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       SPACE VALUES GRID (3-col)
-    ════════════════════════════════════════════ */
-    .np-values {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--np-blk);
-    }
-    .np-value {
-      background: #fff; padding: 2rem 1.8rem;
-      border-top: 1px solid var(--np-bdr);
-    }
-    .np-value__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--np); margin-bottom: 0.8rem;
-    }
-    .np-value__name { font-size: 1rem; font-weight: 700; color: var(--np-t1); margin-bottom: 0.5rem; }
-    .np-value__desc { font-size: 0.875rem; color: var(--np-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       COLOR SWATCHES
-    ════════════════════════════════════════════ */
-    .np-swatches { display: flex; gap: 2px; margin-top: var(--np-blk); }
-    .np-sw {
-      flex: 1; min-height: 80px; display: flex; align-items: flex-end;
-      padding: 0.75rem 1rem;
-    }
-    .np-sw__label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; }
-
-    .np-color-notes {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 2px; margin-top: 2px;
-    }
-    .np-cn {
-      background: var(--np-off); padding: 1.5rem 1.8rem;
-    }
-    .np-cn__dot {
-      width: 10px; height: 10px; border-radius: 50%; margin-bottom: 0.8rem;
-    }
-    .np-cn__name { font-size: 0.9rem; font-weight: 700; color: var(--np-t1); margin-bottom: 0.3rem; }
-    .np-cn__why  { font-size: 0.82rem; color: var(--np-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       OUTCOMES
-    ════════════════════════════════════════════ */
-    .np-outcomes {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--np-blk);
-    }
-    .np-outcome {
-      background: var(--np-off); padding: 2rem 1.6rem;
-    }
-    .np-outcome__icon {
-      font-size: 1.3rem; font-weight: 600; color: var(--np); margin-bottom: 0.8rem; display: block;
-    }
-    .np-outcome__title { font-size: 0.95rem; font-weight: 700; color: var(--np-t1); margin-bottom: 0.4rem; }
-    .np-outcome__desc  { font-size: 0.82rem; color: var(--np-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       REFLECTION
-    ════════════════════════════════════════════ */
-    .np-reflection {
-      background: var(--np-dk); padding: 64px var(--np-pad); text-align: left;
-    }
-    .np-reflection__lbl {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 28px;
-    }
-    .np-reflection__txt {
-      font-size: clamp(22px, 3vw, 32px); font-weight: 600;
-      line-height: 1.6; letter-spacing: -0.025em; color: #fff; max-width: 720px;
-    }
-    .np-reflection__txt em { font-style: normal; color: rgba(248,243,153,0.8); }
-    .np-reflection__note {
-      font-size: 14px; font-weight: 400; line-height: 1.8;
-      color: rgba(255,255,255,0.45); margin-top: 24px; max-width: 560px;
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .np-credits {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--np-bdr);
-    }
-    .np-cred { padding: 24px 0; }
-    .np-cred + .np-cred { padding-left: 24px; border-left: 1px solid var(--np-bdr); }
-    .np-cred__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--np-t3); margin-bottom: 8px;
-    }
-    .np-cred__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--np-t1); }
-    .np-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--np-bdr); padding-top: 28px;
-    }
-    .np-next__lbl {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--np-t3); margin-bottom: 12px;
-    }
-    .np-next__link {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s;
-    }
-    .np-next__link--prev { font-size: 20px; color: var(--np-t3); }
-    .np-next__link--prev:hover { color: var(--np-t1); }
-    .np-next__link--next { font-size: 28px; color: var(--np-t1); }
-    .np-next__link--next:hover { color: var(--np); }
-    .np-next__arrow { transition: transform 0.2s; }
-    .np-next__link--next:hover .np-next__arrow { transform: translateX(5px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --np-pad: 48px; }
-      .np-color-notes { grid-template-columns: 1fr; }
-      .np-motifs      { grid-template-columns: 1fr 1fr; }
-      .np-values      { grid-template-columns: 1fr 1fr; }
-      .np-outcomes    { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root { --np-pad: 24px; --np-sec: 56px; --np-blk: 32px; }
-      .np-hero { padding-top: calc(var(--nav-h, 64px) + 2.5rem); }
-      .np-hero__title { font-size: clamp(44px, 14vw, 72px); }
-      .np-meta        { grid-template-columns: 1fr 1fr; }
-      .np-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .np-motifs      { grid-template-columns: 1fr; }
-      .np-values      { grid-template-columns: 1fr; }
-      .np-outcomes    { grid-template-columns: 1fr; }
-      .np-credits     { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--np-bdr); }
-      .np-cred        { padding: 18px; }
-      .np-cred + .np-cred { border-left: none; }
-      .np-reflection  { padding: 40px 24px; }
-      .np-reflection__txt { font-size: 20px; }
-      .np-swatches    { flex-direction: column; }
-      .np-next__link--next { font-size: 20px; }
-      .np-insight     { padding: 20px 24px; }
-      .np-insight__txt { font-size: 17px; }
-      .np-color-notes { grid-template-columns: 1fr; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .np-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .np-insight::before, .np-insight::after { display: none !important; }
-    .np-insight__label { display: none !important; }
-    .np-insight__txt, .np-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .np-insight__txt em, .np-insight__text em, .np-insight__txt strong, .np-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .np-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .np-outcome, .np-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .np-outcome::before, .np-out::before, .np-outcome::after, .np-out::after { display: none !important; }
-    .np-outcome > *, .np-out > * { grid-column: 2; margin: 0 !important; }
-    .np-outcome .np-outcome__title, .np-out .np-outcome__title, .np-outcome .np-out__h, .np-out .np-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .np-outcome .np-out__lbl, .np-out .np-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .np-outcome .np-outcome__label, .np-out .np-outcome__label { display: none !important; }
-    .np-outcome .np-outcome__desc, .np-out .np-outcome__desc, .np-outcome .np-outcome__body, .np-out .np-outcome__body, .np-outcome .np-out__body, .np-out .np-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .np-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .np-reflection::before, .np-reflection::after { display: none !important; }
-    .np-reflection__inner { max-width: 720px; }
-    .np-reflection__label, .np-reflection__lbl { color: var(--t3) !important; }
-    .np-reflection__quote, .np-reflection__txt, .np-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .np-reflection__quote em, .np-reflection__txt em, .np-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .np-reflection__quote::before, .np-reflection__quote::after, .np-reflection__txt::before, .np-reflection__txt::after { content: none !important; display: none !important; }
-    .np-reflection__body, .np-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .np-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .np-outcome, .np-out { grid-template-columns: 1fr; }
-      .np-outcome .np-outcome__title, .np-out .np-outcome__title, .np-outcome .np-out__h, .np-out .np-out__h { grid-row: auto; }
-      .np-outcome > *, .np-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="hangyeol.html" class="proj-pager__link">← Hangyeol</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="leporem.html" class="proj-pager__link">Leporem →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"  class="mobile-link">About</a></li>
-      <li><a href="profile.html"      class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"   class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="np-hero">
-    <div class="np">
-      <a href="hangyeol.html" class="np-back">← Hangyeol</a>
-
-      <div class="np-hero__eyebrow">
-        <span>Branding Design</span>
-        <span class="np-hero__eyebrow-yr">&ensp;2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>늘푸른, Jang Hoon Min</title>
+    <meta name="description" content="은퇴 노인을 위한 복합 문화 공간 브랜드입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="늘푸른, Jang Hoon Min">
+    <meta property="og:description" content="은퇴 노인을 위한 복합 문화 공간 브랜드입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-neulpureun.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#2EA7E0" data-page="neulpureun">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
 
-      <h1 class="np-hero__title">
-        늘<span>푸른</span>
-      </h1>
-      <p class="np-hero__sub">
-        은퇴 노인을 위한<br />
-        복합 문화 공간 브랜드
-      </p>
-
-      <div class="np-meta">
-        <div class="np-meta__item">
-          <p class="np-meta__dt">Role</p>
-          <p class="np-meta__dd">Brand Designer</p>
-        </div>
-        <div class="np-meta__item">
-          <p class="np-meta__dt">Client</p>
-          <p class="np-meta__dd">Academic Project</p>
-        </div>
-        <div class="np-meta__item">
-          <p class="np-meta__dt">Year</p>
-          <p class="np-meta__dd">2024</p>
-        </div>
-        <div class="np-meta__item">
-          <p class="np-meta__dt">Scope</p>
-          <p class="np-meta__dd">Logo, Identity, Collateral</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="np-cover">
-    <img src="메인 이미지/8. 늘푸른/늘푸른 (1).webp" alt="늘푸른 main visual" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       01 BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="np-sec">
-    <div class="np">
-      <div class="np-lbl">Background</div>
-
-      <p class="np-lead">
-        은퇴한 어르신이 가까운 동네에서<br />
-        배우고 모일 수 있는 문화 공간입니다.
-      </p>
-
-      <p class="np-body mt-blk">
-        은퇴 후 60%가 외로움을 느낀다고 답했습니다.
-        일을 그만두면 하루 일과가 사라지고, 갈 곳과 만날 사람도 줄어듭니다.
-        기존 노인 복지관은 거리와 프로그램 면에서 아쉬운 점이 있어, 동네에서 편하게 들를 수 있는 문화 공간을 기획했습니다.
-      </p>
-
-      <div class="np-insight">
-        <p class="np-insight__txt">
- 동네에서 편하게 갈 수 있는 공간이 필요했습니다.
- </p>
-      </div>
-
-      <div class="np-obs">
-        <div class="np-ob">
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
           <div>
-            <p class="np-ob__title">온라인 예약이 어렵습니다</p>
-            <p class="np-ob__body">
-              문화 프로그램은 대부분 온라인이나 앱으로 예약해야 해서, 스마트폰이 익숙하지 않은 어르신은 신청부터 어렵습니다.
-            </p>
+            <h1 style="--ink-x:-0.4px">늘푸른</h1>
+            <p>은퇴 노인을 위한 복합 문화 공간 브랜드입니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
-        <div class="np-ob">
-          <div>
-            <p class="np-ob__title">비용이 부담됩니다</p>
-            <p class="np-ob__body">
-              은퇴 후 소득이 줄면 취미나 배움에 드는 비용부터 줄이게 됩니다.
-            </p>
-          </div>
-        </div>
-        <div class="np-ob">
-          <div>
-            <p class="np-ob__title">모일 곳이 없습니다</p>
-            <p class="np-ob__body">
-              관심사가 같은 사람을 만날 기회가 적어, 동네에서 자연스럽게 모일 장소가 필요합니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-neulpureun.webp" aria-label="늘푸른 크게 보기"><img src="img/thumb-neulpureun.webp" alt="늘푸른" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- Identity Image -->
-  <div class="np-imgblk">
-    <div class="np-imgblk__bar">
-      <div class="np">
-        <div class="np-imgblk__inner">
-          <span class="np-imgblk__name">Identity System</span>
-        </div>
-      </div>
-    </div>
-    <div class="np">
-      <img src="메인 이미지/8. 늘푸른/늘푸른 (2).webp" alt="늘푸른 identity system" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       02 CONCEPT
-  ════════════════════════════════════════════ -->
-  <section class="np-sec np-sec--off">
-    <div class="np">
-      <div class="np-lbl">Concept</div>
-
-      <p class="np-lead">
-        동화 『파랑새』에서<br />
-        가져온 이야기
-      </p>
-
-      <p class="np-body mt-blk">
-        마테를링크의 동화 『파랑새』에서 아이들은 멀리 떠났다가 집에서 파랑새를 찾습니다.
-        늘푸른도 멀리 가지 않고 익숙한 동네에서 새로운 활동을 시작하는 곳이 되기를 바랐습니다.
-      </p>
-
-      <div class="np-motifs">
-        <div class="np-motif">
-          <p class="np-motif__name">파랑새</p>
-          <p class="np-motif__kw">연결, Connection</p>
-          <p class="np-motif__desc">
-            가까운 곳에 있는 행복과 좋은 인연을 뜻합니다.
-          </p>
-        </div>
-        <div class="np-motif">
-          <p class="np-motif__name">나비</p>
-          <p class="np-motif__kw">변화, Transformation</p>
-          <p class="np-motif__desc">
-            은퇴 후 새로운 모습을 찾아가는 변화를 뜻합니다.
-          </p>
-        </div>
-        <div class="np-motif">
-          <p class="np-motif__name">새싹</p>
-          <p class="np-motif__kw">시작, New Life</p>
-          <p class="np-motif__desc">
-            은퇴 후 새로 시작하는 배움과 활동을 뜻합니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="np-values">
-        <div class="np-value">
-          <p class="np-value__name">문화적 접근성</p>
-          <p class="np-value__desc">
-            스마트폰이 익숙하지 않아도, 비용 부담 없이 이용할 수 있습니다.
-          </p>
-        </div>
-        <div class="np-value">
-          <p class="np-value__name">커뮤니티</p>
-          <p class="np-value__desc">
-            프로그램을 함께하며 관심사가 같은 사람들과 만납니다.
-          </p>
-        </div>
-        <div class="np-value">
-          <p class="np-value__name">지속적 성장</p>
-          <p class="np-value__desc">
-            은퇴 후에도 계속 배우고 활동할 수 있습니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Brand Collateral Image -->
-  <div class="np-imgblk">
-    <div class="np-imgblk__bar">
-      <div class="np">
-        <div class="np-imgblk__inner">
-          <span class="np-imgblk__name">Brand Collateral</span>
-        </div>
-      </div>
-    </div>
-    <div class="np">
-      <img src="메인 이미지/8. 늘푸른/늘푸른 (3).webp" alt="늘푸른 brand collateral" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       03 VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="np-sec">
-    <div class="np">
-      <div class="np-lbl">Visual System</div>
-
-      <p class="np-lead">
-        하늘색, 노랑,<br />
-        갈색
-      </p>
-
-      <p class="np-body mt-blk">
-        파랑새에서 가져온 Sky Blue(#2EA7E0)를 메인 색으로, 햇빛을 떠올리게 하는 Yellow(#F8F399)를 보조 색으로 썼습니다. Dark Brown(#412210)은 글자와 선에 써서 차분함을 더했습니다.
-      </p>
-
-      <div class="np-swatches">
-        <div class="np-sw" style="background:#2EA7E0;">
-          <span class="np-sw__label" style="color:rgba(255,255,255,0.9);">#2EA7E0  Sky Blue</span>
-        </div>
-        <div class="np-sw" style="background:#F8F399; border:1px solid rgba(0,0,0,0.06);">
-          <span class="np-sw__label" style="color:#412210;">#F8F399  Yellow</span>
-        </div>
-        <div class="np-sw" style="background:#412210;">
-          <span class="np-sw__label" style="color:rgba(255,255,255,0.9);">#412210  Dark Brown</span>
-        </div>
-        <div class="np-sw" style="background:#111111;">
-          <span class="np-sw__label" style="color:rgba(255,255,255,0.7);">#111111  Dark</span>
-        </div>
-        <div class="np-sw" style="background:#F7FAFE; border:1px solid rgba(0,0,0,0.06);">
-          <span class="np-sw__label" style="color:#999;">#F7FAFE  Off White</span>
-        </div>
-      </div>
-
-      <div class="np-color-notes">
-        <div class="np-cn">
-          <div class="np-cn__dot" style="background:#2EA7E0;"></div>
-          <p class="np-cn__name">Sky Blue #2EA7E0</p>
-          <p class="np-cn__why">
-            파랑새에서 가져온 메인 색입니다. 복지관의 무거운 인상 대신 밝은 문화 공간의 느낌을 줍니다.
-          </p>
-        </div>
-        <div class="np-cn">
-          <div class="np-cn__dot" style="background:#F8F399;"></div>
-          <p class="np-cn__name">Yellow #F8F399</p>
-          <p class="np-cn__why">
-            보조 색입니다. 하늘색과 함께 써서 밝고 활기찬 느낌을 줍니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mockup Image -->
-  <div class="np-imgblk">
-    <div class="np-imgblk__bar">
-      <div class="np">
-        <div class="np-imgblk__inner">
-          <span class="np-imgblk__name">Mockup Collection</span>
-        </div>
-      </div>
-    </div>
-    <img src="메인 이미지/8. 늘푸른/늘푸른 (4).webp" alt="늘푸른 mockup collection" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       04 OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="np-sec np-sec--off">
-    <div class="np">
-      <div class="np-lbl">Outcome</div>
-
-      <p class="np-lead">
-        브랜드 적용
-      </p>
-
-      <p class="np-body mt-blk">
-        공간 밖에서도 브랜드를 만날 수 있도록 포스터, 팸플릿, CD 커버, 웹사이트에 적용했습니다.
-      </p>
-
-      <div class="np-outcomes">
-        <div class="np-outcome">
-          <p class="np-outcome__title">웹사이트</p>
-          <p class="np-outcome__desc">공간 소개, 프로그램 안내, 예약을 담았습니다. 큰 글자와 단순한 구성으로 만들었습니다.</p>
-        </div>
-        <div class="np-outcome">
-          <p class="np-outcome__title">포스터</p>
-          <p class="np-outcome__desc">동네 게시판과 지역 시설에 붙이는 포스터입니다.</p>
-        </div>
-        <div class="np-outcome">
-          <p class="np-outcome__title">팸플릿</p>
-          <p class="np-outcome__desc">프로그램과 공간을 소개하는 팸플릿입니다.</p>
-        </div>
-        <div class="np-outcome">
-          <p class="np-outcome__title">CD 커버</p>
-          <p class="np-outcome__desc">음악 프로그램 결과물을 담는 CD 커버입니다.</p>
-        </div>
-        <div class="np-outcome">
-          <p class="np-outcome__title">로고 시스템</p>
-          <p class="np-outcome__desc">파랑새, 나비, 새싹을 합친 로고입니다.</p>
-        </div>
-        <div class="np-outcome">
-          <p class="np-outcome__title">브랜드 가이드</p>
-          <p class="np-outcome__desc">색, 글꼴, 적용 규칙을 정리했습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-       REFLECTION
-  ════════════════════════════════════════════ -->
-  <div class="np-reflection">
-    <div class="np">
-      <p class="np-reflection__lbl">Design Reflection</p>
-      <p class="np-reflection__txt">
- 무겁지 않은 노인 공간을 만들고 싶었습니다.
- </p>
-      <p class="np-reflection__note">
-        노인 시설은 딱딱한 기관처럼 보이는 경우가 많아서, 밝은 색과 동화 모티브로 가볍고 친근한 인상을 주려고 했습니다.
-      </p>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       CREDITS
-  ════════════════════════════════════════════ -->
-  <section class="np-sec">
-    <div class="np">
-      <div class="np-credits">
-        <div class="np-cred"><p class="np-cred__dt">Project</p><p class="np-cred__dd">늘푸른</p></div>
-        <div class="np-cred"><p class="np-cred__dt">Year</p><p class="np-cred__dd">2024</p></div>
-        <div class="np-cred"><p class="np-cred__dt">Role</p><p class="np-cred__dd">Brand Designer</p></div>
-        <div class="np-cred"><p class="np-cred__dt">Tools</p><p class="np-cred__dd">Illustrator, Photoshop</p></div>
-      </div>
-
-      <div class="np-next">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="np-next__lbl">Previous</p>
-          <a href="hangyeol.html" class="np-next__link np-next__link--prev">← 한결</a>
+          <dt>과제</dt>
+          <dd>은퇴 후에는 동네에서 편하게 갈 곳과 만날 사람이 줄어듭니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="np-next__lbl">Next Project</p>
-          <a href="leporem.html" class="np-next__link np-next__link--next">
-            Leporem <span class="np-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>동화 『파랑새』에서 가져온 이야기로 가까운 문화 공간을 표현했습니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>로고, 포스터, 팸플릿, CD 커버, 웹사이트</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop</dd>
+        </div>
+      </dl>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">은퇴 후 관계가 끊기면서 고립감을 느낍니다</p>
+            <p>노인이 고립감을 느끼는 이유는 가족, 친구와 멀어진 것이 가장 많았습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="hb">
+            <div class=k><span><b>가족과의 단절</b></span><i style="--v:0.875"></i><em>35%</em></div>
+            <div class=k><span><b>친구와의 교류 감소</b></span><i style="--v:0.625"></i><em>25%</em></div>
+            <div><span><b>신체적 제약</b></span><i style="--v:0.5"></i><em>20%</em></div>
+            <div><span><b>경제적 어려움</b></span><i style="--v:0.25"></i><em>10%</em></div>
+            <div><span><b>사회적 지원 부족</b></span><i style="--v:0.125"></i><em>5%</em></div>
+            <div><span><b>기타</b></span><i style="--v:0.125"></i><em>5%</em></div>
+          </div>
+          <p class="src">노인의 고립감에 대한 이유, 2023. 가족과 친구 관계가 60%를 차지합니다.</p>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>은퇴 이후에도 활동적으로 지내려는 노년층을 위한 문화 공간입니다. 기수별로 모집해 함께 배우고, 마지막에는 콘서트를 여는 것을 목표로 잡았습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>관계의 단절</span> <i>+</i> <span>노년층 증가</span></p>
+            <ol>
+              <li>웰니스와 힐링</li>
+              <li>편안한 공간</li>
+              <li>음악과 춤</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>파랑새와 새싹을 한 형태로 합쳐, 은퇴 후 새로 시작하는 공간을 나타냈습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.19231" style="--n:610;--t:133;--b:506;--a:#ee6a2c;--sl:#2899d0">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 1</i><i>타원 1</i><i>앵커 36</i><i>100 : 65.2</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>새싹</b><span>은퇴 후의 새로운 시작</span></li>
+          <li><b>파랑새</b><span>가까운 곳에 있는 행복</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>동화 『파랑새』의 "행복은 가까운 곳에 있다"는 이야기에서 출발해 파랑새와 나비, 새싹을 그렸습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><img src="img/motif-neulpureun-1.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>파랑새</b>
+          </li>
+          <li>
+            <div><img src="img/motif-neulpureun-2.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>나비</b>
+          </li>
+          <li>
+            <div><img src="img/motif-neulpureun-3.webp" alt="" width="260" height="260" loading="lazy"><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>새싹</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#2EA7E0">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#2EA7E0" aria-pressed="true" aria-label="배경색 Sky Blue"><i style="background:#2EA7E0"></i>Sky Blue</button>
+                <button class="hx" data-copy="#2EA7E0" aria-label="#2EA7E0 복사">#2EA7E0</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F8F399" aria-pressed="false" aria-label="배경색 Yellow"><i style="background:#F8F399"></i>Yellow</button>
+                <button class="hx" data-copy="#F8F399" aria-label="#F8F399 복사">#F8F399</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#412210" aria-pressed="false" aria-label="배경색 Dark Brown"><i style="background:#412210"></i>Dark Brown</button>
+                <button class="hx" data-copy="#412210" aria-label="#412210 복사">#412210</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#111111" aria-pressed="false" aria-label="배경색 Dark"><i style="background:#111111"></i>Dark</button>
+                <button class="hx" data-copy="#111111" aria-label="#111111 복사">#111111</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F7FAFE" aria-pressed="false" aria-label="배경색 Off White"><i style="background:#F7FAFE"></i>Off White</button>
+                <button class="hx" data-copy="#F7FAFE" aria-label="#F7FAFE 복사">#F7FAFE</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="적용물 모음 크게 보기"><img src="img/neulpureun-1.webp" alt="적용물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="문구류 크게 보기"><img src="img/neulpureun-2.webp" alt="문구류" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="포스터 크게 보기"><img src="img/neulpureun-3.webp" alt="포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="음반 크게 보기"><img src="img/neulpureun-4.webp" alt="음반" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="봉투 크게 보기"><img src="img/neulpureun-5.webp" alt="봉투" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>은퇴한 어르신이 가까운 동네에서 배우고 모일 수 있는 문화 공간입니다</h4>
+            <div class="t">
+              <p>노인이 고립감을 느끼는 이유 가운데 가족, 친구와의 단절이 60%를 차지했습니다. 일을 그만두면 하루 일과가 사라지고, 갈 곳과 만날 사람도 줄어듭니다. 기존 노인 복지관은 거리와 프로그램 면에서 아쉬운 점이 있어, 동네에서 편하게 들를 수 있는 문화 공간을 기획했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">온라인 예약이 어렵습니다</b></div>
+              <div class="s2">
+                <p>문화 프로그램은 대부분 온라인이나 앱으로 예약해야 해서, 스마트폰이 익숙하지 않은 어르신은 신청부터 어렵습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">비용이 부담됩니다</b></div>
+              <div class="s2">
+                <p>은퇴 후 소득이 줄면 취미나 배움에 드는 비용부터 줄이게 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">모일 곳이 없습니다</b></div>
+              <div class="s2">
+                <p>관심사가 같은 사람을 만날 기회가 적어, 동네에서 편하게 모일 장소가 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>콘셉트</h3>
+          <div class="s3">
+            <h4>동화 『파랑새』에서 가져온 이야기</h4>
+            <div class="t">
+              <p>마테를링크의 동화 『파랑새』에서 아이들은 멀리 떠났다가 집에서 파랑새를 찾습니다. 늘푸른도 멀리 가지 않고 익숙한 동네에서 새로운 활동을 시작하는 곳이 되기를 바랐습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">쉬운 이용</b></div>
+              <div class="s2">
+                <p>스마트폰이 익숙하지 않아도, 비용 부담 없이 이용할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">모임</b></div>
+              <div class="s2">
+                <p>프로그램을 함께하며 관심사가 같은 사람들과 만납니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">계속 배우기</b></div>
+              <div class="s2">
+                <p>은퇴 후에도 계속 배우고 활동할 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>하늘색, 노랑, 갈색</h4>
+            <div class="t">
+              <p>파랑새에서 가져온 Sky Blue(#2EA7E0)를 메인 색으로, 햇빛을 떠올리게 하는 Yellow(#F8F399)를 보조 색으로 썼습니다. Dark Brown(#412210)은 글자와 선에 써서 차분함을 더했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Sky Blue #2EA7E0</b></div>
+              <div class="s2">
+                <p>파랑새에서 가져온 메인 색입니다. 복지관의 무거운 인상 대신 밝은 문화 공간의 느낌을 줍니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Yellow #F8F399</b></div>
+              <div class="s2">
+                <p>보조 색입니다. 하늘색과 함께 써서 밝고 활기찬 느낌을 줍니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>브랜드 적용</h4>
+            <div class="t">
+              <p>공간 밖에서도 브랜드를 만날 수 있도록 포스터, 팸플릿, CD 커버, 웹사이트에 적용했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">웹사이트</b></div>
+              <div class="s2">
+                <p>공간 소개, 프로그램 안내, 예약을 담았습니다. 큰 글자와 단순한 구성으로 만들었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">포스터</b></div>
+              <div class="s2">
+                <p>동네 게시판과 지역 시설에 붙이는 포스터입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">팸플릿</b></div>
+              <div class="s2">
+                <p>프로그램과 공간을 소개하는 팸플릿입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">CD 커버</b></div>
+              <div class="s2">
+                <p>음악 프로그램 결과물을 담는 CD 커버입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">로고 시스템</b></div>
+              <div class="s2">
+                <p>파랑새, 나비, 새싹을 합친 로고입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">브랜드 가이드</b></div>
+              <div class="s2">
+                <p>색, 글꼴, 적용 규칙을 정리했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>무겁지 않은 노인 공간을 만들고 싶었습니다.</p>
+              <p>노인 시설은 딱딱한 기관처럼 보이는 경우가 많아서, 밝은 색과 동화 모티브로 가볍고 친근한 인상을 주려고 했습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="kk.html">
+        <div class="im"><img src="img/thumb-kk.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>KK Futsal Park</b></div>
+        <p class="s2">의정부 실내, 루프탑 풋살장 웹사이트</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/neulpureun.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-
-

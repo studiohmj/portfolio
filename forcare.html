@@ -1,813 +1,384 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>For Care | Jang Hoon Min</title>
-  <meta name="description" content="For Care | 청각장애인을 위한 의료 어플리케이션 UX/UI 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: For Care
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --fc:      #5186C5;
-      --fc-lt:   #EBF3FF;
-      --fc-dk:   #2E5DA8;
-      --fc-05:   rgba(81, 134, 197, 0.07);
-      --fc-10:   rgba(81, 134, 197, 0.13);
-      --fc-off:  #F7F9FC;
-      --fc-t1:   #111111;
-      --fc-t2:   #444444;
-      --fc-t3:   #999999;
-      --fc-bdr:  #E0E8F0;
-      --fc-pad:  80px;
-      --fc-gap:  24px;
-      --fc-sec:  80px;
-      --fc-blk:  40px;
-      --fc-el:   16px;
-      --fc-font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --fc-t1:  #FFFFFF;
-      --fc-t2:  #D6E8F5;
-      --fc-t3:  rgba(255, 255, 255, 0.6);
-      --fc-bdr: rgba(255, 255, 255, 0.1);
-      --fc-off: #0C1527;
-    }
-    html.dark-mode .fc-imgblk__bar { background: var(--fc-off); }
-
-    /* ── Wrapper ────────────────────────────────── */
-    .fc {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--fc-pad);
-      padding-right: var(--fc-pad);
-    }
-
-    /* ── Section ────────────────────────────────── */
-    .fc-sec {
-      padding-top: var(--fc-sec);
-      padding-bottom: var(--fc-sec);
-      border-top: 1px solid var(--fc-bdr);
-    }
-    .fc-sec--off { background: var(--fc-off); }
-
-    /* ── Label ──────────────────────────────────── */
-    .fc-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--fc);
-      margin-bottom: var(--fc-blk);
-    }
-    .fc-lbl__bar { width: 20px; height: 1px; background: var(--fc); flex-shrink: 0; }
-    .fc-lbl--dark { color: var(--fc-t1); }
-    .fc-lbl--dark .fc-lbl__bar { background: var(--fc-t1); }
-
-    /* ── Type ───────────────────────────────────── */
-    .fc-h1 {
-      font-size: 36px; font-weight: 700;
-      line-height: 1.28; letter-spacing: -0.025em;
-      color: var(--fc-t1);
-    }
-    .fc-lead {
-      font-size: 20px; font-weight: 500;
-      line-height: 1.65; letter-spacing: -0.015em;
-      color: var(--fc-t1);
-    }
-    .fc-body {
-      font-size: 16px; font-weight: 400;
-      line-height: 1.85; color: var(--fc-t2);
-    }
-    .fc-body + .fc-body { margin-top: var(--fc-el); }
-    .fc-body strong { font-weight: 600; color: var(--fc-t1); }
-    .fc-body em { font-style: normal; color: var(--fc); font-weight: 600; }
-    .fc-cap { font-size: 13px; color: var(--fc-t3); line-height: 1.6; }
-
-    /* ── Spacing ────────────────────────────────── */
-    .mt-blk { margin-top: var(--fc-blk); }
-    .mt-el  { margin-top: var(--fc-el); }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .fc-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--fc-sec);
-      border-bottom: 1px solid var(--fc-bdr);
-      background: var(--fc-off);
-    }
-    .fc-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--fc-t3);
-      text-decoration: none; margin-bottom: var(--fc-blk);
-      transition: color 0.2s;
-    }
-    .fc-back:hover { color: var(--fc-t1); }
-
-    .fc-hero__eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--fc); margin-bottom: 32px;
-    }
-    .fc-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--fc); }
-    .fc-hero__eyebrow-yr   { color: var(--fc-t3); }
-
-    .fc-hero__title {
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
-      color: var(--fc); margin-bottom: 28px;
-    }
-    .fc-hero__title span { color: inherit; }
-    .fc-hero__sub {
-      font-size: 18px; font-weight: 400;
-      line-height: 1.7; color: var(--fc-t2); max-width: 560px;
-    }
-
-    .fc-meta {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--fc-bdr); margin-top: var(--fc-blk);
-    }
-    .fc-meta__item { padding: 20px 0; }
-    .fc-meta__item + .fc-meta__item { padding-left: 24px; border-left: 1px solid var(--fc-bdr); }
-    .fc-meta__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--fc-t3); margin-bottom: 8px;
-    }
-    .fc-meta__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--fc-t1); }
-
-    /* ════════════════════════════════════════════
-       IMAGES
-    ════════════════════════════════════════════ */
-    .fc-cover { width: 100%; line-height: 0; }
-    .fc-cover img { display: block; width: 100%; height: auto; }
-
-    .fc-imgblk { background: var(--fc-off); }
-    .fc-imgblk__bar {
-      background: #fff; border-top: 1px solid var(--fc-bdr); border-bottom: 1px solid var(--fc-bdr);
-    }
-    .fc-imgblk__inner {
-      display: flex; align-items: center; gap: 16px;
-      padding-top: 14px; padding-bottom: 14px;
-    }
-    .fc-imgblk__name {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--fc-t3); white-space: nowrap;
-    }
-    .fc-imgblk__rule { flex: 1; height: 1px; background: var(--fc-bdr); }
-    .fc-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .fc-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--fc-05);
-      margin-top: var(--fc-blk);
-      margin-bottom: var(--fc-blk);
-    }
-    .fc-insight__txt {
-      font-size: 19px; font-weight: 600;
-      line-height: 1.65; letter-spacing: -0.02em; color: var(--fc-t1);
-    }
-    .fc-insight__txt em { font-style: normal; color: var(--fc); }
-
-    /* ════════════════════════════════════════════
-       OBSERVATION LIST
-    ════════════════════════════════════════════ */
-    .fc-obs { margin-top: var(--fc-blk); display: flex; flex-direction: column; }
-    .fc-ob {
-      padding: 28px 0; border-bottom: 1px solid var(--fc-bdr);
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
-    }
-    .fc-ob:first-child { border-top: 1px solid var(--fc-bdr); }
-    .fc-ob__n {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--fc-t3); padding-top: 2px;
-    }
-    .fc-ob__title {
-      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
-      color: var(--fc-t1); margin-bottom: 8px;
-    }
-    .fc-ob__body { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--fc-t2); }
-
-    /* ════════════════════════════════════════════
-       MOTIFS / CONCEPT GRID
-    ════════════════════════════════════════════ */
-    .fc-motifs {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--fc-blk);
-    }
-    .fc-motif {
-      background: var(--fc-off);
-      padding: 2rem 1.8rem;
-      border-top: 1px solid rgba(128,128,128,0.25);
-    }
-    .fc-motif__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--fc-t3); margin-bottom: 0.8rem;
-    }
-    .fc-motif__name { font-size: 1.05rem; font-weight: 700; color: var(--fc-t1); margin-bottom: 0.25rem; }
-    .fc-motif__kw { font-size: 0.72rem; font-weight: 700; color: var(--fc); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .fc-motif__desc { font-size: 0.85rem; color: var(--fc-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       FEATURE GRID (2x2)
-    ════════════════════════════════════════════ */
-    .fc-features {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 2px; margin-top: var(--fc-blk);
-    }
-    .fc-feature {
-      background: var(--fc-off); padding: 2rem 1.8rem;
-    }
-    .fc-feature__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--fc); margin-bottom: 0.8rem;
-    }
-    .fc-feature__name { font-size: 1rem; font-weight: 700; color: var(--fc-t1); margin-bottom: 0.5rem; }
-    .fc-feature__desc { font-size: 0.875rem; color: var(--fc-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       COLOR SWATCHES
-    ════════════════════════════════════════════ */
-    .fc-swatches { display: flex; gap: 2px; margin-top: var(--fc-blk); }
-    .fc-sw {
-      flex: 1; min-height: 80px; display: flex; align-items: flex-end;
-      padding: 0.75rem 1rem;
-    }
-    .fc-sw__label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; }
-
-    .fc-color-notes {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 2px; margin-top: 2px;
-    }
-    .fc-cn {
-      background: var(--fc-off); padding: 1.5rem 1.8rem;
-    }
-    .fc-cn__dot {
-      width: 10px; height: 10px; border-radius: 50%; margin-bottom: 0.8rem;
-    }
-    .fc-cn__name { font-size: 0.9rem; font-weight: 700; color: var(--fc-t1); margin-bottom: 0.3rem; }
-    .fc-cn__why  { font-size: 0.82rem; color: var(--fc-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       OUTCOMES
-    ════════════════════════════════════════════ */
-    .fc-outcomes {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--fc-blk);
-    }
-    .fc-outcome {
-      background: var(--fc-off); padding: 2rem 1.6rem;
-    }
-    .fc-outcome__icon {
-      font-size: 1.3rem; font-weight: 600; color: var(--fc); margin-bottom: 0.8rem; display: block;
-    }
-    .fc-outcome__title { font-size: 0.95rem; font-weight: 700; color: var(--fc-t1); margin-bottom: 0.4rem; }
-    .fc-outcome__desc  { font-size: 0.82rem; color: var(--fc-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       REFLECTION
-    ════════════════════════════════════════════ */
-    .fc-reflection {
-      background: var(--fc-dk); padding: 64px var(--fc-pad); text-align: left;
-    }
-    .fc-reflection__lbl {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 28px;
-    }
-    .fc-reflection__txt {
-      font-size: clamp(22px, 3vw, 32px); font-weight: 600;
-      line-height: 1.6; letter-spacing: -0.025em; color: #fff; max-width: 720px;
-    }
-    .fc-reflection__txt em { font-style: normal; color: rgba(235,243,255,0.75); }
-    .fc-reflection__note {
-      font-size: 14px; font-weight: 400; line-height: 1.8;
-      color: rgba(255,255,255,0.45); margin-top: 24px; max-width: 560px;
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .fc-credits {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--fc-bdr);
-    }
-    .fc-cred { padding: 24px 0; }
-    .fc-cred + .fc-cred { padding-left: 24px; border-left: 1px solid var(--fc-bdr); }
-    .fc-cred__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--fc-t3); margin-bottom: 8px;
-    }
-    .fc-cred__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--fc-t1); }
-    .fc-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--fc-bdr); padding-top: 28px;
-    }
-    .fc-next__lbl {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--fc-t3); margin-bottom: 12px;
-    }
-    .fc-next__link {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s;
-    }
-    .fc-next__link--prev { font-size: 20px; color: var(--fc-t3); }
-    .fc-next__link--prev:hover { color: var(--fc-t1); }
-    .fc-next__link--next { font-size: 28px; color: var(--fc-t1); }
-    .fc-next__link--next:hover { color: var(--fc); }
-    .fc-next__arrow { transition: transform 0.2s; }
-    .fc-next__link--next:hover .fc-next__arrow { transform: translateX(5px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --fc-pad: 48px; }
-      .fc-color-notes { grid-template-columns: 1fr; }
-      .fc-motifs      { grid-template-columns: 1fr 1fr; }
-      .fc-outcomes    { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root { --fc-pad: 24px; --fc-sec: 56px; --fc-blk: 32px; }
-      .fc-hero { padding-top: calc(var(--nav-h, 64px) + 2.5rem); }
-      .fc-hero__title { font-size: clamp(44px, 14vw, 72px); }
-      .fc-meta        { grid-template-columns: 1fr 1fr; }
-      .fc-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .fc-motifs      { grid-template-columns: 1fr; }
-      .fc-features    { grid-template-columns: 1fr; }
-      .fc-outcomes    { grid-template-columns: 1fr; }
-      .fc-credits     { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--fc-bdr); }
-      .fc-cred        { padding: 18px; }
-      .fc-cred + .fc-cred { border-left: none; }
-      .fc-reflection  { padding: 40px 24px; }
-      .fc-reflection__txt { font-size: 20px; }
-      .fc-swatches    { flex-direction: column; }
-      .fc-next__link--next { font-size: 20px; }
-      .fc-insight     { padding: 20px 24px; }
-      .fc-insight__txt { font-size: 17px; }
-      .fc-color-notes { grid-template-columns: 1fr; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .fc-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .fc-insight::before, .fc-insight::after { display: none !important; }
-    .fc-insight__label { display: none !important; }
-    .fc-insight__txt, .fc-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .fc-insight__txt em, .fc-insight__text em, .fc-insight__txt strong, .fc-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .fc-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .fc-outcome, .fc-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .fc-outcome::before, .fc-out::before, .fc-outcome::after, .fc-out::after { display: none !important; }
-    .fc-outcome > *, .fc-out > * { grid-column: 2; margin: 0 !important; }
-    .fc-outcome .fc-outcome__title, .fc-out .fc-outcome__title, .fc-outcome .fc-out__h, .fc-out .fc-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .fc-outcome .fc-out__lbl, .fc-out .fc-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .fc-outcome .fc-outcome__label, .fc-out .fc-outcome__label { display: none !important; }
-    .fc-outcome .fc-outcome__desc, .fc-out .fc-outcome__desc, .fc-outcome .fc-outcome__body, .fc-out .fc-outcome__body, .fc-outcome .fc-out__body, .fc-out .fc-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .fc-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .fc-reflection::before, .fc-reflection::after { display: none !important; }
-    .fc-reflection__inner { max-width: 720px; }
-    .fc-reflection__label, .fc-reflection__lbl { color: var(--t3) !important; }
-    .fc-reflection__quote, .fc-reflection__txt, .fc-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .fc-reflection__quote em, .fc-reflection__txt em, .fc-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .fc-reflection__quote::before, .fc-reflection__quote::after, .fc-reflection__txt::before, .fc-reflection__txt::after { content: none !important; display: none !important; }
-    .fc-reflection__body, .fc-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .fc-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .fc-outcome, .fc-out { grid-template-columns: 1fr; }
-      .fc-outcome .fc-outcome__title, .fc-out .fc-outcome__title, .fc-outcome .fc-out__h, .fc-out .fc-out__h { grid-row: auto; }
-      .fc-outcome > *, .fc-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="yellowhouse.html" class="proj-pager__link">← Yellow House</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="hangyeol.html" class="proj-pager__link">Hangyeol →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"  class="mobile-link">About</a></li>
-      <li><a href="profile.html"      class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"   class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="fc-hero">
-    <div class="fc">
-      <a href="yellowhouse.html" class="fc-back">← Yellow House</a>
-
-      <div class="fc-hero__eyebrow">
-        <span>Branding, UX/UI Design</span>
-        <span class="fc-hero__eyebrow-yr">&ensp;2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>For Care, Jang Hoon Min</title>
+    <meta name="description" content="청각장애인을 위한 의료 앱의 브랜드와 UX 디자인입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="For Care, Jang Hoon Min">
+    <meta property="og:description" content="청각장애인을 위한 의료 앱의 브랜드와 UX 디자인입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-forcare.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#5186C5" data-page="forcare">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding, UX/UI Design</a></span>
       </div>
 
-      <h1 class="fc-hero__title">
-        For<span>Care</span>
-      </h1>
-      <p class="fc-hero__sub">
-        청각장애인을 위한<br />
-        의료 어플리케이션 브랜드 &amp; UX 디자인
-      </p>
-
-      <div class="fc-meta">
-        <div class="fc-meta__item">
-          <p class="fc-meta__dt">Role</p>
-          <p class="fc-meta__dd">UX/UI Designer</p>
-        </div>
-        <div class="fc-meta__item">
-          <p class="fc-meta__dt">Client</p>
-          <p class="fc-meta__dd">Academic Project</p>
-        </div>
-        <div class="fc-meta__item">
-          <p class="fc-meta__dt">Year</p>
-          <p class="fc-meta__dd">2024</p>
-        </div>
-        <div class="fc-meta__item">
-          <p class="fc-meta__dt">Scope</p>
-          <p class="fc-meta__dd">Brand Identity, App Design</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="fc-cover">
-    <img src="메인 이미지/6. for care/Pacemaker 1p 사본-100.webp" alt="For Care main visual" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       01 BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="fc-sec">
-    <div class="fc">
-      <div class="fc-lbl">Background</div>
-
-      <p class="fc-lead">
-        청각장애인은 병원에서<br />
-        의사의 말을 놓치기 쉽습니다.
-      </p>
-
-      <p class="fc-body mt-blk">
-        장애인 대부분이 의료 서비스를 이용하지만, 청각장애인은 진료실에서 어려움이 많습니다.
-        마스크를 쓴 의사의 입 모양을 읽기 어렵고, 통역사를 부르면 진료 내용을 다른 사람과 나눠야 합니다.
-        처방 설명을 놓쳐도 다시 묻기가 쉽지 않습니다.
-      </p>
-
-      <div class="fc-insight">
-        <p class="fc-insight__txt">
- 진료 중 대화를 놓치지 않도록 돕는 앱을 만들기로 했습니다.
- </p>
-      </div>
-
-      <div class="fc-obs">
-        <div class="fc-ob">
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
           <div>
-            <p class="fc-ob__title">진료 내용을 알아듣기 어렵습니다</p>
-            <p class="fc-ob__body">
-              진료는 대부분 말로 이루어지기 때문에, 청각장애인은 질문하거나 내용을 다시 확인하기 어렵습니다.
-            </p>
+            <h1 style="--ink-x:-1.9px">For Care</h1>
+            <p>청각장애인을 위한 의료 앱의 브랜드와 UX 디자인입니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
-        <div class="fc-ob">
-          <div>
-            <p class="fc-ob__title">병원에서 쓸 만한 앱이 부족합니다</p>
-            <p class="fc-ob__body">
-              일반 자막 앱은 의료 용어를 잘 알아듣지 못하고, 수화 통역은 미리 예약해야 해서 급할 때 쓰기 어렵습니다.
-            </p>
-          </div>
-        </div>
-        <div class="fc-ob">
-          <div>
-            <p class="fc-ob__title">병원 가기를 미루게 됩니다</p>
-            <p class="fc-ob__body">
-              소통이 어려울 것을 알기 때문에 병원 방문을 미루다가 증상이 심해진 뒤에야 찾는 경우가 있습니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-forcare.webp" aria-label="For Care 크게 보기"><img src="img/thumb-forcare.webp" alt="For Care" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- Identity Image -->
-  <div class="fc-imgblk">
-    <div class="fc-imgblk__bar">
-      <div class="fc">
-        <div class="fc-imgblk__inner">
-          <span class="fc-imgblk__name">Identity System</span>
-        </div>
-      </div>
-    </div>
-    <div class="fc">
-      <img src="메인 이미지/6. for care/Pacemaker 2p 사본-100.webp" alt="For Care identity system" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       02 CONCEPT
-  ════════════════════════════════════════════ -->
-  <section class="fc-sec fc-sec--off">
-    <div class="fc">
-      <div class="fc-lbl">Concept</div>
-
-      <p class="fc-lead">
-        귓바퀴, 십자, 새싹을<br />
-        합친 로고
-      </p>
-
-      <p class="fc-body mt-blk">
-        로고는 청각을 뜻하는 귓바퀴, 의료를 뜻하는 십자, 회복을 뜻하는 새싹을 합쳐 만들었습니다.
-      </p>
-
-      <div class="fc-motifs">
-        <div class="fc-motif">
-          <p class="fc-motif__name">귓바퀴</p>
-          <p class="fc-motif__kw">돌봄, Care</p>
-          <p class="fc-motif__desc">
-            사용자의 이야기에 귀 기울인다는 뜻을 담았습니다.
-          </p>
-        </div>
-        <div class="fc-motif">
-          <p class="fc-motif__name">십자</p>
-          <p class="fc-motif__kw">건강, Health</p>
-          <p class="fc-motif__desc">
-            누구나 알아보는 의료 기호입니다.
-          </p>
-        </div>
-        <div class="fc-motif">
-          <p class="fc-motif__name">새싹</p>
-          <p class="fc-motif__kw">성장, Growth</p>
-          <p class="fc-motif__desc">
-            진료 후 회복과 건강 관리를 뜻합니다.
-          </p>
-        </div>
-      </div>
-
-      <p class="fc-body mt-blk">
-        네 가지 기능 모두<br />
-        <strong>진료 내용을 놓치지 않도록 돕습니다.</strong>
-      </p>
-
-      <div class="fc-features">
-        <div class="fc-feature">
-          <p class="fc-feature__name">실시간 자막</p>
-          <p class="fc-feature__desc">
-            의사의 말을 바로 화면에 글자로 보여 줍니다. 의사는 앱을 설치하지 않아도 됩니다.
-          </p>
-        </div>
-        <div class="fc-feature">
-          <p class="fc-feature__name">의료 자료 제공</p>
-          <p class="fc-feature__desc">
-            처방전, 검사 결과, 복약 안내를 저장해 두고 나중에 다시 볼 수 있습니다.
-          </p>
-        </div>
-        <div class="fc-feature">
-          <p class="fc-feature__name">수화 서비스</p>
-          <p class="fc-feature__desc">
-            자막만으로 부족할 때 수화 통역사와 연결하거나 수화 영상 안내를 볼 수 있습니다.
-          </p>
-        </div>
-        <div class="fc-feature">
-          <p class="fc-feature__name">AI 건강 진단</p>
-          <p class="fc-feature__desc">
-            증상을 입력하면 병원에 가기 전에 참고할 정보를 보여 줍니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- App Design Image -->
-  <div class="fc-imgblk">
-    <div class="fc-imgblk__bar">
-      <div class="fc">
-        <div class="fc-imgblk__inner">
-          <span class="fc-imgblk__name">App Design</span>
-        </div>
-      </div>
-    </div>
-    <div class="fc">
-      <img src="메인 이미지/6. for care/Pacemaker 3p 사본-100.webp" alt="For Care app design" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       03 VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="fc-sec">
-    <div class="fc">
-      <div class="fc-lbl">Visual System</div>
-
-      <p class="fc-lead">
-        차갑지 않은<br />
-        파란색
-      </p>
-
-      <p class="fc-body mt-blk">
-        메인 색은 Primary Blue(#5186C5)입니다. 의료 앱다운 신뢰감을 주면서 너무 차갑지 않은 색을 골랐습니다. 중요한 정보는 글자와 아이콘을 함께 보여 주고, 버튼을 누른 결과가 화면에 바로 보이도록 했습니다.
-      </p>
-
-      <div class="fc-swatches">
-        <div class="fc-sw" style="background:#5186C5;">
-          <span class="fc-sw__label" style="color:rgba(255,255,255,0.9);">#5186C5  Primary Blue</span>
-        </div>
-        <div class="fc-sw" style="background:#EBF3FF; border:1px solid rgba(0,0,0,0.06);">
-          <span class="fc-sw__label" style="color:#5186C5;">#EBF3FF  Light Blue</span>
-        </div>
-        <div class="fc-sw" style="background:#2E5DA8;">
-          <span class="fc-sw__label" style="color:rgba(255,255,255,0.9);">#2E5DA8  Dark Blue</span>
-        </div>
-        <div class="fc-sw" style="background:#111827;">
-          <span class="fc-sw__label" style="color:rgba(255,255,255,0.7);">#111827  Dark</span>
-        </div>
-        <div class="fc-sw" style="background:#F7F9FC; border:1px solid rgba(0,0,0,0.06);">
-          <span class="fc-sw__label" style="color:#999;">#F7F9FC  Off White</span>
-        </div>
-      </div>
-
-      <div class="fc-color-notes" style="display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:2px;">
-        <div class="fc-cn">
-          <div class="fc-cn__dot" style="background:#5186C5;"></div>
-          <p class="fc-cn__name">Primary Blue #5186C5</p>
-          <p class="fc-cn__why">
-            앱 전체의 기본 색입니다. 병원 앱에서 흔한 흰색보다 편안한 느낌을 주려고 했습니다.
-          </p>
-        </div>
-        <div class="fc-cn">
-          <div class="fc-cn__dot" style="background:#2E5DA8;"></div>
-          <p class="fc-cn__name">Dark Blue #2E5DA8</p>
-          <p class="fc-cn__why">
-            헤더와 주요 버튼에 씁니다. 메인 색보다 어두워서 중요한 요소가 눈에 잘 띕니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mockup Image -->
-  <div class="fc-imgblk">
-    <div class="fc-imgblk__bar">
-      <div class="fc">
-        <div class="fc-imgblk__inner">
-          <span class="fc-imgblk__name">Mockup Collection</span>
-        </div>
-      </div>
-    </div>
-    <img src="메인 이미지/6. for care/Pacemaker 4p 사본-100.webp" alt="For Care mockup collection" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       04 OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="fc-sec fc-sec--off">
-    <div class="fc">
-      <div class="fc-lbl">Outcome</div>
-
-      <p class="fc-lead">
-        로고와 앱 화면을<br />
-        같은 규칙으로 디자인했습니다.
-      </p>
-
-      <p class="fc-body mt-blk">
-        <br />
-        
-      </p>
-
-      <div class="fc-outcomes">
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">실시간 자막 UI</p>
-          <p class="fc-outcome__desc">진료 중 의사의 말을 글자로 보여 주는 화면입니다.</p>
-        </div>
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">의료 자료 아카이브</p>
-          <p class="fc-outcome__desc">처방전과 검사 결과를 다시 볼 수 있는 화면입니다.</p>
-        </div>
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">수화 통역 연결</p>
-          <p class="fc-outcome__desc">수화 통역사와 연결하는 화면입니다.</p>
-        </div>
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">AI 건강 진단</p>
-          <p class="fc-outcome__desc">증상을 입력하고 참고 정보를 보는 화면입니다.</p>
-        </div>
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">브랜드 아이덴티티</p>
-          <p class="fc-outcome__desc">로고, 색, 글꼴입니다.</p>
-        </div>
-        <div class="fc-outcome">
-          <p class="fc-outcome__title">앱 프로토타입</p>
-          <p class="fc-outcome__desc">진료 접수부터 진료가 끝날 때까지의 흐름입니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-       REFLECTION
-  ════════════════════════════════════════════ -->
-  <div class="fc-reflection">
-    <div class="fc">
-      <p class="fc-reflection__lbl">Design Reflection</p>
-      <p class="fc-reflection__txt">
- 기능을 정하는 것보다 사용자가 겪는 상황을 이해하는 데 시간이 더 걸렸습니다.
- </p>
-      <p class="fc-reflection__note">
-        청각장애인이 병원에서 어떤 순간에 막히는지 하나씩 정리하면서, 자막 외에도 진료 기록 다시 보기와 수화 통역이 함께 필요하다는 걸 알게 됐습니다.
-      </p>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       CREDITS
-  ════════════════════════════════════════════ -->
-  <section class="fc-sec">
-    <div class="fc">
-      <div class="fc-credits">
-        <div class="fc-cred"><p class="fc-cred__dt">Project</p><p class="fc-cred__dd">For Care</p></div>
-        <div class="fc-cred"><p class="fc-cred__dt">Year</p><p class="fc-cred__dd">2024</p></div>
-        <div class="fc-cred"><p class="fc-cred__dt">Role</p><p class="fc-cred__dd">UX/UI Designer</p></div>
-        <div class="fc-cred"><p class="fc-cred__dt">Tools</p><p class="fc-cred__dd">Illustrator, Photoshop, Figma</p></div>
-      </div>
-
-      <div class="fc-next">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="fc-next__lbl">Previous</p>
-          <a href="yellowhouse.html" class="fc-next__link fc-next__link--prev">← Yellow House</a>
+          <dt>과제</dt>
+          <dd>청각장애인은 병원에서 의사의 말을 놓치기 쉽습니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="fc-next__lbl">Next Project</p>
-          <a href="hangyeol.html" class="fc-next__link fc-next__link--next">
-            한결 <span class="fc-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>실시간 자막, 의료 자료, 수어 서비스, 증상 안내를 한 앱에 담았습니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>로고, 앱 화면, 적용물</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer, UX/UI Designer<br>Academic Project, Solo<br>Illustrator, Photoshop, Figma</dd>
+        </div>
+      </dl>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">새로 등록한 장애인 세 명 중 한 명이 청각장애인입니다</p>
+            <p>진료는 대부분 말로 이루어지지만, 진료 중 대화를 돕는 앱은 찾기 어려웠습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="hb">
+            <div class=k><span><b>의료기관 이용</b><small>장애 치료, 재활, 건강 관리를 받는 장애인, 2017년</small></span><i style="--v:0.823"></i><em>82.3%</em></div>
+            <div class=k><span><b>50세 이상</b><small>청각장애인 연령대별 비율, 2023년</small></span><i style="--v:0.866"></i><em>86.6%</em></div>
+            <div class=k><span><b>신규 등록</b><small>새로 등록한 장애인 가운데 청각장애, 2022년</small></span><i style="--v:0.32"></i><em>32%</em></div>
+          </div>
+          <p class="src">보건복지부 장애인 실태조사, 등록장애인 현황</p>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>누구나 평등하게 진료받을 수 있도록 병원에서 바로 쓰는 앱을 기획했습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>청각장애인 증가</span> <i>+</i> <span>맞는 앱 부족</span></p>
+            <ol>
+              <li>실시간 자막</li>
+              <li>의료 자료 제공</li>
+              <li>수어 서비스</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>귓바퀴와 십자, 새싹을 합치고 숫자 4가 보이게 그렸습니다. For Care는 네 가지 돌봄(Four Care)이라는 뜻도 담고 있습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.29412" style="--n:400;--t:133;--b:507;--a:#ee6a2c;--sl:#5186c5">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 3</i><i>타원 1</i><i>앵커 48</i><i>90.6 : 100</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>새싹</b><span>회복과 성장</span></li>
+          <li><b>귓바퀴</b><span>이야기에 귀 기울이는 돌봄</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>귓바퀴와 십자, 새싹에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>귓바퀴</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>십자</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>새싹</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#5186C5">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#5186C5" aria-pressed="true" aria-label="배경색 Primary Blue"><i style="background:#5186C5"></i>Primary Blue</button>
+                <button class="hx" data-copy="#5186C5" aria-label="#5186C5 복사">#5186C5</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#BAE3F9" aria-pressed="false" aria-label="배경색 Sky Blue"><i style="background:#BAE3F9"></i>Sky Blue</button>
+                <button class="hx" data-copy="#BAE3F9" aria-label="#BAE3F9 복사">#BAE3F9</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#DFF2FC" aria-pressed="false" aria-label="배경색 Light Blue"><i style="background:#DFF2FC"></i>Light Blue</button>
+                <button class="hx" data-copy="#DFF2FC" aria-label="#DFF2FC 복사">#DFF2FC</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F5FBFE" aria-pressed="false" aria-label="배경색 Pale Blue"><i style="background:#F5FBFE"></i>Pale Blue</button>
+                <button class="hx" data-copy="#F5FBFE" aria-label="#F5FBFE 복사">#F5FBFE</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="적용물 모음 크게 보기"><img src="img/forcare-1.webp" alt="적용물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="포스터 크게 보기"><img src="img/forcare-2.webp" alt="포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="앱 화면 크게 보기"><img src="img/forcare-3.webp" alt="앱 화면" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="간판 크게 보기"><img src="img/forcare-4.webp" alt="간판" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="안내 책자 크게 보기"><img src="img/forcare-5.webp" alt="안내 책자" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="태블릿 화면 크게 보기"><img src="img/forcare-6.webp" alt="태블릿 화면" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>장애인 대부분이 의료 서비스를 이용하지만, 청각장애인은 진료실에서 어려움이 많습니다</h4>
+            <div class="t">
+              <p>의사가 마스크를 쓰면 입 모양을 읽기 어렵고, 통역사를 부르면 진료 내용을 다른 사람과 나눠야 합니다. 처방 설명을 놓쳐도 다시 묻기가 쉽지 않습니다.</p>
+              <p>진료 중 대화를 놓치지 않도록 돕는 앱을 만들기로 했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">진료 내용을 알아듣기 어렵습니다</b></div>
+              <div class="s2">
+                <p>진료는 대부분 말로 이루어지기 때문에, 청각장애인은 질문하거나 내용을 다시 확인하기 어렵습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">병원에서 쓸 만한 앱이 부족합니다</b></div>
+              <div class="s2">
+                <p>일반 자막 앱은 의료 용어를 잘 알아듣지 못하고, 수어 통역은 미리 예약해야 해서 급할 때 쓰기 어렵습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">병원 가기를 미루게 됩니다</b></div>
+              <div class="s2">
+                <p>소통이 어려울 것을 알기 때문에 병원 방문을 미루다가 증상이 심해진 뒤에야 찾는 경우가 있습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>콘셉트</h3>
+          <div class="s3">
+            <h4>귓바퀴, 십자, 새싹을 합친 로고</h4>
+            <div class="t">
+              <p>로고는 청각을 뜻하는 귓바퀴, 의료를 뜻하는 십자, 회복을 뜻하는 새싹을 합쳐 만들었습니다.</p>
+            </div>
+            <div class="t">
+              <p>진료 내용을 놓치지 않도록 돕는 기능입니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">실시간 자막</b></div>
+              <div class="s2">
+                <p>의사의 말을 바로 화면에 글자로 보여 줍니다. 의사는 앱을 설치하지 않아도 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">의료 자료 제공</b></div>
+              <div class="s2">
+                <p>처방전, 검사 결과, 복약 안내를 저장해 두고 나중에 다시 볼 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">수어 서비스</b></div>
+              <div class="s2">
+                <p>자막만으로 부족할 때 수어 통역사와 연결하거나 수어 영상 안내를 볼 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">AI 건강 진단</b></div>
+              <div class="s2">
+                <p>증상을 입력하면 병원에 가기 전에 참고할 정보를 보여 줍니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>차갑지 않은 파란색</h4>
+            <div class="t">
+              <p>메인 색은 Primary Blue(#5186C5)입니다. 의료 앱다운 신뢰감을 주면서 너무 차갑지 않은 색을 골랐습니다. 중요한 정보는 글자와 아이콘을 함께 보여 주고, 버튼을 누른 결과가 화면에 바로 보이도록 했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Primary Blue #5186C5</b></div>
+              <div class="s2">
+                <p>앱 전체의 기본 색입니다. 병원 앱에서 흔한 흰색보다 편안한 느낌을 주려고 했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Dark Blue #2E5DA8</b></div>
+              <div class="s2">
+                <p>헤더와 주요 버튼에 씁니다. 메인 색보다 어두워서 중요한 요소가 눈에 잘 띕니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>로고와 앱 화면</h4>
+            <div class="li">
+              <div><b class="h">실시간 자막 UI</b></div>
+              <div class="s2">
+                <p>진료 중 의사의 말을 글자로 보여 주는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">의료 자료 아카이브</b></div>
+              <div class="s2">
+                <p>처방전과 검사 결과를 다시 볼 수 있는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">수어 통역 연결</b></div>
+              <div class="s2">
+                <p>수어 통역사와 연결하는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">AI 건강 진단</b></div>
+              <div class="s2">
+                <p>증상을 입력하고 참고 정보를 보는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">브랜드 아이덴티티</b></div>
+              <div class="s2">
+                <p>로고, 색, 글꼴입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">앱 프로토타입</b></div>
+              <div class="s2">
+                <p>진료 접수부터 진료가 끝날 때까지의 흐름입니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>사용자가 겪는 상황을 이해하는 데 시간이 많이 걸렸습니다.</p>
+              <p>청각장애인이 병원에서 어떤 순간에 막히는지 하나씩 정리하면서, 자막 외에도 진료 기록 다시 보기와 수어 통역이 함께 필요하다는 걸 알게 됐습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="hangyeol.html">
+        <div class="im"><img src="img/thumb-hangyeol.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>한결</b></div>
+        <p class="s2">노인 미술치료 프로그램 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/forcare.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-
-

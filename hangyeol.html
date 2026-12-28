@@ -1,813 +1,373 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>한결 | Jang Hoon Min</title>
-  <meta name="description" content="한결 | 노인 미술치료 브랜드 아이덴티티 케이스 스터디" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
-  <style>
-    /* ═══════════════════════════════════════════════
-       CASE STUDY: 한결
-       12-col · 80px margin · 24px gutter · Pretendard
-    ═══════════════════════════════════════════════ */
-
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    :root {
-      --hg:      #0086C9;
-      --hg-lt:   #E8F5FC;
-      --hg-dk:   #00489D;
-      --hg-cr:   #FFF5E0;
-      --hg-05:   rgba(0, 134, 201, 0.07);
-      --hg-10:   rgba(0, 134, 201, 0.13);
-      --hg-off:  #F7FAFE;
-      --hg-t1:   #111111;
-      --hg-t2:   #444444;
-      --hg-t3:   #999999;
-      --hg-bdr:  #D6E8F5;
-      --hg-pad:  80px;
-      --hg-gap:  24px;
-      --hg-sec:  80px;
-      --hg-blk:  40px;
-      --hg-el:   16px;
-      --hg-font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    }
-    html.dark-mode {
-      --hg-t1:  #FFFFFF;
-      --hg-t2:  #D6E8F5;
-      --hg-t3:  rgba(255, 255, 255, 0.6);
-      --hg-bdr: rgba(255, 255, 255, 0.1);
-      --hg-off: #0C1527;
-      --hg-cr:  #1A1204;
-    }
-    html.dark-mode .hg-imgblk__bar { background: var(--hg-off); }
-    html.dark-mode .hg-value       { background: var(--hg-off); }
-
-    /* ── Wrapper ────────────────────────────────── */
-    .hg {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding-left: var(--hg-pad);
-      padding-right: var(--hg-pad);
-    }
-
-    /* ── Section ────────────────────────────────── */
-    .hg-sec {
-      padding-top: var(--hg-sec);
-      padding-bottom: var(--hg-sec);
-      border-top: 1px solid var(--hg-bdr);
-    }
-    .hg-sec--off { background: var(--hg-off); }
-    .hg-sec--cr  { background: var(--hg-cr); }
-
-    /* ── Label ──────────────────────────────────── */
-    .hg-lbl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--hg);
-      margin-bottom: var(--hg-blk);
-    }
-    .hg-lbl__bar { width: 20px; height: 1px; background: var(--hg); flex-shrink: 0; }
-    .hg-lbl--dark { color: var(--hg-t1); }
-    .hg-lbl--dark .hg-lbl__bar { background: var(--hg-t1); }
-
-    /* ── Type ───────────────────────────────────── */
-    .hg-h1 {
-      font-size: 36px; font-weight: 700;
-      line-height: 1.28; letter-spacing: -0.025em;
-      color: var(--hg-t1);
-    }
-    .hg-lead {
-      font-size: 20px; font-weight: 500;
-      line-height: 1.65; letter-spacing: -0.015em;
-      color: var(--hg-t1);
-    }
-    .hg-body {
-      font-size: 16px; font-weight: 400;
-      line-height: 1.85; color: var(--hg-t2);
-    }
-    .hg-body + .hg-body { margin-top: var(--hg-el); }
-    .hg-body strong { font-weight: 600; color: var(--hg-t1); }
-    .hg-body em { font-style: normal; color: var(--hg); font-weight: 600; }
-    .hg-cap { font-size: 13px; color: var(--hg-t3); line-height: 1.6; }
-
-    /* ── Spacing ────────────────────────────────── */
-    .mt-blk { margin-top: var(--hg-blk); }
-    .mt-el  { margin-top: var(--hg-el); }
-
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
-    .hg-hero {
-      padding-top: calc(var(--nav-h, 64px) + 80px);
-      padding-bottom: var(--hg-sec);
-      border-bottom: 1px solid var(--hg-bdr);
-      background: var(--hg-off);
-    }
-    .hg-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--hg-t3);
-      text-decoration: none; margin-bottom: var(--hg-blk);
-      transition: color 0.2s;
-    }
-    .hg-back:hover { color: var(--hg-t1); }
-
-    .hg-hero__eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--hg); margin-bottom: 32px;
-    }
-    .hg-hero__eyebrow-rule { width: 18px; height: 1px; background: var(--hg); }
-    .hg-hero__eyebrow-yr   { color: var(--hg-t3); }
-
-    .hg-hero__title {
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
-      color: var(--hg); margin-bottom: 28px;
-    }
-    .hg-hero__title span { color: inherit; }
-    .hg-hero__sub {
-      font-size: 18px; font-weight: 400;
-      line-height: 1.7; color: var(--hg-t2); max-width: 560px;
-    }
-
-    .hg-meta {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--hg-bdr); margin-top: var(--hg-blk);
-    }
-    .hg-meta__item { padding: 20px 0; }
-    .hg-meta__item + .hg-meta__item { padding-left: 24px; border-left: 1px solid var(--hg-bdr); }
-    .hg-meta__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--hg-t3); margin-bottom: 8px;
-    }
-    .hg-meta__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--hg-t1); }
-
-    /* ════════════════════════════════════════════
-       IMAGES
-    ════════════════════════════════════════════ */
-    .hg-cover { width: 100%; line-height: 0; }
-    .hg-cover img { display: block; width: 100%; height: auto; }
-
-    .hg-imgblk { background: var(--hg-off); }
-    .hg-imgblk__bar {
-      background: #fff; border-top: 1px solid var(--hg-bdr); border-bottom: 1px solid var(--hg-bdr);
-    }
-    .hg-imgblk__inner {
-      display: flex; align-items: center; gap: 16px;
-      padding-top: 14px; padding-bottom: 14px;
-    }
-    .hg-imgblk__name {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--hg-t3); white-space: nowrap;
-    }
-    .hg-imgblk__rule { flex: 1; height: 1px; background: var(--hg-bdr); }
-    .hg-imgblk img { display: block; width: 100%; height: auto; }
-
-    /* ════════════════════════════════════════════
-       INSIGHT CALLOUT
-    ════════════════════════════════════════════ */
-    .hg-insight {
-      border-left: none;
-      padding: 24px 32px;
-      background: var(--hg-05);
-      margin-top: var(--hg-blk);
-      margin-bottom: var(--hg-blk);
-    }
-    .hg-insight__txt {
-      font-size: 19px; font-weight: 600;
-      line-height: 1.65; letter-spacing: -0.02em; color: var(--hg-t1);
-    }
-    .hg-insight__txt em { font-style: normal; color: var(--hg); }
-
-    /* ════════════════════════════════════════════
-       OBSERVATION LIST
-    ════════════════════════════════════════════ */
-    .hg-obs { margin-top: var(--hg-blk); display: flex; flex-direction: column; }
-    .hg-ob {
-      padding: 28px 0; border-bottom: 1px solid var(--hg-bdr);
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
-    }
-    .hg-ob:first-child { border-top: 1px solid var(--hg-bdr); }
-    .hg-ob__n {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--hg-t3); padding-top: 2px;
-    }
-    .hg-ob__title {
-      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
-      color: var(--hg-t1); margin-bottom: 8px;
-    }
-    .hg-ob__body { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--hg-t2); }
-
-    /* ════════════════════════════════════════════
-       MOTIFS / CONCEPT GRID
-    ════════════════════════════════════════════ */
-    .hg-motifs {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--hg-blk);
-    }
-    .hg-motif {
-      background: var(--hg-off);
-      padding: 2rem 1.8rem;
-      border-top: 1px solid rgba(128,128,128,0.25);
-    }
-    .hg-motif__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--hg-t3); margin-bottom: 0.8rem;
-    }
-    .hg-motif__name { font-size: 1.05rem; font-weight: 700; color: var(--hg-t1); margin-bottom: 0.25rem; }
-    .hg-motif__kw { font-size: 0.72rem; font-weight: 700; color: var(--hg); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
-    .hg-motif__desc { font-size: 0.85rem; color: var(--hg-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       BRAND VALUES GRID (3-col)
-    ════════════════════════════════════════════ */
-    .hg-values {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--hg-blk);
-    }
-    .hg-value {
-      background: #fff; padding: 2rem 1.8rem;
-      border-top: 1px solid var(--hg-bdr);
-    }
-    .hg-value__num {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--hg); margin-bottom: 0.8rem;
-    }
-    .hg-value__name { font-size: 1rem; font-weight: 700; color: var(--hg-t1); margin-bottom: 0.5rem; }
-    .hg-value__desc { font-size: 0.875rem; color: var(--hg-t2); line-height: 1.75; }
-
-    /* ════════════════════════════════════════════
-       COLOR SWATCHES
-    ════════════════════════════════════════════ */
-    .hg-swatches { display: flex; gap: 2px; margin-top: var(--hg-blk); }
-    .hg-sw {
-      flex: 1; min-height: 80px; display: flex; align-items: flex-end;
-      padding: 0.75rem 1rem;
-    }
-    .hg-sw__label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; }
-
-    .hg-color-notes {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 2px; margin-top: 2px;
-    }
-    .hg-cn {
-      background: var(--hg-off); padding: 1.5rem 1.8rem;
-    }
-    .hg-cn__dot {
-      width: 10px; height: 10px; border-radius: 50%; margin-bottom: 0.8rem;
-    }
-    .hg-cn__name { font-size: 0.9rem; font-weight: 700; color: var(--hg-t1); margin-bottom: 0.3rem; }
-    .hg-cn__why  { font-size: 0.82rem; color: var(--hg-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       OUTCOMES
-    ════════════════════════════════════════════ */
-    .hg-outcomes {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2px; margin-top: var(--hg-blk);
-    }
-    .hg-outcome {
-      background: var(--hg-off); padding: 2rem 1.6rem;
-    }
-    .hg-outcome__icon {
-      font-size: 1.3rem; font-weight: 600; color: var(--hg); margin-bottom: 0.8rem; display: block;
-    }
-    .hg-outcome__title { font-size: 0.95rem; font-weight: 700; color: var(--hg-t1); margin-bottom: 0.4rem; }
-    .hg-outcome__desc  { font-size: 0.82rem; color: var(--hg-t2); line-height: 1.7; }
-
-    /* ════════════════════════════════════════════
-       REFLECTION
-    ════════════════════════════════════════════ */
-    .hg-reflection {
-      background: var(--hg-dk); padding: 64px var(--hg-pad); text-align: left;
-    }
-    .hg-reflection__lbl {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 28px;
-    }
-    .hg-reflection__txt {
-      font-size: clamp(22px, 3vw, 32px); font-weight: 600;
-      line-height: 1.6; letter-spacing: -0.025em; color: #fff; max-width: 720px;
-    }
-    .hg-reflection__txt em { font-style: normal; color: rgba(232,245,252,0.75); }
-    .hg-reflection__note {
-      font-size: 14px; font-weight: 400; line-height: 1.8;
-      color: rgba(255,255,255,0.45); margin-top: 24px; max-width: 560px;
-    }
-
-    /* ════════════════════════════════════════════
-       CREDITS + NEXT
-    ════════════════════════════════════════════ */
-    .hg-credits {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--hg-bdr);
-    }
-    .hg-cred { padding: 24px 0; }
-    .hg-cred + .hg-cred { padding-left: 24px; border-left: 1px solid var(--hg-bdr); }
-    .hg-cred__dt {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--hg-t3); margin-bottom: 8px;
-    }
-    .hg-cred__dd { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--hg-t1); }
-    .hg-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--hg-bdr); padding-top: 28px;
-    }
-    .hg-next__lbl {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--hg-t3); margin-bottom: 12px;
-    }
-    .hg-next__link {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s;
-    }
-    .hg-next__link--prev { font-size: 20px; color: var(--hg-t3); }
-    .hg-next__link--prev:hover { color: var(--hg-t1); }
-    .hg-next__link--next { font-size: 28px; color: var(--hg-t1); }
-    .hg-next__link--next:hover { color: var(--hg); }
-    .hg-next__arrow { transition: transform 0.2s; }
-    .hg-next__link--next:hover .hg-next__arrow { transform: translateX(5px); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      :root { --hg-pad: 48px; }
-      .hg-color-notes { grid-template-columns: 1fr; }
-      .hg-motifs      { grid-template-columns: 1fr 1fr; }
-      .hg-values      { grid-template-columns: 1fr 1fr; }
-      .hg-outcomes    { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      :root { --hg-pad: 24px; --hg-sec: 56px; --hg-blk: 32px; }
-      .hg-hero { padding-top: calc(var(--nav-h, 64px) + 2.5rem); }
-      .hg-hero__title { font-size: clamp(44px, 14vw, 72px); }
-      .hg-meta        { grid-template-columns: 1fr 1fr; }
-      .hg-meta__item:nth-child(3) { border-left: none; padding-left: 0; }
-      .hg-motifs      { grid-template-columns: 1fr; }
-      .hg-values      { grid-template-columns: 1fr; }
-      .hg-outcomes    { grid-template-columns: 1fr; }
-      .hg-credits     { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hg-bdr); }
-      .hg-cred        { padding: 18px; }
-      .hg-cred + .hg-cred { border-left: none; }
-      .hg-reflection  { padding: 40px 24px; }
-      .hg-reflection__txt { font-size: 20px; }
-      .hg-swatches    { flex-direction: column; }
-      .hg-next__link--next { font-size: 20px; }
-      .hg-insight     { padding: 20px 24px; }
-      .hg-insight__txt { font-size: 17px; }
-      .hg-color-notes { grid-template-columns: 1fr; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .hg-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .hg-insight::before, .hg-insight::after { display: none !important; }
-    .hg-insight__label { display: none !important; }
-    .hg-insight__txt, .hg-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .hg-insight__txt em, .hg-insight__text em, .hg-insight__txt strong, .hg-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .hg-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .hg-outcome, .hg-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .hg-outcome::before, .hg-out::before, .hg-outcome::after, .hg-out::after { display: none !important; }
-    .hg-outcome > *, .hg-out > * { grid-column: 2; margin: 0 !important; }
-    .hg-outcome .hg-outcome__title, .hg-out .hg-outcome__title, .hg-outcome .hg-out__h, .hg-out .hg-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .hg-outcome .hg-out__lbl, .hg-out .hg-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .hg-outcome .hg-outcome__label, .hg-out .hg-outcome__label { display: none !important; }
-    .hg-outcome .hg-outcome__desc, .hg-out .hg-outcome__desc, .hg-outcome .hg-outcome__body, .hg-out .hg-outcome__body, .hg-outcome .hg-out__body, .hg-out .hg-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .hg-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .hg-reflection::before, .hg-reflection::after { display: none !important; }
-    .hg-reflection__inner { max-width: 720px; }
-    .hg-reflection__label, .hg-reflection__lbl { color: var(--t3) !important; }
-    .hg-reflection__quote, .hg-reflection__txt, .hg-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .hg-reflection__quote em, .hg-reflection__txt em, .hg-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .hg-reflection__quote::before, .hg-reflection__quote::after, .hg-reflection__txt::before, .hg-reflection__txt::after { content: none !important; display: none !important; }
-    .hg-reflection__body, .hg-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .hg-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .hg-outcome, .hg-out { grid-template-columns: 1fr; }
-      .hg-outcome .hg-outcome__title, .hg-out .hg-outcome__title, .hg-outcome .hg-out__h, .hg-out .hg-out__h { grid-row: auto; }
-      .hg-outcome > *, .hg-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="forcare.html" class="proj-pager__link">← Forcare</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="neulpureun.html" class="proj-pager__link">Neulpureun →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"  class="mobile-link">About</a></li>
-      <li><a href="profile.html"      class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"   class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards" class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       HERO
-  ════════════════════════════════════════════ -->
-  <header class="hg-hero">
-    <div class="hg">
-      <a href="forcare.html" class="hg-back">← Forcare</a>
-
-      <div class="hg-hero__eyebrow">
-        <span>Branding Design</span>
-        <span class="hg-hero__eyebrow-yr">&ensp;2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>한결, Jang Hoon Min</title>
+    <meta name="description" content="노인 미술치료를 위한 브랜드 아이덴티티입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="한결, Jang Hoon Min">
+    <meta property="og:description" content="노인 미술치료를 위한 브랜드 아이덴티티입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-hangyeol.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#0086C9" data-page="hangyeol">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
 
-      <h1 class="hg-hero__title">
-        한<span>결</span>
-      </h1>
-      <p class="hg-hero__sub">
-        노인 미술치료를 위한<br />
-        브랜드 아이덴티티
-      </p>
-
-      <div class="hg-meta">
-        <div class="hg-meta__item">
-          <p class="hg-meta__dt">Role</p>
-          <p class="hg-meta__dd">Brand Designer</p>
-        </div>
-        <div class="hg-meta__item">
-          <p class="hg-meta__dt">Client</p>
-          <p class="hg-meta__dd">Academic Project</p>
-        </div>
-        <div class="hg-meta__item">
-          <p class="hg-meta__dt">Year</p>
-          <p class="hg-meta__dd">2024</p>
-        </div>
-        <div class="hg-meta__item">
-          <p class="hg-meta__dt">Scope</p>
-          <p class="hg-meta__dd">Logo, Identity, Collateral</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Cover -->
-  <div class="hg-cover">
-    <img src="메인 이미지/7. 한결/한결 (1).webp" alt="한결 main visual" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       01 BACKGROUND
-  ════════════════════════════════════════════ -->
-  <section class="hg-sec">
-    <div class="hg">
-      <div class="hg-lbl">Background</div>
-
-      <p class="hg-lead">
-        노인 미술치료를<br />
-        더 많은 사람에게 알리기 위한 브랜드입니다.
-      </p>
-
-      <p class="hg-body mt-blk">
-        최근 10년 사이 60세 이상 정신질환자가 81% 늘었습니다.
-        은퇴 후 자녀가 독립하고 일을 그만두면서 대화할 사람이 줄어드는 경우가 많습니다.
-        미술치료는 말로 표현하기 어려운 감정을 그림으로 꺼낼 수 있는 방법이지만, 아직 잘 알려지지 않았습니다.
-      </p>
-
-      <div class="hg-insight">
-        <p class="hg-insight__txt">
- 말로 하기 어려운 감정을 그림으로 표현할 수 있습니다.
- </p>
-      </div>
-
-      <div class="hg-obs">
-        <div class="hg-ob">
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
           <div>
-            <p class="hg-ob__title">은퇴 후 관계가 줄어듭니다</p>
-            <p class="hg-ob__body">
-              일상적으로 대화할 사람이 줄면서 외로움을 느끼고, 이것이 우울감으로 이어지기도 합니다.
-            </p>
+            <h1 style="--ink-x:-0.5px">한결</h1>
+            <p>노인 미술치료를 위한 브랜드 아이덴티티입니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
-        <div class="hg-ob">
-          <div>
-            <p class="hg-ob__title">감정을 말로 꺼내기 어렵습니다</p>
-            <p class="hg-ob__body">
-              속마음을 말로 털어놓는 데 익숙하지 않은 어르신이 많습니다. 미술치료는 그림으로 감정을 표현할 수 있게 돕습니다.
-            </p>
-          </div>
-        </div>
-        <div class="hg-ob">
-          <div>
-            <p class="hg-ob__title">믿고 찾을 브랜드가 없습니다</p>
-            <p class="hg-ob__body">
-              심리 상담은 시작하기 부담스럽고, 미술치료는 아직 잘 알려지지 않아 찾는 사람이 적습니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-hangyeol.webp" aria-label="한결 크게 보기"><img src="img/thumb-hangyeol.webp" alt="한결" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- Identity Image -->
-  <div class="hg-imgblk">
-    <div class="hg-imgblk__bar">
-      <div class="hg">
-        <div class="hg-imgblk__inner">
-          <span class="hg-imgblk__name">Identity System</span>
-        </div>
-      </div>
-    </div>
-    <div class="hg">
-      <img src="메인 이미지/7. 한결/한결2.webp" alt="한결 identity system" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       02 CONCEPT
-  ════════════════════════════════════════════ -->
-  <section class="hg-sec hg-sec--off">
-    <div class="hg">
-      <div class="hg-lbl">Concept</div>
-
-      <p class="hg-lead">
-        '한결같다'에서<br />
-        가져온 이름
-      </p>
-
-      <p class="hg-body mt-blk">
-        '한결'은 '한결같다'에서 가져온 이름으로, 변함없이 곁에 있는 돌봄을 뜻합니다.
-        로고의 물결선은 치유의 흐름을, 붓글씨 느낌의 로고타입은 손으로 그리는 미술치료를 나타냅니다.
-      </p>
-
-      <div class="hg-motifs">
-        <div class="hg-motif">
-          <p class="hg-motif__name">물결</p>
-          <p class="hg-motif__kw">치유, Healing</p>
-          <p class="hg-motif__desc">
-            계속 이어지는 치료 과정을 뜻합니다.
-          </p>
-        </div>
-        <div class="hg-motif">
-          <p class="hg-motif__name">붓</p>
-          <p class="hg-motif__kw">표현, Expression</p>
-          <p class="hg-motif__desc">
-            그림으로 감정을 표현하는 미술치료를 뜻합니다.
-          </p>
-        </div>
-        <div class="hg-motif">
-          <p class="hg-motif__name">원</p>
-          <p class="hg-motif__kw">연결, Connection</p>
-          <p class="hg-motif__desc">
-            함께 모여 그림을 그리는 시간을 뜻합니다.
-          </p>
-        </div>
-      </div>
-
-      <p class="hg-body mt-blk">
-        브랜드가 전하려는 세 가지 가치입니다.
-      </p>
-
-      <div class="hg-values">
-        <div class="hg-value">
-          <p class="hg-value__name">사회적 교류</p>
-          <p class="hg-value__desc">
-            함께 그림을 그리며 다른 사람과 이야기를 나눕니다.
-          </p>
-        </div>
-        <div class="hg-value">
-          <p class="hg-value__name">자기표현</p>
-          <p class="hg-value__desc">
-            색을 고르고 선을 그으며 말로 하기 어려운 감정을 표현합니다.
-          </p>
-        </div>
-        <div class="hg-value">
-          <p class="hg-value__name">정서적 안정</p>
-          <p class="hg-value__desc">
-            꾸준히 참여하며 마음의 안정을 찾습니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Brand Collateral Image -->
-  <div class="hg-imgblk">
-    <div class="hg-imgblk__bar">
-      <div class="hg">
-        <div class="hg-imgblk__inner">
-          <span class="hg-imgblk__name">Brand Collateral</span>
-        </div>
-      </div>
-    </div>
-    <div class="hg">
-      <img src="메인 이미지/7. 한결/한결 (3).webp" alt="한결 brand collateral" />
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       03 VISUAL SYSTEM
-  ════════════════════════════════════════════ -->
-  <section class="hg-sec">
-    <div class="hg">
-      <div class="hg-lbl">Visual System</div>
-
-      <p class="hg-lead">
-        하늘색과<br />
-        크림색
-      </p>
-
-      <p class="hg-body mt-blk">
-        메인 색은 Sky Blue(#0086C9), 배경색은 Cream(#FFF5E0)입니다. 신뢰감을 주는 파랑에 따뜻한 크림색을 더해 병원 같은 딱딱한 느낌을 줄였습니다.
-      </p>
-
-      <div class="hg-swatches">
-        <div class="hg-sw" style="background:#0086C9;">
-          <span class="hg-sw__label" style="color:rgba(255,255,255,0.9);">#0086C9  Sky Blue</span>
-        </div>
-        <div class="hg-sw" style="background:#FFF5E0; border:1px solid rgba(0,0,0,0.06);">
-          <span class="hg-sw__label" style="color:#0086C9;">#FFF5E0  Cream</span>
-        </div>
-        <div class="hg-sw" style="background:#00489D;">
-          <span class="hg-sw__label" style="color:rgba(255,255,255,0.9);">#00489D  Deep Navy</span>
-        </div>
-        <div class="hg-sw" style="background:#111111;">
-          <span class="hg-sw__label" style="color:rgba(255,255,255,0.7);">#111111  Dark</span>
-        </div>
-        <div class="hg-sw" style="background:#F7FAFE; border:1px solid rgba(0,0,0,0.06);">
-          <span class="hg-sw__label" style="color:#999;">#F7FAFE  Off White</span>
-        </div>
-      </div>
-
-      <div class="hg-color-notes">
-        <div class="hg-cn">
-          <div class="hg-cn__dot" style="background:#0086C9;"></div>
-          <p class="hg-cn__name">Sky Blue #0086C9</p>
-          <p class="hg-cn__why">
-            로고와 주요 요소에 쓰는 메인 색입니다. 맑은 하늘을 떠올리게 하는 밝은 파랑을 골랐습니다.
-          </p>
-        </div>
-        <div class="hg-cn">
-          <div class="hg-cn__dot" style="background:#FFF5E0;"></div>
-          <p class="hg-cn__name">Cream #FFF5E0</p>
-          <p class="hg-cn__why">
-            배경색입니다. 흰색보다 따뜻한 느낌을 줍니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mockup Image -->
-  <div class="hg-imgblk">
-    <div class="hg-imgblk__bar">
-      <div class="hg">
-        <div class="hg-imgblk__inner">
-          <span class="hg-imgblk__name">Mockup Collection</span>
-        </div>
-      </div>
-    </div>
-    <img src="메인 이미지/7. 한결/한결 (4).webp" alt="한결 mockup collection" />
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       04 OUTCOME
-  ════════════════════════════════════════════ -->
-  <section class="hg-sec hg-sec--off">
-    <div class="hg">
-      <div class="hg-lbl">Outcome</div>
-
-      <p class="hg-lead">
-        일상에서 보는 매체에<br />
-        브랜드를 적용했습니다.
-      </p>
-
-      <p class="hg-body mt-blk">
-        미술치료를 모르는 사람도 자연스럽게 브랜드를 접할 수 있도록,
-        버스 정류장 포스터, 달력, 명함, 사인물처럼 일상에서 보는 매체에 적용했습니다.
-      </p>
-
-      <div class="hg-outcomes">
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">버스 정류장 포스터</p>
-          <p class="hg-outcome__desc">오가는 길에 브랜드를 볼 수 있도록 만들었습니다.</p>
-        </div>
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">달력</p>
-          <p class="hg-outcome__desc">치료 일정을 적어 둘 수 있는 달력입니다.</p>
-        </div>
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">명함</p>
-          <p class="hg-outcome__desc">치료사가 사용하는 명함입니다.</p>
-        </div>
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">사인물</p>
-          <p class="hg-outcome__desc">치료 공간 안팎에 두는 안내 사인입니다.</p>
-        </div>
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">로고 시스템</p>
-          <p class="hg-outcome__desc">물결, 붓, 원을 합친 로고입니다. 흑백과 컬러 버전이 있습니다.</p>
-        </div>
-        <div class="hg-outcome">
-          <p class="hg-outcome__title">브랜드 가이드</p>
-          <p class="hg-outcome__desc">색, 글꼴, 여백 규칙을 정리했습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════
-       REFLECTION
-  ════════════════════════════════════════════ -->
-  <div class="hg-reflection">
-    <div class="hg">
-      <p class="hg-reflection__lbl">Design Reflection</p>
-      <p class="hg-reflection__txt">
- 어르신이 보기 편한 디자인을 고민한 프로젝트였습니다.
- </p>
-      <p class="hg-reflection__note">
-        글자 크기, 색 대비, 따뜻한 인상 사이에서 균형을 맞추는 연습이 됐습니다.
-      </p>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════
-       CREDITS
-  ════════════════════════════════════════════ -->
-  <section class="hg-sec">
-    <div class="hg">
-      <div class="hg-credits">
-        <div class="hg-cred"><p class="hg-cred__dt">Project</p><p class="hg-cred__dd">한결</p></div>
-        <div class="hg-cred"><p class="hg-cred__dt">Year</p><p class="hg-cred__dd">2024</p></div>
-        <div class="hg-cred"><p class="hg-cred__dt">Role</p><p class="hg-cred__dd">Brand Designer</p></div>
-        <div class="hg-cred"><p class="hg-cred__dt">Tools</p><p class="hg-cred__dd">Illustrator, Photoshop</p></div>
-      </div>
-
-      <div class="hg-next">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="hg-next__lbl">Previous</p>
-          <a href="forcare.html" class="hg-next__link hg-next__link--prev">← For Care</a>
+          <dt>과제</dt>
+          <dd>노인 미술치료는 도움이 되지만 아직 잘 알려지지 않았습니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="hg-next__lbl">Next Project</p>
-          <a href="neulpureun.html" class="hg-next__link hg-next__link--next">
-            늘푸른 <span class="hg-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>버스 정류장, 달력, 명함처럼 일상에서 보는 매체로 브랜드를 알립니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>이름, 로고, 포스터, 달력, 사인물</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop</dd>
+        </div>
+      </dl>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">최근 10년 사이 60세 이상 정신질환자가 81% 늘었습니다</p>
+            <p>노인의 정신 건강을 돌볼 방법이 필요하다고 봤습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="hb">
+            <div><span><b>60대</b></span><i style="--v:0.7"></i><em>70%</em></div>
+            <div><span><b>70대</b></span><i style="--v:0.83"></i><em>83%</em></div>
+            <div class=k><span><b>60세 이상 전체</b></span><i style="--v:0.81"></i><em>81%</em></div>
+          </div>
+          <p class="src">10년 전 대비 정신질환자 수 증가율</p>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>미술치료는 노인의 인지 기능을 높이고 정서를 안정시키는 데 도움이 된다고 알려져 있습니다. 이 효과를 일상에서 쉽게 접하도록 노인 미술치료 브랜드를 만들었습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>노인 인구 증가</span> <i>+</i> <span>정신적 문제</span></p>
+            <ol>
+              <li>사회적 교류</li>
+              <li>자기표현</li>
+              <li>정서적 안정</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>한결같이 이어진다는 이름의 뜻을 물결 모양의 획으로 표현했습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.23810" style="--n:510;--t:97;--b:500;--a:#ee6a2c;--sl:#0086c9">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>기준선 4</i><i>앵커 223</i><i>100 : 77.7</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>파도</b><span>유연한 생각</span></li>
+          <li><b>붓질</b><span>손으로 그리는 미술치료</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>파도와 붓질, 바람에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>파도</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>붓질</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>바람</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#0086C9">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#0086C9" aria-pressed="true" aria-label="배경색 Sky Blue"><i style="background:#0086C9"></i>Sky Blue</button>
+                <button class="hx" data-copy="#0086C9" aria-label="#0086C9 복사">#0086C9</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFF5E0" aria-pressed="false" aria-label="배경색 Cream"><i style="background:#FFF5E0"></i>Cream</button>
+                <button class="hx" data-copy="#FFF5E0" aria-label="#FFF5E0 복사">#FFF5E0</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#00489D" aria-pressed="false" aria-label="배경색 Deep Navy"><i style="background:#00489D"></i>Deep Navy</button>
+                <button class="hx" data-copy="#00489D" aria-label="#00489D 복사">#00489D</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#111111" aria-pressed="false" aria-label="배경색 Dark"><i style="background:#111111"></i>Dark</button>
+                <button class="hx" data-copy="#111111" aria-label="#111111 복사">#111111</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#F7FAFE" aria-pressed="false" aria-label="배경색 Off White"><i style="background:#F7FAFE"></i>Off White</button>
+                <button class="hx" data-copy="#F7FAFE" aria-label="#F7FAFE 복사">#F7FAFE</button>
+              </div>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="버스 정류장 포스터 크게 보기"><img src="img/hangyeol-1.webp" alt="버스 정류장 포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="사인물 크게 보기"><img src="img/hangyeol-2.webp" alt="사인물" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="달력 크게 보기"><img src="img/hangyeol-3.webp" alt="달력" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="봉투와 명함 크게 보기"><img src="img/hangyeol-4.webp" alt="봉투와 명함" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="인쇄물 모음 크게 보기"><img src="img/hangyeol-5.webp" alt="인쇄물 모음" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="노트 크게 보기"><img src="img/hangyeol-6.webp" alt="노트" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>노인 미술치료를 더 많은 사람에게 알리기 위한 브랜드입니다</h4>
+            <div class="t">
+              <p>최근 10년 사이 60세 이상 정신질환자가 81% 늘었습니다. 은퇴 후 자녀가 독립하고 일을 그만두면서 대화할 사람이 줄어드는 경우가 많습니다. 미술치료는 말로 표현하기 어려운 감정을 그림으로 꺼낼 수 있는 방법이지만, 아직 잘 알려지지 않았습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">은퇴 후 관계가 줄어듭니다</b></div>
+              <div class="s2">
+                <p>일상적으로 대화할 사람이 줄면서 외로움을 느끼고, 이것이 우울감으로 이어지기도 합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">감정을 말로 꺼내기 어렵습니다</b></div>
+              <div class="s2">
+                <p>속마음을 말로 털어놓는 데 익숙하지 않은 어르신이 많습니다. 미술치료는 그림으로 감정을 표현할 수 있게 돕습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">믿고 찾을 브랜드가 없습니다</b></div>
+              <div class="s2">
+                <p>심리 상담은 시작하기 부담스럽고, 미술치료는 아직 잘 알려지지 않아 찾는 사람이 적습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>콘셉트</h3>
+          <div class="s3">
+            <h4>'한결같다'에서 가져온 이름</h4>
+            <div class="t">
+              <p>'한결'은 '한결같다'에서 가져온 이름으로, 변함없이 곁에 있는 돌봄을 뜻합니다. 로고의 물결선은 치유의 흐름을, 붓글씨 느낌의 로고타입은 손으로 그리는 미술치료를 나타냅니다.</p>
+            </div>
+            <div class="t">
+              <p>미술치료에서 얻을 수 있는 것들입니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">사회적 교류</b></div>
+              <div class="s2">
+                <p>함께 그림을 그리며 다른 사람과 이야기를 나눕니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">자기표현</b></div>
+              <div class="s2">
+                <p>색을 고르고 선을 그으며 말로 하기 어려운 감정을 표현합니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">정서적 안정</b></div>
+              <div class="s2">
+                <p>꾸준히 참여하며 마음의 안정을 찾습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>하늘색과 크림색</h4>
+            <div class="t">
+              <p>메인 색은 Sky Blue(#0086C9), 배경색은 Cream(#FFF5E0)입니다. 신뢰감을 주는 파랑에 따뜻한 크림색을 더해 병원 같은 딱딱한 느낌을 줄였습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">Sky Blue #0086C9</b></div>
+              <div class="s2">
+                <p>로고와 주요 요소에 쓰는 메인 색입니다. 맑은 하늘을 떠올리게 하는 밝은 파랑을 골랐습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">Cream #FFF5E0</b></div>
+              <div class="s2">
+                <p>배경색입니다. 흰색보다 따뜻한 느낌을 줍니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <h4>일상에서 보는 매체에 브랜드를 적용했습니다</h4>
+            <div class="t">
+              <p>미술치료를 모르는 사람도 브랜드를 접할 수 있도록, 버스 정류장 포스터, 달력, 명함, 사인물처럼 일상에서 보는 매체에 적용했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">버스 정류장 포스터</b></div>
+              <div class="s2">
+                <p>오가는 길에 브랜드를 볼 수 있도록 만들었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">달력</b></div>
+              <div class="s2">
+                <p>치료 일정을 적어 둘 수 있는 달력입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">명함</b></div>
+              <div class="s2">
+                <p>치료사가 사용하는 명함입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">사인물</b></div>
+              <div class="s2">
+                <p>치료 공간 안팎에 두는 안내 사인입니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">로고 시스템</b></div>
+              <div class="s2">
+                <p>파도, 붓질, 바람을 합친 로고입니다. 흑백과 컬러 버전이 있습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">브랜드 가이드</b></div>
+              <div class="s2">
+                <p>색, 글꼴, 여백 규칙을 정리했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>어르신이 보기 편한 디자인을 고민한 프로젝트였습니다.</p>
+              <p>글자 크기, 색 대비, 따뜻한 인상 사이에서 균형을 맞추는 연습이 됐습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="neulpureun.html">
+        <div class="im"><img src="img/thumb-neulpureun.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>늘푸른</b></div>
+        <p class="s2">은퇴 노인을 위한 복합 문화 공간 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/hangyeol.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
-
-

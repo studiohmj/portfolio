@@ -1,743 +1,373 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>if(localStorage.getItem('portfolio-theme-v2')==="dark")document.documentElement.classList.add("dark-mode");</script>
-  <title>Leporem | Jang Hoon Min</title>
-  <meta name="description" content="Leporem | 시각장애인을 위한 향수 브랜드 아이덴티티" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    em { font-family: inherit; font-style: normal; color: inherit; }
-
-    /* ── Brand tokens ─────────────────────────── */
-    :root {
-      --lp: #F39800;
-      --lp-dim: rgba(243,152,0,0.08);
-    }
-
-    /* ── Container ────────────────────────────── */
-    .lp { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
-
-    /* ── Hero ─────────────────────────────────── */
-    .lp-hero {
-      padding-top: calc(var(--nav-h, 64px) + 5rem);
-      padding-bottom: 5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .lp-back {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--t3); margin-bottom: 4rem;
-      transition: color .2s;
-    }
-    .lp-back:hover { color: var(--lp); }
-    .lp-eyebrow {
-      display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;
-    }
-    .lp-eyebrow__cat {
-      font-size: .65rem; font-weight: 700; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--lp);
-    }
-    .lp-eyebrow__rule { width: 28px; height: 1px; background: var(--border-mid); }
-    .lp-eyebrow__year { font-size: .65rem; color: var(--t3); letter-spacing: .1em; }
-    .lp-h1 {
-      font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 900;
-      letter-spacing: -.055em; line-height: .9; color: var(--lp);
-      margin-bottom: 1.25rem;
-    }
-    .lp-tagline {
-      font-size: clamp(.9rem, 1.3vw, 1.05rem); color: var(--t2);
-      line-height: 1.8; max-width: 520px; margin-bottom: 3.5rem;
-    }
-    .lp-meta {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-    }
-    .lp-meta__item { padding: 1.25rem 1.5rem 1.25rem 0; }
-    .lp-meta__item + .lp-meta__item {
-      border-left: 1px solid var(--border); padding-left: 1.5rem;
-    }
-    .lp-meta__dt {
-      font-size: .56rem; font-weight: 700; letter-spacing: .22em;
-      text-transform: uppercase; color: var(--t3); margin-bottom: .4rem;
-    }
-    .lp-meta__dd { font-size: .875rem; font-weight: 500; color: var(--t1); }
-
-    /* ── Cover image ──────────────────────────── */
-    .lp-cover { width: 100%; line-height: 0; background: var(--bg-alt); }
-    .lp-cover img { width: 100%; height: auto; display: block; }
-
-    /* ── Section base ─────────────────────────── */
-    .lp-section {
-      padding: clamp(4rem, 6vw, 6rem) 0;
-      border-top: 1px solid var(--border);
-    }
-    .lp-section--alt { background: var(--bg-alt); }
-
-    /* ── Section label ────────────────────────── */
-    .lp-label {
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 3.5rem;
-    }
-    .lp-label__num {
-      font-size: .58rem; font-weight: 700; letter-spacing: .18em;
-      color: var(--lp); font-variant-numeric: tabular-nums;
-    }
-    .lp-label__rule { width: 24px; height: 1.5px; background: var(--lp); flex-shrink: 0; }
-    .lp-label__text {
-      font-size: .6rem; font-weight: 700; letter-spacing: .22em;
-      text-transform: uppercase; color: var(--t3);
-    }
-
-    /* ── 12-col grid ─────────────────────────── */
-    .lp-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: 24px;
-    }
-    .lp-aside { grid-column: 1 / 4; }
-    .lp-main  { grid-column: 4 / 13; }
-    .lp-wide  { grid-column: 1 / 13; }
-    .lp-half  { grid-column: span 6; }
-
-    /* ── Aside label block ────────────────────── */
-    .lp-aside-label {
-      font-size: .72rem; font-weight: 700; color: var(--t3);
-      line-height: 1.8;
-    }
-
-    /* ── Body text ────────────────────────────── */
-    .lp-lead {
-      font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600;
-      color: var(--t1); line-height: 1.65; letter-spacing: -.02em;
-      margin-bottom: 1.5rem;
-    }
-    .lp-body {
-      font-size: clamp(.88rem, 1.15vw, 1rem); color: var(--t1);
-      line-height: 1.95; margin-bottom: 1.25rem;
-    }
-    .lp-body:last-child { margin-bottom: 0; }
-    .lp-body strong { color: var(--lp); font-weight: 600; }
-
-    /* ── Observation list ─────────────────────── */
-    .lp-obs { display: flex; flex-direction: column; gap: .75rem; margin: 2rem 0; }
-    .lp-obs__item {
-      display: grid; grid-template-columns: 1fr; gap: 1rem;
-      padding: 1rem 1.25rem; background: var(--lp-dim); border-left: none;
-    }
-    .lp-obs__num {
-      font-size: .6rem; font-weight: 700; color: var(--lp);
-      padding-top: 3px; font-variant-numeric: tabular-nums;
-    }
-    .lp-obs__text { font-size: .9rem; color: var(--t1); line-height: 1.7; }
-
-    /* ── Insight callout ──────────────────────── */
-    .lp-insight {
-      border: 1.5px solid var(--lp); padding: 1.75rem 2rem;
-      margin: 2.5rem 0;
-    }
-    .lp-insight__label {
-      font-size: .56rem; font-weight: 700; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--lp); margin-bottom: .75rem;
-    }
-    .lp-insight__text {
-      font-size: 1.05rem; font-weight: 700; color: var(--t1);
-      line-height: 1.6; letter-spacing: -.02em;
-    }
-
-    /* ── WHY tag ──────────────────────────────── */
-    .lp-decision { margin-bottom: 2.5rem; }
-    .lp-decision__title {
-      font-size: 1rem; font-weight: 700; color: var(--t1);
-      letter-spacing: -.02em; margin-bottom: .5rem;
-    }
-    .lp-decision__body {
-      font-size: .9rem; color: var(--t2); line-height: 1.8;
-      margin-bottom: .75rem;
-    }
-    .lp-why {
-      display: inline-flex; align-items: flex-start; gap: .6rem;
-      background: var(--lp-dim); padding: .75rem 1rem;
-      border-left: none;
-    }
-    .lp-why__tag {
-      font-size: .52rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--lp); padding-top: 3px;
-      white-space: nowrap;
-    }
-    .lp-why__text { font-size: .83rem; color: var(--t1); line-height: 1.7; }
-
-    /* ── Feature grid ─────────────────────────── */
-    .lp-features {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border); margin-top: 2.5rem;
-    }
-    .lp-feature {
-      background: var(--bg); padding: 2rem 1.75rem;
-      display: flex; flex-direction: column; gap: .6rem;
-    }
-    .lp-feature__num {
-      font-size: .58rem; font-weight: 700; letter-spacing: .18em;
-      color: var(--lp);
-    }
-    .lp-feature__title {
-      font-size: 1rem; font-weight: 700; color: var(--t1);
-      letter-spacing: -.02em;
-    }
-    .lp-feature__desc { font-size: .85rem; color: var(--t2); line-height: 1.78; }
-
-    /* ── Color swatch ─────────────────────────── */
-    .lp-swatches { display: flex; flex-direction: column; gap: 1px; margin-top: 2rem; }
-    .lp-swatch {
-      display: flex; align-items: stretch;
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .lp-swatch__block { width: 96px; flex-shrink: 0; }
-    .lp-swatch__body {
-      padding: 1.25rem 1.75rem;
-      display: flex; flex-direction: column; justify-content: center; gap: .2rem;
-    }
-    .lp-swatch__name { font-size: .9rem; font-weight: 700; color: var(--t1); }
-    .lp-swatch__hex { font-size: .65rem; color: var(--t3); letter-spacing: .1em; margin-bottom: .35rem; }
-    .lp-swatch__desc { font-size: .83rem; color: var(--t2); line-height: 1.65; max-width: 420px; }
-
-    /* ── Outcome cards ────────────────────────── */
-    .lp-outcomes {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border); margin-bottom: 2.5rem;
-    }
-    .lp-outcome {
-      background: var(--bg); padding: 2rem 1.75rem;
-    }
-    .lp-outcome__num {
-      font-size: .6rem; font-weight: 700; letter-spacing: .18em;
-      color: var(--lp); margin-bottom: .75rem;
-    }
-    .lp-outcome__title {
-      font-size: 1rem; font-weight: 700; color: var(--t1);
-      letter-spacing: -.02em; margin-bottom: .5rem;
-    }
-    .lp-outcome__desc { font-size: .85rem; color: var(--t2); line-height: 1.78; }
-
-    /* ── Reflection block ─────────────────────── */
-    .lp-reflection {
-      background: var(--lp-dim); padding: 2rem 2.25rem;
-      border-left: none;
-    }
-    .lp-reflection__label {
-      font-size: .56rem; font-weight: 700; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--lp); margin-bottom: .75rem;
-    }
-    .lp-reflection__text {
-      font-size: .95rem; color: var(--t1); line-height: 1.85;
-    }
-
-    /* ── Image block ──────────────────────────── */
-    .lp-imgblock { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .lp-imgblock__bar {
-      display: flex; align-items: center; gap: 1.5rem;
-      padding: .6rem 80px; max-width: 1280px; margin: 0 auto;
-      background: var(--bg); border-bottom: 1px solid var(--border);
-    }
-    .lp-imgblock__name {
-      font-size: .58rem; font-weight: 700; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--t3); white-space: nowrap;
-    }
-    .lp-imgblock__rule { flex: 1; height: 1px; background: var(--border); }
-    .lp-imgblock img { display: block; width: 100%; height: auto; }
-
-    /* ── Credits ──────────────────────────────── */
-    .lp-credits {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-    }
-    .lp-credits__row { padding: 24px 0; }
-    .lp-credits__row + .lp-credits__row { padding-left: 24px; border-left: 1px solid var(--border); }
-    .lp-credits__dt {
-      font-size: .58rem; font-weight: 700; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 8px;
-    }
-    .lp-credits__dd { font-size: .875rem; font-weight: 500; color: var(--t1); line-height: 1.5; }
-
-    /* ── Next nav ─────────────────────────────── */
-    .lp-next {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      margin-top: 56px; border-top: 1px solid var(--border); padding-top: 28px;
-    }
-    .lp-next__lbl {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 12px;
-    }
-    .lp-next__link {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.2s;
-    }
-    .lp-next__link--prev { font-size: 20px; color: var(--t3); }
-    .lp-next__link--prev:hover { color: var(--t1); }
-    .lp-next__link--next { font-size: 28px; color: var(--t1); }
-    .lp-next__link--next:hover { color: var(--lp); }
-    .lp-next__arrow { transition: transform 0.2s; }
-    .lp-next__link--next:hover .lp-next__arrow { transform: translateX(5px); }
-
-    @media (max-width: 960px) {
-      .lp { padding: 0 32px; }
-      .lp-imgblock__bar { padding: .6rem 32px; }
-      .lp-aside { grid-column: 1 / 13; margin-bottom: 2rem; }
-      .lp-main  { grid-column: 1 / 13; }
-      .lp-half  { grid-column: 1 / 13; }
-      .lp-meta  { grid-template-columns: 1fr 1fr; }
-      .lp-features { grid-template-columns: 1fr; }
-      .lp-outcomes { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .lp { padding: 0 20px; }
-      .lp-imgblock__bar { padding: .6rem 20px; }
-      .lp-h1 { font-size: clamp(3rem, 14vw, 5rem); }
-      .lp-back { margin-bottom: 2rem; }
-    }
-  </style>
-
-  <style>
-    /* 정리: 강조 박스, 결과 카드, 큰 인용문을 일반 본문 형식으로 */
-    .lp-insight { background: none !important; border: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-    .lp-insight::before, .lp-insight::after { display: none !important; }
-    .lp-insight__label { display: none !important; }
-    .lp-insight__txt, .lp-insight__text { font-family: inherit !important; font-size: 17px !important; line-height: 1.75 !important; font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .lp-insight__txt em, .lp-insight__text em, .lp-insight__txt strong, .lp-insight__text strong { font-style: normal !important; color: inherit !important; }
-
-    .lp-outcomes { display: block !important; gap: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 0 !important; margin-top: 40px !important; }
-    .lp-outcome, .lp-out { display: grid !important; grid-template-columns: 220px 1fr; column-gap: 32px; row-gap: 6px; align-items: start; background: none !important; border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; margin: 0 !important; min-height: 0 !important; text-align: left !important; }
-    .lp-outcome::before, .lp-out::before, .lp-outcome::after, .lp-out::after { display: none !important; }
-    .lp-outcome > *, .lp-out > * { grid-column: 2; margin: 0 !important; }
-    .lp-outcome .lp-outcome__title, .lp-out .lp-outcome__title, .lp-outcome .lp-out__h, .lp-out .lp-out__h { grid-column: 1; grid-row: 1 / span 3; font-family: inherit !important; font-size: 16px !important; line-height: 1.5 !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: var(--t1) !important; }
-    .lp-outcome .lp-out__lbl, .lp-out .lp-out__lbl { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--t1) !important; }
-    .lp-outcome .lp-outcome__label, .lp-out .lp-outcome__label { display: none !important; }
-    .lp-outcome .lp-outcome__desc, .lp-out .lp-outcome__desc, .lp-outcome .lp-outcome__body, .lp-out .lp-outcome__body, .lp-outcome .lp-out__body, .lp-out .lp-out__body { font-size: 15px !important; line-height: 1.75 !important; color: var(--t2) !important; }
-
-    .lp-reflection { background: none !important; border: 0 !important; box-shadow: none !important; padding-top: 64px !important; padding-bottom: 64px !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
-    .lp-reflection::before, .lp-reflection::after { display: none !important; }
-    .lp-reflection__inner { max-width: 720px; }
-    .lp-reflection__label, .lp-reflection__lbl { color: var(--t3) !important; }
-    .lp-reflection__quote, .lp-reflection__txt, .lp-reflection__text { font-family: inherit !important; font-size: 19px !important; line-height: 1.6 !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--t1) !important; margin-bottom: 14px !important; }
-    .lp-reflection__quote em, .lp-reflection__txt em, .lp-reflection__text em { font-style: normal !important; color: inherit !important; }
-    .lp-reflection__quote::before, .lp-reflection__quote::after, .lp-reflection__txt::before, .lp-reflection__txt::after { content: none !important; display: none !important; }
-    .lp-reflection__body, .lp-reflection__note { font-size: 16px !important; line-height: 1.85 !important; font-weight: 400 !important; color: var(--t2) !important; }
-    .lp-reflection__attr { font-size: 13px !important; color: var(--t3) !important; margin-bottom: 14px !important; }
-    @media (max-width: 760px) {
-      .lp-outcome, .lp-out { grid-template-columns: 1fr; }
-      .lp-outcome .lp-outcome__title, .lp-out .lp-outcome__title, .lp-outcome .lp-out__h, .lp-out .lp-out__h { grid-row: auto; }
-      .lp-outcome > *, .lp-out > * { grid-column: 1; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="glow" aria-hidden="true"></div>
-
-  <nav class="nav" id="nav">
-    <a href="index.html" class="nav__logo">
-      Jang Hoon Min
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#awards">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="theme-toggle__icon">☽</span>
-    </button>
-    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="proj-pager">
-    <a href="neulpureun.html" class="proj-pager__link">← Neulpureun</a>
-    <a href="index.html#work" class="proj-pager__all">All Work</a>
-    <a href="ikseondong.html" class="proj-pager__link">Ikseondong →</a>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="index.html#about"   class="mobile-link">About</a></li>
-      <li><a href="profile.html"       class="mobile-link">Profile</a></li>
-      <li><a href="index.html#work"    class="mobile-link">Work</a></li>
-      <li><a href="index.html#awards"  class="mobile-link">Awards &amp; Projects</a></li>
-      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-
-  <!-- HERO -->
-  <header class="lp-hero">
-    <div class="lp">
-      <a href="index.html#work" class="lp-back fade-in">← All Work</a>
-      <div class="lp-eyebrow fade-in">
-        <span class="lp-eyebrow__cat">Branding Design</span>
-        <span class="lp-eyebrow__year">2024</span>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem('portfolio-theme-v2')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}if(/^embed/.test(window.name))document.documentElement.className=window.name.slice(6)</script>
+    <title>Leporem, Jang Hoon Min</title>
+    <meta name="description" content="시각장애인을 위한 향수 브랜드 아이덴티티입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Leporem, Jang Hoon Min">
+    <meta property="og:description" content="시각장애인을 위한 향수 브랜드 아이덴티티입니다.">
+    <meta property="og:image" content="https://studiohmj.github.io/portfolio/img/thumb-leporem.webp">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body style="--c:#F39800" data-page="leporem">
+    <main class="page">
+      <div class="path">
+        <span><a href="index.html#work">Branding Design</a></span>
       </div>
-      <h1 class="lp-h1 fade-in">Leporem</h1>
-      <p class="lp-tagline fade-in">
-        시각장애인을 위한<br/>
-        향수 브랜드 아이덴티티
-      </p>
-      <div class="lp-meta fade-in">
-        <div class="lp-meta__item">
-          <div class="lp-meta__dt">Role</div>
-          <div class="lp-meta__dd">Brand Designer</div>
-        </div>
-        <div class="lp-meta__item">
-          <div class="lp-meta__dt">Client</div>
-          <div class="lp-meta__dd">Academic Project</div>
-        </div>
-        <div class="lp-meta__item">
-          <div class="lp-meta__dt">Scope</div>
-          <div class="lp-meta__dd">Logo, Packaging, Identity</div>
-        </div>
-        <div class="lp-meta__item">
-          <div class="lp-meta__dt">Year</div>
-          <div class="lp-meta__dd">2024</div>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <!-- COVER -->
-  <div class="lp-cover fade-in">
-    <img src="메인 이미지/1. Leporem/르포렘 1p-100.webp" alt="Leporem 브랜드 커버" />
-  </div>
-
-  <!-- 01 BACKGROUND -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Background</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            눈으로만 전달되는 향수 정보
+      <!-- 제목과 대표 이미지 -->
+      <header class="g head">
+        <div class="s2 tx">
+          <div>
+            <h1 style="--ink-x:-1.9px">Leporem</h1>
+            <p>시각장애인을 위한 향수 브랜드 아이덴티티입니다.</p>
           </div>
+          <div class="btns"><span style="color:var(--soft)">2024</span></div>
         </div>
-        <div class="lp-main">
-          <p class="lp-lead">향수 매장에서 모든 정보는 시각으로 전달됩니다.</p>
-          <p class="lp-body">
-            병의 모양, 라벨, 색으로 표현한 향의 분위기처럼 향수 브랜드는 대부분 눈으로 보는 정보로 소비자와 소통합니다. 국내 문화, 예술 분야에서 장애인을 위한 지원은 전체의 0.1% 수준이고, 향수 업계도 아직 이 부분을 거의 다루지 않고 있습니다.
-          </p>
-          <p class="lp-body">
-            시각장애인은 향수 매장에서 향을 직접 맡아 보기 전까지 어떤 제품인지 알기 어렵고, 고르고 사는 과정에서 점원의 도움이 필요합니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figure class="c s2 rth">
+          <button class="shot" data-full="img/cover-leporem.webp" aria-label="Leporem 크게 보기"><img src="img/thumb-leporem.webp" alt="Leporem" width="1200" height="675" decoding="async"></button>
+        </figure>
+      </header>
 
-  <!-- IDENTITY SYSTEM IMAGE -->
-  <div class="lp-imgblock fade-in">
-    <div class="lp-imgblock__bar">
-      <span class="lp-imgblock__name">Identity System</span>
-    </div>
-    <div class="lp">
-      <img src="메인 이미지/1. Leporem/르포렘 2p-100.webp" alt="Leporem Identity System" />
-    </div>
-  </div>
-
-  <!-- 02 PROBLEM -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Problem</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            시각장애인이 매장에서 겪는 세 가지 불편
-          </div>
-        </div>
-        <div class="lp-main">
-          <p class="lp-lead">조사해 보니 불편은 세 가지로 정리됐습니다.</p>
-          <div class="lp-obs">
-            <div class="lp-obs__item">
-              <span class="lp-obs__text">라벨과 패키지의 정보가 모두 글자와 그림으로만 되어 있어 향의 계열, 성분, 브랜드 이야기를 손으로 알 수 없습니다.</span>
-            </div>
-            <div class="lp-obs__item">
-              <span class="lp-obs__text">직접 맡아 보기 전에는 어떤 향인지 알 수 없어 미리 비교해 보기가 어렵습니다.</span>
-            </div>
-            <div class="lp-obs__item">
-              <span class="lp-obs__text">점원의 도움 없이는 고르고 사기가 어렵습니다.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 INSIGHT -->
-  <section class="lp-section lp-section--alt">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Insight</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            여기서 정한 방향
-          </div>
-        </div>
-        <div class="lp-main">
-          <p class="lp-lead">향은 원래 코로 느끼는 것이니, 패키지도 손과 귀로 읽을 수 있어야 한다고 봤습니다.</p>
-          <p class="lp-body">
-            세 가지 불편은 모두 패키지가 시각 정보만으로 설계됐기 때문에 생깁니다. 그래서 패키지 자체를 손과 귀로도 읽히게 만드는 것을 목표로 잡았습니다.
-          </p>
-          <div class="lp-insight">
-            <div class="lp-insight__label">방향</div>
-            <p class="lp-insight__text">
- 점자와 음성 안내를 덧붙이는 장치로 두지 않고, 브랜드 디자인의 일부로 넣었습니다.
- </p>
-          </div>
-          <p class="lp-body">
-            점자, NFC, 음성 안내가 로고와 패키지, 포스터 디자인 안에 자연스럽게 들어가도록 했습니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 SOLUTION -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Solution</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            세 가지 접근 방식
-          </div>
-        </div>
-        <div class="lp-main">
-          <p class="lp-lead">목표는 시각장애인이 도움 없이 향수를 고르고 살 수 있게 하는 것이었습니다.</p>
-
-          <div class="lp-decision">
-            <div class="lp-decision__title">점자 표기</div>
-            <div class="lp-decision__body">향수 병과 포장 박스 전면에 점자를 적용해 브랜드명, 향 계열, 용량 정보를 촉각으로 전달합니다.</div>
-            <div class="lp-why">
-              <span class="lp-why__tag">이유</span>
-              <span class="lp-why__text">스마트폰이 없어도 읽을 수 있도록 가장 기본이 되는 정보는 점자로 넣었습니다.</span>
-            </div>
-          </div>
-
-          <div class="lp-decision">
-            <div class="lp-decision__title">NFC 캡</div>
-            <div class="lp-decision__body">병뚜껑에 넣은 NFC 태그에 스마트폰을 대면 향의 정보를 음성으로 읽어 줍니다. 따로 앱을 설치하지 않아도 됩니다.</div>
-            <div class="lp-why">
-              <span class="lp-why__tag">이유</span>
-              <span class="lp-why__text">새 기기나 앱을 익힐 필요 없이 이미 쓰는 스마트폰으로 바로 쓸 수 있게 했습니다.</span>
-            </div>
-          </div>
-
-          <div class="lp-decision">
-            <div class="lp-decision__title">음성 안내 포스터</div>
-            <div class="lp-decision__body">매장 포스터에도 NFC를 넣어 향의 이야기와 특징을 음성으로 들을 수 있습니다.</div>
-            <div class="lp-why">
-              <span class="lp-why__tag">이유</span>
-              <span class="lp-why__text">병을 집기 전, 매장에 들어서는 순간부터 정보를 얻을 수 있게 했습니다.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRAND APPLICATION IMAGE -->
-  <div class="lp-imgblock fade-in">
-    <div class="lp-imgblock__bar">
-      <span class="lp-imgblock__name">Brand Application</span>
-    </div>
-    <div class="lp">
-      <img src="메인 이미지/1. Leporem/르포렘 3p-100.webp" alt="Leporem Brand Application" />
-    </div>
-  </div>
-
-  <!-- 05 EXPERIENCE -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Experience</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            매장에서의 구매 흐름
-          </div>
-        </div>
-        <div class="lp-main">
-          <p class="lp-lead">포스터, 패키지, NFC가 구매 단계마다 역할을 나눠 맡습니다.</p>
-          <div class="lp-features">
-            <div class="lp-feature">
-              <div class="lp-feature__num">발견</div>
-              <div class="lp-feature__title">음성 안내 포스터</div>
-              <div class="lp-feature__desc">
-                매장에 들어서면 NFC 포스터에서 향의 이야기와 분위기를 음성으로 들을 수 있습니다.
-              </div>
-            </div>
-            <div class="lp-feature">
-              <div class="lp-feature__num">탐색</div>
-              <div class="lp-feature__title">점자와 NFC 패키지</div>
-              <div class="lp-feature__desc">
-                병을 들면 점자로 이름과 향 계열을 읽고, 스마트폰을 대면 자세한 정보를 음성으로 듣습니다.
-              </div>
-            </div>
-            <div class="lp-feature">
-              <div class="lp-feature__num">구매</div>
-              <div class="lp-feature__title">혼자 고르기</div>
-              <div class="lp-feature__desc">
-                점원의 도움 없이 원하는 향을 고르고 구매할 수 있습니다.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 VISUAL SYSTEM -->
-  <section class="lp-section lp-section--alt">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Visual System</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            색을 정한 이유
-          </div>
-        </div>
-        <div class="lp-main">
-          <p class="lp-lead">보조 기기처럼 보이지 않도록 따뜻한 색을 골랐습니다.</p>
-          <p class="lp-body">
-            차갑고 의료적인 색을 쓰면 브랜드가 보조 기기처럼 느껴질 수 있어서, 누구나 쓰고 싶은 향수 브랜드로 보이도록 따뜻하고 밝은 색을 썼습니다.
-          </p>
-          <div class="lp-swatches">
-            <div class="lp-swatch">
-              <div class="lp-swatch__block" style="background:#F39800;"></div>
-              <div class="lp-swatch__body">
-                <span class="lp-swatch__name">Deep Orange</span>
-                <span class="lp-swatch__hex">#F39800</span>
-                <span class="lp-swatch__desc">따뜻하고 밝은 인상을 주는 메인 색입니다. 패키지, 포스터 등 모든 적용물에 같은 색을 썼습니다.</span>
-              </div>
-            </div>
-          </div>
-          <p class="lp-body" style="margin-top:1.5rem;">
-            로고는 점자, 곡선, 눈 세 가지 모티브를 합쳐 만들었습니다. 점자는 손으로 읽는 정보를, 곡선은 공간에 퍼지는 향을, 눈 모양은 보지 않아도 알 수 있다는 브랜드 메시지를 나타냅니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MOCKUP IMAGE -->
-  <div class="lp-imgblock fade-in">
-    <div class="lp-imgblock__bar">
-      <span class="lp-imgblock__name">Mockup Collection</span>
-    </div>
-    <img src="메인 이미지/1. Leporem/르포렘 4p-100.webp" alt="Leporem Mockup Collection" />
-  </div>
-
-  <!-- 07 OUTCOME -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-label fade-in">
-        <span class="lp-label__text">Outcome</span>
-      </div>
-      <div class="lp-grid fade-in">
-        <div class="lp-aside">
-          <div class="lp-aside-label">
-            결과
-          </div>
-        </div>
-        <div class="lp-main">
-          <div class="lp-outcomes">
-            <div class="lp-outcome">
-              <div class="lp-outcome__title">하나로 묶은 안내 체계</div>
-              <div class="lp-outcome__desc">점자, NFC, 음성 안내를 같은 브랜드 디자인 안에서 함께 쓰도록 정리했습니다.</div>
-            </div>
-            <div class="lp-outcome">
-              <div class="lp-outcome__title">브랜드의 중심이 된 접근성</div>
-              <div class="lp-outcome__desc">접근성 요소를 로고와 패키지 디자인의 출발점으로 삼았습니다.</div>
-            </div>
-            <div class="lp-outcome">
-              <div class="lp-outcome__title">졸업 포트폴리오 대표작</div>
-              <div class="lp-outcome__desc">졸업 포트폴리오의 대표 프로젝트로 실었습니다.</div>
-            </div>
-          </div>
-          <div class="lp-reflection">
-            <div class="lp-reflection__label">Reflection</div>
-            <p class="lp-reflection__text">
- 시각장애인을 기준으로 패키지를 다시 설계해 보니, 점자나 음성 안내가 다른 사용자에게도 향을 고르는 데 도움이 된다는 걸 알게 됐습니다.
- </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREDITS + NAV -->
-  <section class="lp-section">
-    <div class="lp">
-      <div class="lp-credits fade-in">
-        <div class="lp-credits__row">
-          <div class="lp-credits__dt">Project</div>
-          <div class="lp-credits__dd">Leporem</div>
-        </div>
-        <div class="lp-credits__row">
-          <div class="lp-credits__dt">Year</div>
-          <div class="lp-credits__dd">2024</div>
-        </div>
-        <div class="lp-credits__row">
-          <div class="lp-credits__dt">Role</div>
-          <div class="lp-credits__dd">Brand Designer</div>
-        </div>
-        <div class="lp-credits__row">
-          <div class="lp-credits__dt">Tools</div>
-          <div class="lp-credits__dd">Illustrator, Photoshop, Figma</div>
-        </div>
-      </div>
-      <div class="lp-next fade-in">
+      <!-- 과제, 해결, 결과물, 역할 -->
+      <dl class="g brief">
         <div>
-          <p class="lp-next__lbl">Previous</p>
-          <a href="neulpureun.html" class="lp-next__link lp-next__link--prev">← 늘푸른</a>
+          <dt>과제</dt>
+          <dd>시각장애인은 매장에서 향을 맡아 보기 전까지 어떤 향수인지 알기 어렵습니다.</dd>
         </div>
-        <div style="text-align:right;">
-          <p class="lp-next__lbl">Next Project</p>
-          <a href="ikseondong.html" class="lp-next__link lp-next__link--next">
-            청정익선 <span class="lp-next__arrow">→</span>
-          </a>
+        <div>
+          <dt>해결</dt>
+          <dd>점자, NFC, 음성 안내를 로고와 패키지, 포스터 디자인에 넣었습니다.</dd>
         </div>
-      </div>
-    </div>
-  </section>
+        <div>
+          <dt>결과물</dt>
+          <dd>로고, 패키지, 포스터, 라벨 태그</dd>
+        </div>
+        <div>
+          <dt>역할</dt>
+          <dd>Brand Designer<br>Academic Project, Solo<br>Illustrator, Photoshop, Figma</dd>
+        </div>
+      </dl>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p class="footer__copy">© 2026 Jang Hoon Min. All rights reserved.</p>
-        <a href="index.html#work" class="footer__back-link">← Back to Work</a>
-      </div>
-    </div>
-  </footer>
+      <!-- 문제 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Problem</h2>
+          <div class="s2">
+            <p class="ld">패키지의 정보는 모두 눈으로만 전달됩니다</p>
+            <p>라벨과 상자에 적힌 이름과 향, 용량을 손으로는 읽을 수 없습니다.</p>
+          </div>
+        </div>
+        <div class="pn ch">
+          <div class="solo">
+            <p><i style="--v:0.1%"></i></p>
+            <div><b>문화, 예술 분야 <em>0.1%</em></b><span>자금, 수당, 돌봄 등 99.9%</span></div>
+          </div>
+          <p class="src">확대해야 할 장애인 복지사업으로 꼽힌 비율, 한국장애인고용공단, 2021</p>
+          <div class="ls">
+            <div><b>제품</b><span>병과 상자의 이름, 향 계열, 용량이 글자와 그림으로만 적혀 있습니다.</span></div>
+            <div><b>구매</b><span>맡아 보기 전에는 비교할 수 없어 점원의 도움이 필요합니다.</span></div>
+          </div>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <!-- 해결 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.3px">Solution</h2>
+          <div class="s2">
+            <p>향수병과 상자에 점자를 넣고, 스마트폰을 대면 음성 안내가 나오게 했습니다. 시각장애인이 손끝으로 제품을 알아보고 고르는 방식을 제안했습니다.</p>
+          </div>
+        </div>
+        <div class="pn">
+          <div class="fl">
+            <p><span>시각장애</span> <i>+</i> <span>정보 부족</span></p>
+            <ol>
+              <li>점자</li>
+              <li>직관적 디자인</li>
+              <li>음성 지원</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>가운데 점은 점자에서 가져왔습니다. 바깥 선은 편안한 느낌이 들도록 점을 둥글게 감쌌습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.27778" style="--n:480;--t:92;--b:506;--a:#2f69ea;--sl:#ca7e00">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 12</i><i>앵커 49</i><i>100 : 94.2</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>점자</b><span>손끝으로 읽는 향수</span></li>
+          <li><b>곡선</b><span>향을 감싸는 선</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>점자와 향의 곡선, 눈에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>점자</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>곡선</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>시각</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#F39800">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <div class="v"><i data-draw="wordmark"></i></div>
+            <button class="rp" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#F39800" aria-pressed="true" aria-label="배경색 Deep Orange"><i style="background:#F39800"></i>Deep Orange</button>
+                <button class="hx" data-copy="#F39800" aria-label="#F39800 복사">#F39800</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+              <button aria-pressed="false" data-v="2">Wordmark</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과물 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Results</h2>
+        </div>
+        <div class="g res6">
+          <figure class="c r43 big">
+            <button class="shot" aria-label="향수병 크게 보기"><img src="img/leporem-1.webp" alt="향수병" width="2000" height="1500" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="음성 안내 화면 크게 보기"><img src="img/leporem-2.webp" alt="음성 안내 화면" width="2000" height="1500" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="패키지 상자 크게 보기"><img src="img/leporem-3.webp" alt="패키지 상자" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="라벨 태그 크게 보기"><img src="img/leporem-4.webp" alt="라벨 태그" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="포스터 크게 보기"><img src="img/leporem-5.webp" alt="포스터" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+          <figure class="c r43">
+            <button class="shot" aria-label="워치 화면 크게 보기"><img src="img/leporem-6.webp" alt="워치 화면" width="1600" height="1200" decoding="async" loading="lazy"></button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 과정: 접어 둔 긴 글 -->
+      <details class="more">
+        <summary>Process<span>자세히 보기</span><span>접기</span></summary>
+        <div class="g blk">
+          <h3>배경</h3>
+          <div class="s3">
+            <h4>눈으로만 전달되는 향수 정보</h4>
+            <div class="t">
+              <p class="lead">향수 매장의 정보는 대부분 눈으로 봐야 알 수 있습니다.</p>
+              <p>병의 모양과 라벨, 색이 모두 눈으로 보는 정보입니다. 확대해야 할 장애인 복지사업 통계에서도 문화, 예술 분야는 0.1%로, 취향을 위한 제품은 뒤로 밀려 있습니다.</p>
+              <p>시각장애인은 향수 매장에서 향을 직접 맡아 보기 전까지 어떤 제품인지 알기 어렵고, 고르고 사는 과정에서 점원의 도움이 필요합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>문제</h3>
+          <div class="s3">
+            <h4>시각장애인이 매장에서 겪는 불편</h4>
+            <div class="li one">
+              <p>라벨과 패키지가 글자와 그림으로만 되어 있어 향의 계열과 성분을 손으로 읽을 수 없습니다.</p>
+            </div>
+            <div class="li one">
+              <p>직접 맡아 보기 전에는 어떤 향인지 몰라 비교하기 어렵습니다.</p>
+            </div>
+            <div class="li one">
+              <p>점원의 도움 없이는 고르고 사기가 어렵습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>발견</h3>
+          <div class="s3">
+            <h4>손과 귀로 읽는 패키지</h4>
+            <div class="t">
+              <p class="lead">앞의 불편은 모두 눈으로만 읽게 만든 패키지에서 생깁니다.</p>
+              <p>그래서 손과 귀로도 읽을 수 있게 만들기로 했습니다. 로고에는 점자 모양을 넣고, 패키지에는 점자와 NFC, 포스터에는 음성 안내를 더했습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>해결</h3>
+          <div class="s3">
+            <h4>점자, NFC 캡, 음성 안내 포스터</h4>
+            <div class="t">
+              <p class="lead">도움 없이 향수를 고르고 살 수 있게 했습니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">점자 표기</b></div>
+              <div class="s2">
+                <p>향수병과 포장 상자 앞면에 브랜드명, 향 계열, 용량을 점자로 넣었습니다.</p>
+                <p>스마트폰이 없어도 읽을 수 있도록 가장 기본이 되는 정보는 점자로 넣었습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">NFC 캡</b></div>
+              <div class="s2">
+                <p>병뚜껑에 넣은 NFC 태그에 스마트폰을 대면 향의 정보를 음성으로 읽어 줍니다. 따로 앱을 설치하지 않아도 됩니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">음성 안내 포스터</b></div>
+              <div class="s2">
+                <p>매장 포스터에도 NFC를 넣어 향의 특징을 음성으로 들려줍니다.</p>
+                <p>병을 집기 전에도 어떤 향인지 알 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>경험</h3>
+          <div class="s3">
+            <h4>매장에서의 구매 흐름</h4>
+            <div class="t">
+              <p class="lead">매장에 들어와서 고르고 살 때까지의 순서입니다.</p>
+            </div>
+            <div class="li">
+              <div><b class="h">포스터에서 듣기</b></div>
+              <div class="s2">
+                <p>포스터에 휴대폰을 대면 향 설명이 음성으로 나옵니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">패키지로 확인하기</b></div>
+              <div class="s2">
+                <p>병의 점자로 이름과 향 계열을 읽고, 휴대폰을 대면 자세한 설명을 듣습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">혼자 고르기</b></div>
+              <div class="s2">
+                <p>점원의 도움 없이 원하는 향을 골라 삽니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>색과 글자</h3>
+          <div class="s3">
+            <h4>색을 정한 이유</h4>
+            <div class="t">
+              <p class="lead">보조 기기처럼 보이지 않도록 따뜻한 색을 골랐습니다.</p>
+              <p>차가운 색은 의료 기기처럼 보일 수 있어 밝은 주황을 썼습니다. 패키지와 포스터에도 모두 같은 색을 썼습니다.</p>
+              <p>로고는 점자, 곡선, 눈을 합쳐 만들었습니다. 점자는 손으로 읽는 정보를, 곡선은 공간에 퍼지는 향을, 눈 모양은 보지 않아도 알 수 있다는 뜻을 나타냅니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>결과</h3>
+          <div class="s3">
+            <div class="li">
+              <div><b class="h">안내 방식</b></div>
+              <div class="s2">
+                <p>점자와 NFC, 음성 안내가 로고, 색과 한 벌로 보이게 맞췄습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">접근성에서 출발한 디자인</b></div>
+              <div class="s2">
+                <p>로고와 패키지는 점자에서 시작해 디자인했습니다.</p>
+              </div>
+            </div>
+            <div class="li">
+              <div><b class="h">활용</b></div>
+              <div class="s2">
+                <p>졸업 포트폴리오의 대표 프로젝트로 실었습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g blk">
+          <h3>돌아보며</h3>
+          <div class="s3">
+            <div class="t">
+              <p>시각장애인을 기준으로 만든 음성 안내는 다른 사람이 향을 고를 때도 도움이 될 수 있다고 봤습니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 다음 작업 -->
+      <a class="g next" href="ikseondong.html">
+        <div class="im"><img src="img/thumb-ikseondong.webp" alt="" loading="lazy" width="1200" height="675"></div>
+        <div><span>다음 작업</span><br><b>청정익선</b></div>
+        <p class="s2">익선동 환경 보호 캠페인 브랜드</p>
+      </a>
+      <footer class="foot">
+        <span>© 2026 Jang Hoon Min. All rights reserved.</span>
+        <a href="index.html#work">Work</a>
+      </footer>
+    </main>
+    <script src="data/leporem.js"></script>
+    <script src="site.js"></script>
+  </body>
 </html>
-
-
