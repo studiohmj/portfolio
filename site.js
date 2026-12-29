@@ -4,8 +4,10 @@
 const WORKS = [
   {
     g: "Branding Design",
-    k: "브랜딩 브랜드 로고 심볼 아이덴티티 포스터 패키지 굿즈 명함 bi ci",
+    k: "브랜딩 브랜드 로고 심볼 아이덴티티 포스터 패키지 굿즈 명함 bi ci logo poster 모션 영상 motion film video",
     items: [
+      { s: "bulkkae", n: "불깨", d: "갓 쓴 도깨비 떡볶이 브랜드", k: "bulkkae 떡볶이 도깨비 캐릭터 팝업 음식 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-bulkkae.webp" },
+      { s: "askekki", n: "아스께끼", d: "한국 전통 간식을 얹은 소프트아이스크림 브랜드", k: "askekki 아이스크림 디저트 약과 캐릭터 팝업 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-askekki.webp" },
       { s: "leporem", n: "Leporem", d: "시각장애인을 위한 향수 브랜드", k: "레포렘 점자 nfc 접근성 배리어프리", m: "Branding Design, 2024", y: "2024", i: "img/thumb-leporem.webp" },
       { s: "ikseondong", n: "청정익선", d: "익선동 환경 보호 캠페인 브랜드", k: "한옥 쓰레기통", m: "Branding Design, 2024", y: "2024", i: "img/thumb-ikseondong.webp" },
       { s: "vogrodi", n: "Vogrodi", d: "공정하고 안전한 패션 경매 플랫폼", k: "보그로디 리셀 명품", m: "Branding Design, 2024", y: "2024", i: "img/thumb-vogrodi.webp" },
@@ -20,7 +22,7 @@ const WORKS = [
         i: "img/thumb-yellowhouse.webp",
       },
       { s: "forcare", n: "For Care", d: "청각장애인을 위한 의료 앱 브랜드", k: "포케어 병원 자막 수어 접근성", m: "Branding Design, 2024", y: "2024", i: "img/thumb-forcare.webp" },
-      { s: "hangyeol", n: "한결", d: "노인 미술치료 프로그램 브랜드", k: "달력 캘리그라피", m: "Branding Design, 2024", y: "2024", i: "img/thumb-hangyeol.webp" },
+      { s: "hangyeol", n: "한결", d: "노인 미술치료 프로그램 브랜드", k: "hangyeol 달력 캘리그라피", m: "Branding Design, 2024", y: "2024", i: "img/thumb-hangyeol.webp" },
       {
         s: "neulpureun",
         n: "늘푸른",
@@ -36,10 +38,28 @@ const WORKS = [
     k: "웹 웹사이트 웹디자인 홈페이지 사이트 랜딩 퍼블리싱 반응형 html css",
     items: [
       {
+        s: "bulkkae-web",
+        n: "불깨 웹사이트",
+        d: "눌러 보는 브랜드 가이드와 카페24 쇼핑몰",
+        k: "bulkkae 떡볶이 도깨비 브랜드가이드 가이드라인 쇼핑몰 자사몰 이커머스 상세페이지 cafe24 klogan",
+        m: "Web Design, 2026",
+        y: "2026",
+        i: "img/thumb-bulkkae-web.webp",
+      },
+      {
+        s: "askekki-web",
+        n: "아스께끼 웹사이트",
+        d: "녹아내리는 화면으로 만든 브랜드 가이드 사이트",
+        k: "askekki 아이스크림 브랜드가이드 가이드라인 캐릭터 klogan",
+        m: "Web Design, 2026",
+        y: "2026",
+        i: "img/thumb-askekki-web.webp",
+      },
+      {
         s: "kk",
         n: "KK Futsal Park",
         d: "의정부 실내, 루프탑 풋살장 웹사이트",
-        k: "클라이언트 외주 의뢰 실무 스포츠",
+        k: "케이케이 풋살 축구 클라이언트 외주 의뢰 실무 스포츠",
         m: "Web Design, Client Work, 2026",
         y: "의뢰 작업, 2026",
         i: "img/thumb-kk.webp",
@@ -66,6 +86,7 @@ const WORKS = [
         s: "lumora",
         n: "Lumora",
         d: "커서를 따라 이미지가 드러나는 스튜디오 웹사이트",
+        k: "루모라 마우스오버",
         m: "Mouseover Web, Personal, 2026",
         y: "2026",
         i: "img/thumb-lumora.webp",
@@ -74,6 +95,7 @@ const WORKS = [
         s: "orvale",
         n: "Orvale",
         d: "흑백 사진 위로 색이 드러나는 스튜디오 웹사이트",
+        k: "오르베일 오르발레 마우스오버",
         m: "Mouseover Web, Personal, 2026",
         y: "2026",
         i: "img/thumb-orvale.webp",
@@ -82,9 +104,9 @@ const WORKS = [
   },
   {
     g: "UX/UI Design",
-    k: "앱 어플 모바일 화면 인터랙션 인터렉션 유엑스 유아이 uxui ux ui",
+    k: "앱 어플 app 모바일 화면 인터랙션 인터렉션 유엑스 유아이 uxui ux ui",
     items: [
-      { s: "edustay", n: "Edustay", d: "교육과 숙박을 연결하는 서비스 플랫폼", m: "UX/UI Design, 2025", y: "2025", i: "img/thumb-edustay.webp" },
+      { s: "edustay", n: "Edustay", d: "교육과 숙박을 연결하는 서비스 플랫폼", k: "에듀스테이 홈스테이 숙소 유학 영상 motion film video", m: "UX/UI Design, 2025", y: "2025", i: "img/thumb-edustay.webp" },
       {
         s: "nunchi",
         n: "눈치코치",
@@ -97,6 +119,7 @@ const WORKS = [
         s: "bloom",
         n: "Hands Bloom",
         d: "손을 펼치면 꽃이 피는 인터랙티브 웹",
+        k: "블룸 핸즈블룸 꽃 손동작",
         m: "Hand Interaction, 2026",
         y: "2026",
         i: "img/thumb-bloom.webp",
@@ -105,6 +128,7 @@ const WORKS = [
         s: "breathing-structure",
         n: "Breathing Structure",
         d: "Three.js로 만든 3D 인터랙티브 설치 작품",
+        k: "브리딩 스트럭처 쓰리제이에스 손동작",
         m: "Interactive, 2026",
         y: "2026",
         i: "img/thumb-breathing-structure.webp",
@@ -288,19 +312,32 @@ const WORKS = [
   document.body.prepend(
     el('<div class="shade"></div>'),
     el(`<div class="mtop"><a href="index.html">장훈민</a><button id="menu" aria-expanded="false">메뉴</button></div>`),
-    el(`<aside class="side" aria-label="메뉴"><a class="brand" href="index.html"><b>장훈민</b><span>Branding Designer</span></a><button class="ft" aria-label="메뉴 접기" title="메뉴 접기">${PANEL}</button>
-<label class="search"><input id="q" placeholder="Search" aria-label="작업 찾기" autocomplete="off" enterkeyhint="go"><kbd>/</kbd></label>
-<nav class="nav">${WORKS.map((g) => `<div class="gr"><button class="n1 ${g === mine ? "on" : ""}" aria-expanded="${g === mine}">${g.g}</button><div class="sub ${g === mine ? "open" : ""}">${g.items.map((w) => `<a class="n2 ${w === me ? "on" : ""}" href="${url(w.s)}" ${w === me ? 'aria-current="page"' : ""} data-q="${[w.n, w.d, w.m, w.s, w.k, g.k].join(" ").toLowerCase()}">${w.n}</a>`).join("")}</div></div>`).join("")}
-${item("profile.html", "Profile", here === "profile")}${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidden>찾는 작업이 없습니다. 로고, 웹사이트, 앱처럼 짧은 낱말로 찾아보세요.</p></nav>
+    el(`<aside class="side" aria-label="메뉴"><a class="brand" href="index.html"><b>장훈민</b><span>Branding Designer</span></a><button class="ft" aria-label="메뉴 접기" title="메뉴 접기">${PANEL}</button><button class="mx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4.5 4.5 9 9M13.5 4.5l-9 9"/></svg></button>
+<label class="search"><input id="q" placeholder="Search" aria-label="Search, 작업 찾기" autocomplete="off" enterkeyhint="go"><kbd>/</kbd></label>
+<nav class="nav">${item("profile.html", "Profile", here === "profile")}${WORKS.map((g) => `<div class="gr"><button class="n1 ${g === mine ? "on" : ""}" aria-expanded="${g === mine}">${g.g}</button><div class="sub ${g === mine ? "open" : ""}">${g.items.map((w) => `<a class="n2 ${w === me ? "on" : ""}" href="${url(w.s)}" ${w === me ? 'aria-current="page"' : ""} data-q="${[w.n, w.d, w.m, w.s, w.k, g.k].join(" ").toLowerCase()}">${w.n}</a>`).join("")}</div></div>`).join("")}
+${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidden>찾는 작업이 없습니다. 로고, 웹사이트, 앱처럼 짧은 낱말로 찾아보세요.</p></nav>
 <div class="theme" role="group" aria-label="화면 밝기"><button data-t="light">Light</button><button data-t="dark">Dark</button></div></aside>`),
   );
+  /* 키보드로 메뉴를 건너뛰고 본문으로 갑니다 */
+  {
+    const a = el('<button class="skip" type="button">본문으로 건너뛰기</button>');
+    page.tabIndex = -1;
+    a.onclick = () => page.focus();
+    document.body.prepend(a);
+  }
   document.body.append(el(`<button class="op" aria-label="메뉴 펼치기" title="메뉴 펼치기">${PANEL}</button>`));
   const fold = (v) => {
     root.classList.toggle("fold", v);
     store.set("fold", v ? "1" : "0");
   };
-  $(".ft").onclick = () => fold(true);
-  $(".op").onclick = () => fold(false);
+  $(".ft").onclick = () => {
+    fold(true);
+    $(".op").focus({ preventScroll: true });
+  };
+  $(".op").onclick = () => {
+    fold(false);
+    $(".ft").focus({ preventScroll: true });
+  };
   document.body.append(el('<div id="toast" role="status"></div>'));
   /* 뒤로 가기: 메뉴나 큰 이미지가 열려 있으면 페이지를 떠나지 않고 그것부터 닫습니다 */
   let layer = null,
@@ -309,6 +346,8 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
   const hold = (close) => {
       if (/^embed/.test(window.name) || layer) return;
       layer = close;
+      /* 닫을 때 브라우저가 예전 스크롤 위치로 되돌리지 않게 합니다 */
+      history.scrollRestoration = "manual";
       history.pushState({ layer: 1 }, "");
     },
     release = () => {
@@ -320,6 +359,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
     /* 닫으면서 되돌린 기록이 정리된 다음에 실행합니다 */
     settled = (f) => (backing ? (then = f) : f());
   addEventListener("popstate", () => {
+    if (backing || layer) requestAnimationFrame(() => (history.scrollRestoration = "auto"));
     if (backing) {
       backing = false;
       const f = then;
@@ -339,7 +379,13 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
     else release();
     root.classList.toggle("menu", v);
     $("#menu").setAttribute("aria-expanded", v);
+    /* 열려 있는 동안 뒤쪽 본문은 초점을 받지 않습니다 */
+    [page, $(".mtop"), $(".dock")].forEach((e) => e && (e.inert = v));
+    if (v) $(".mx").focus({ preventScroll: true });
+    else if ($(".side").contains(document.activeElement)) $("#menu").focus({ preventScroll: true });
   };
+  matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && menu(false));
+  $(".mx").onclick = () => menu(false);
   $("#menu").onclick = () => menu(true);
   $(".shade").onclick = () => menu(false);
   /* 휴대폰 메뉴는 오른쪽으로 끌어서 닫습니다. 손가락 속도를 이어받습니다 */
@@ -483,12 +529,14 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
     if (e.persisted) theme(store.get(TK) === "dark", false);
   });
   $("#q").oninput = (e) => {
-    const q = e.target.value.trim().toLowerCase();
+    const v = e.target.value.trim().toLowerCase(),
+      q = v.replace(/\s+/g, ""),
+      ws = v.split(/\s+/);
     $$(".toc").forEach((t) => (t.style.display = q ? "none" : ""));
     $$(".gr").forEach((g) => {
       let hit = 0;
       $$(".n2", g).forEach((a) => {
-        const h = !q || a.dataset.q.includes(q);
+        const h = !q || a.dataset.q.replace(/\s+/g, "").includes(q) || ws.every((w) => a.dataset.q.includes(w));
         a.style.display = h ? "" : "none";
         hit += h;
       });
@@ -566,11 +614,11 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
   });
   const k = FLAT.indexOf(me),
     pv = FLAT[k - 1],
-    nx = FLAT[k + 1];
+    nx = FLAT[k + 1] || FLAT[0];
   const rank = (h) => {
     const n = h.split("#")[0].replace(".html", ""),
       i = FLAT.findIndex((w) => w.s === n);
-    return n === "index" ? -1 : n === "profile" ? 99 : i;
+    return n === "index" ? -1 : n === "profile" ? -0.5 : i;
   };
   const GRID = '<svg viewBox="0 0 18 18"><path d="M3.5 3.5h4v4h-4zM10.5 3.5h4v4h-4zM3.5 10.5h4v4h-4zM10.5 10.5h4v4h-4z"/></svg>';
   if (me) {
@@ -582,19 +630,27 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
     const L = '<svg viewBox="0 0 18 18"><path d="M11 4 6 9l5 5"/></svg>',
       R = '<svg viewBox="0 0 18 18"><path d="m7 4 5 5-5 5"/></svg>',
       f = (w, s, t) => (w ? `<a href="${url(w.s)}" aria-label="${t} 작업, ${w.n}" title="${w.n}">${s}</a>` : `<i>${s}</i>`);
-    const dock = el(`<nav class="dock" aria-label="작업 이동">${f(pv, L, "이전")}<a class="ls" href="index.html#work" aria-label="작업 목록으로 돌아가기" title="목록으로">${GRID}<span>${mine.g}</span><b>${me.n}</b></a>${f(nx, R, "다음")}</nav>`);
+    const dock = el(`<nav class="dock" aria-label="작업 이동">${f(pv, L, "이전")}<a class="ls" href="index.html#work" aria-label="${mine.g} ${me.n}, 작업 목록으로 돌아가기" title="목록으로">${GRID}<span>${mine.g}</span><b>${me.n}</b></a>${f(nx, R, "다음")}</nav>`);
     /* 처음에는 본문을 가리지 않게 숨어 있다가, 위로 올리거나 끝에 닿으면 나옵니다 */
     dock.classList.add("off");
     document.body.append(dock);
     root.classList.add("has-dock");
     let ly = scrollY;
+    /* 영상이 재생 중이거나 조작 단추가 막대 자리에 걸리면 막대를 숨깁니다 */
+    const film = $(".film video"),
+      cover = () => {
+        if (!film) return false;
+        const b = film.getBoundingClientRect();
+        return b.top < innerHeight && b.bottom > 0 && (!film.paused || b.bottom > innerHeight - 110);
+      };
+    if (film) film.addEventListener("play", () => dock.classList.add("off"));
     addEventListener(
       "scroll",
       () => {
         const y = scrollY,
           end = y + innerHeight > docH - 160;
         if (Math.abs(y - ly) > 6 || end) {
-          dock.classList.toggle("off", !end && (y > ly || y < 300));
+          dock.classList.toggle("off", cover() || (!end && (y > ly || y < 300)));
           ly = y;
         }
       },
@@ -655,7 +711,12 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
       const s = h.closest(".sec,.more");
       s.id = s.id || "s" + i;
       const a = el(`<a class="n3" href="#${s.id}">${h.firstChild.textContent}</a>`);
-      if (s.matches("details")) a.addEventListener("click", () => (s.open = true));
+      if (s.matches("details")) a.addEventListener("click", () => {
+          /* 펼치는 움직임 없이 바로 열어야 스크롤이 제자리에 멈춥니다 */
+          s.classList.add("now");
+          s.open = true;
+          setTimeout(() => s.classList.remove("now"), 900);
+        });
       return [s, a];
     });
     const toc = el(`<div class="toc"><b>${me.n}</b></div>`);
@@ -794,7 +855,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           i = $("img", b);
         const X = (c, t, p) => `<button class="${c}" type="button" aria-label="${t}" title="${t}"><svg viewBox="0 0 18 18"><path d="${p}"/></svg></button>`,
           d = el(
-            `<dialog class="zoom" aria-label="이미지 크게 보기">${X("zx", "닫기", "m4.5 4.5 9 9M13.5 4.5l-9 9")}<p class="zt">사진을 누르면 커집니다</p>${S.length > 1 ? X("zp", "이전 이미지", "M11 4 6 9l5 5") + X("zn", "다음 이미지", "m7 4 5 5-5 5") : ""}</dialog>`,
+            `<dialog class="zoom" aria-label="이미지 크게 보기">${X("zx", "닫기", "m4.5 4.5 9 9M13.5 4.5l-9 9")}<p class="zt">사진을 누르면 커집니다</p><p class="vh" aria-live="polite"></p>${S.length > 1 ? X("zp", "이전 이미지", "M11 4 6 9l5 5") + X("zn", "다음 이미지", "m7 4 5 5-5 5") : ""}</dialog>`,
           ),
           m = new Image();
         m.src = b.dataset.full || i.src;
@@ -817,12 +878,14 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           const s = Math.min(a.width / z.width, a.height / z.height);
           return `translate(${a.x + a.width / 2 - z.x - z.width / 2}px,${a.y + a.height / 2 - z.y - z.height / 2}px) scale(${s})`;
         };
+        const born = performance.now();
         let end = false,
           y = 0,
           halt = null,
           H = [],
           g = null,
           moved = false,
+          side = 0,
           Z = 1,
           px = 0,
           py = 0,
@@ -901,6 +964,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           m.getAnimations().forEach((a) => a.cancel());
           m.src = im.src;
           m.alt = ni.alt;
+          $(".vh", d).textContent = `${ni.alt}, ${S.length}장 중 ${k + 1}번째`;
           Z = 1;
           px = py = 0;
           look();
@@ -918,7 +982,10 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
         d.onkeydown = (e) => {
           if (e.key === "ArrowRight") step(1);
           else if (e.key === "ArrowLeft") step(-1);
+          else if (/^(Page|Home|End|ArrowUp|ArrowDown)/.test(e.key) || (e.key === " " && !e.target.matches("button"))) e.preventDefault();
         };
+        /* 뒤쪽 화면이 따라 움직이지 않게 합니다 */
+        d.addEventListener("wheel", (e) => e.ctrlKey || e.preventDefault(), { passive: false });
         d.onpointerdown = (e) => {
           if (e.button || end || e.target.closest("button")) return;
           halt && halt();
@@ -936,6 +1003,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           }
           g = e.clientY - y;
           moved = false;
+          side = 0;
           H = [[e.timeStamp, e.clientY, e.clientX]];
           d.setPointerCapture(e.pointerId);
         };
@@ -963,6 +1031,14 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           }
           if (g === null) return;
           const n = e.clientY - g;
+          /* 옆으로 밀면 앞뒤 이미지로 넘어갑니다 */
+          if (o && !moved) {
+            const dx = e.clientX - H[0][2];
+            if (side || (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - H[0][1]))) {
+              side = dx || 1;
+              return;
+            }
+          }
           if (!moved && Math.abs(e.clientY - H[0][1]) < 10) return;
           if (!moved) {
             moved = true;
@@ -982,6 +1058,13 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
             g = null;
             return;
           }
+          if (side) {
+            const n = side;
+            side = 0;
+            g = null;
+            if (e.type === "pointerup" && Math.abs(n) > 40) step(n < 0 ? 1 : -1);
+            return;
+          }
           if (Z > 1 && touch) {
             g = null;
             if (!moved && e.type === "pointerup") zoom(1, innerWidth / 2, innerHeight / 2, 280);
@@ -999,7 +1082,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
           if (g === null) return;
           g = null;
           if (!moved) {
-            if (e.type === "pointerup") close();
+            if (e.type === "pointerup" && performance.now() - born > 400) close();
             return;
           }
           const a = H[0],
@@ -1015,6 +1098,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
         d.onclose = () => {
           halt && halt();
           d.remove();
+          S[k].focus({ preventScroll: true });
         };
       }),
   );
@@ -1343,7 +1427,24 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
       if (c.classList.contains("grid")) rule();
     });
     if (!still) put(0);
+    addEventListener("beforeprint", () => {
+      stop();
+      put(1);
+      bar.value = 1000;
+    });
   });
+
+  /* 인쇄: 아직 화면에 나오지 않은 도표도 완성된 모습으로 찍고, 영상 자리에는 첫 화면을 넣습니다 */
+  addEventListener("beforeprint", () => $$(".pre").forEach((e) => e.classList.remove("pre")));
+  addEventListener("load", () =>
+    $$(".film video[poster]").forEach((v) => {
+      const m = new Image();
+      m.className = "pp";
+      m.alt = "";
+      m.src = v.poster;
+      v.after(m);
+    }),
+  );
 
   /* 색: 배경, 로고 종류, 크기 바꾸기 */
   $$("[data-play]").forEach((p) => {
@@ -1410,6 +1511,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
     const go = () => {
       A.forEach((a) => a.cancel());
       A = [];
+      $$(".an", st).forEach((e) => e.classList.remove("an"));
       if (still) return;
       const s = $(".v.on svg", st);
       if (!s) return;
@@ -1468,7 +1570,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
   /* 기준 그리드: Shift와 G를 함께 누르면 12칸과 8px 가로줄이 보입니다 */
   page.append(el(`<div class="ov" aria-hidden="true">${"<i></i>".repeat(12)}</div>`));
   addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() === "g" && e.shiftKey && !e.target.matches("input") && !e.ctrlKey && !e.metaKey && !e.altKey && !$("dialog[open]"))
+    if (e.code === "KeyG" && e.shiftKey && !e.target.matches("input") && !e.ctrlKey && !e.metaKey && !e.altKey && !$("dialog[open]"))
       root.classList.toggle("show-grid");
   });
 
@@ -1594,6 +1696,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
       va = 0,
       on = [1, 1, 1],
       hold = null,
+      rest = false,
       breath = 0;
     const paint = crisp(cv, (g, w, h) => {
       g.clearRect(0, 0, w, h);
@@ -1662,7 +1765,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
         }
       }
       let go = t !== was;
-      if (!flower) {
+      if (!flower && !rest) {
         if (hold === null) {
           va *= Math.exp(-dt * 2.2);
           a += (va + 0.11) * dt;
@@ -1671,7 +1774,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
         go = true;
       }
       if (go) put();
-      raf = seen && (go || !flower) ? requestAnimationFrame(tick) : 0;
+      raf = seen && (go || (!flower && !rest)) ? requestAnimationFrame(tick) : 0;
     };
     const run = () => {
       if (!raf && seen) {
@@ -1710,6 +1813,16 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
             put();
           }),
       );
+      /* 계속 도는 움직임을 멈추는 단추 */
+      if (!still) {
+        const q = el('<button type="button" aria-pressed="false">움직임 멈춤</button>');
+        q.onclick = () => {
+          rest = !rest;
+          q.setAttribute("aria-pressed", rest);
+          run();
+        };
+        $(".ct", c).append(q);
+      }
       cv.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button) return;
         hold = [e.clientX, e.clientY, e.timeStamp];
@@ -1725,7 +1838,7 @@ ${item("profile.html", "Profile", here === "profile")}${item("index.html#contact
         b = Math.max(-1.2, Math.min(1.2, b + (e.pointerType === "mouse" ? dy * 0.008 : 0)));
         va = 0.7 * va + ((0.3 * dx * 0.008) / dt) * 1000;
         hold = [e.clientX, e.clientY, e.timeStamp];
-        if (still) put();
+        if (still || rest) put();
       });
       ["pointerup", "pointercancel"].forEach((n) => cv.addEventListener(n, () => (hold = null)));
     }

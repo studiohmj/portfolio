@@ -165,7 +165,7 @@ h3 {
 }
 .sub.open {
   height: auto;
-  visibility: visible;
+  visibility: inherit;
 }
 .sub > :last-child {
   margin-bottom: 8px;
@@ -531,8 +531,6 @@ html:not(.dark-mode) [data-t="light"],
 }
 .pf figure {
   grid-column: 1/4;
-  position: sticky;
-  top: 32px;
 }
 .pf img {
   width: 100%;
@@ -889,7 +887,6 @@ dialog.zoom img {
 .search kbd {
   font: inherit;
   line-height: 32px;
-  opacity: 0.7;
 }
 .search:focus-within kbd {
   visibility: hidden;
@@ -2770,8 +2767,7 @@ dialog.zoom::backdrop {
       transform 0.3s var(--ease),
       visibility 0s 0.3s;
   }
-  .menu,
-  .menu body {
+  .menu {
     overflow: hidden;
   }
   .menu .side {
@@ -3174,7 +3170,7 @@ dialog.zoom::backdrop {
     grid-column: auto;
   }
   .blk {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
     gap: 8px;
   }
   .sws {
@@ -3810,6 +3806,7 @@ h2 ~ .cv > span {
 @media (min-width: 1101px) {
   .fl {
     grid-template-columns: max-content minmax(0, 552px);
+    justify-content: center;
   }
   .fl p::after {
     flex: 0 0 72px;
@@ -4132,5 +4129,262 @@ html:not(.dark-mode) .solo em {
   .gs button {
     grid-template-columns: 48px minmax(0, 1fr);
     column-gap: 16px;
+  }
+}
+
+/* 영상: 가로 영상은 폭을 채우고, 세로 영상은 판 가운데에 둡니다 */
+.film > div {
+  border-radius: var(--rad);
+  overflow: hidden;
+  background: var(--panel);
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.film.tall > div {
+  display: grid;
+  place-items: center;
+  padding: 32px var(--in);
+}
+.film.tall video {
+  width: auto;
+  height: 640px;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--rad);
+}
+
+@media (max-width: 767px) {
+  .film.tall video {
+    height: auto;
+    width: min(100%, 288px);
+  }
+}
+/* 휴대폰과 태블릿: 크기 막대의 누르는 자리 때문에 판 아래쪽만 넓어 보이지 않게 합니다 */
+@media (max-width: 900px) {
+  .ctl .rgz:last-child {
+    margin-bottom: -14px;
+  }
+}
+
+/* 작은 노트북: 색상 판이 좁아서 코드를 이름 아래 줄에 둡니다 */
+@media (min-width: 1101px) and (max-width: 1380px) {
+  .srs > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .srs > div + div {
+    margin-top: 4px;
+  }
+  .play .stage {
+    height: auto;
+    min-height: 400px;
+  }
+  .sr {
+    width: 100%;
+    height: 24px;
+  }
+  .hx {
+    height: 24px;
+    margin-left: 24px;
+  }
+}
+
+/* 메뉴 닫기 단추: 휴대폰과 태블릿에서만 보입니다 */
+.mx {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mx {
+    position: absolute;
+    right: 8px;
+    top: 20px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .mx svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .toc .n3 {
+    line-height: 40px;
+    font-size: 15px;
+  }
+}
+/* 가로로 든 휴대폰: 메뉴 전체가 스크롤되고, 영상은 한 화면에 들어옵니다 */
+@media (max-height: 500px) and (max-width: 950px) {
+  .side {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 24px;
+  }
+  .mx {
+    top: 12px;
+  }
+  .nav {
+    flex: none;
+    overflow: visible;
+  }
+  .theme {
+    flex: none;
+  }
+  .film.tall > div {
+    padding: 16px var(--in);
+  }
+  .film.tall video {
+    width: auto;
+    height: calc(100svh - 104px);
+  }
+  .film:not(.tall) video {
+    width: auto;
+    max-width: 100%;
+    height: calc(100svh - 104px);
+    margin: 0 auto;
+  }
+}
+/* 관계도: 작은 휴대폰에서는 세로로 긴 그림을 써서 글자 크기를 지킵니다 */
+.net.tiny {
+  display: none;
+}
+@media (max-width: 480px) {
+  .net.slim {
+    display: none;
+  }
+  .net.tiny {
+    display: block;
+    max-width: 380px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+}
+.rtall .shot {
+  flex: none;
+}
+.fl .nw {
+  font-weight: inherit;
+  display: inline-flex;
+  gap: inherit;
+}
+
+/* 목차에서 Process를 누르면 바로 펼칩니다 */
+.more.now::details-content {
+  transition: none;
+}
+/* 인쇄와 PDF 저장 */
+.pp {
+  display: none;
+}
+@media print {
+  .side,
+  .mtop,
+  .op,
+  .dock,
+  .shade,
+  #toast,
+  .tl,
+  .rp,
+  .film video {
+    display: none !important;
+  }
+  .page {
+    margin-left: 0;
+    padding: 0;
+  }
+  .film > div {
+    display: grid;
+    place-items: center;
+  }
+  .film .pp {
+    display: block;
+    max-width: 100%;
+    max-height: 480px;
+  }
+  .pn,
+  .shot,
+  .li {
+    break-inside: avoid;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    transition: none !important;
+  }
+}
+
+/* 키보드 초점 테두리가 잘리지 않게 안쪽에 그립니다 */
+.sub a:focus-visible,
+.toc a:focus-visible,
+.tabs button:focus-visible,
+.film video:focus-visible {
+  outline-offset: -2px;
+}
+.stage .rp:focus-visible {
+  box-shadow: 0 0 0 6px #fff;
+}
+.page:focus {
+  outline: none;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 8px;
+  z-index: 60;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-64px);
+}
+.skip:focus {
+  transform: none;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* 노란 바탕 위의 도면 숫자는 검게 씁니다 */
+[data-page="yellowhouse"] .cons.fill text.dl.in {
+  fill: #1a1a1a;
+}
+@media (min-width: 901px) {
+  .has-dock .foot {
+    padding-bottom: 88px;
+  }
+}
+/* 영상 속 문장 */
+.say2 {
+  font-size: 13px;
+  color: var(--mid);
+}
+.say2 summary {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--blue);
+  cursor: pointer;
+}
+.say2 p {
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 24px;
+}
+@media print {
+  .say2,
+  .skip {
+    display: none;
   }
 }
