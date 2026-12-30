@@ -10,7 +10,7 @@ const WORKS = [
       { s: "ikseondong", n: "청정익선", d: "익선동 환경 보호 캠페인 브랜드", k: "한옥 쓰레기통", m: "Branding Design, 2024", y: "2024", i: "img/thumb-ikseondong.webp" },
       { s: "bulkkae", n: "불깨", d: "갓 쓴 도깨비 떡볶이 브랜드", k: "bulkkae 떡볶이 도깨비 캐릭터 팝업 음식 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-bulkkae.webp" },
       { s: "askekki", n: "아스께끼", d: "한국 전통 간식을 얹은 소프트아이스크림 브랜드", k: "askekki 아이스크림 디저트 약과 캐릭터 팝업 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-askekki.webp?v=2" },
-      { s: "vogrodi", n: "Vogrodi", d: "공정하고 안전한 패션 경매 플랫폼", k: "보그로디 리셀 명품", m: "Branding Design, 2024", y: "2024", i: "img/thumb-vogrodi.webp" },
+      { s: "vogrodi", n: "Vogrodi", d: "공정하고 안전한 패션 경매 플랫폼", k: "보그로디 리셀 명품", m: "Branding Design, 2024", y: "2024", i: "img/thumb-vogrodi.webp?v=5" },
       { s: "pacemaker", n: "Pacemaker", d: "20대 취업 조력 브랜드", k: "페이스메이커 mbti jbti 팝업 앱", m: "Branding Design, 2024", y: "2024", i: "img/thumb-pacemaker.webp" },
       {
         s: "yellowhouse",
@@ -19,7 +19,7 @@ const WORKS = [
         k: "옐로우하우스 옐로하우스 갤러리",
         m: "Branding Design, 2024",
         y: "2024",
-        i: "img/thumb-yellowhouse.webp",
+        i: "img/thumb-yellowhouse.webp?v=5",
       },
       { s: "forcare", n: "For Care", d: "청각장애인을 위한 의료 앱 브랜드", k: "포케어 병원 자막 수어 접근성", m: "Branding Design, 2024", y: "2024", i: "img/thumb-forcare.webp" },
       { s: "hangyeol", n: "한결", d: "노인 미술치료 프로그램 브랜드", k: "hangyeol 달력 캘리그라피", m: "Branding Design, 2024", y: "2024", i: "img/thumb-hangyeol.webp" },
@@ -106,14 +106,14 @@ const WORKS = [
     g: "UX/UI Design",
     k: "앱 어플 app 모바일 화면 인터랙션 인터렉션 유엑스 유아이 uxui ux ui",
     items: [
-      { s: "edustay", n: "Edustay", d: "교육과 숙박을 연결하는 서비스 플랫폼", k: "에듀스테이 홈스테이 숙소 유학 영상 motion film video", m: "UX/UI Design, 2025", y: "2025", i: "img/thumb-edustay.webp" },
+      { s: "edustay", n: "Edustay", d: "교육과 숙박을 연결하는 서비스 플랫폼", k: "에듀스테이 홈스테이 숙소 유학 영상 motion film video", m: "UX/UI Design, 2025", y: "2025", i: "img/thumb-edustay.webp?v=5" },
       {
         s: "nunchi",
         n: "눈치코치",
         d: "처음 겪는 상황을 미리 연습하는 앱과 웹",
         m: "App, Web Design, 2026",
         y: "2026",
-        i: "img/thumb-nunchi.webp",
+        i: "img/thumb-nunchi.webp?v=5",
       },
       {
         s: "bloom",
@@ -314,9 +314,9 @@ const WORKS = [
     el(`<div class="mtop"><a href="index.html">장훈민</a><button id="menu" aria-expanded="false">메뉴</button></div>`),
     el(`<aside class="side" aria-label="메뉴"><a class="brand" href="index.html"><b>장훈민</b><span>Branding Designer</span></a><button class="ft" aria-label="메뉴 접기" title="메뉴 접기">${PANEL}</button><button class="mx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4.5 4.5 9 9M13.5 4.5l-9 9"/></svg></button>
 <label class="search"><input id="q" placeholder="Search" aria-label="Search, 작업 찾기" autocomplete="off" enterkeyhint="go"><kbd>/</kbd></label>
-<nav class="nav">${item("profile.html", "Profile", here === "profile")}${WORKS.map((g) => `<div class="gr"><button class="n1 ${g === mine ? "on" : ""}" aria-expanded="${g === mine}">${g.g}</button><div class="sub ${g === mine ? "open" : ""}">${g.items.map((w) => `<a class="n2 ${w === me ? "on" : ""}" href="${url(w.s)}" ${w === me ? 'aria-current="page"' : ""} data-q="${[w.n, w.d, w.m, w.s, w.k, g.k].join(" ").toLowerCase()}">${w.n}</a>`).join("")}</div></div>`).join("")}
+<nav class="nav">${item("profile.html", "Profile", here === "profile")}${WORKS.map((g) => `<div class="gr"><button class="n1 ${g === mine ? "on" : ""}" aria-expanded="${g === mine}">${g.g}<svg class="chv" viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 4.5 4.5 4.5-4.5 4.5"/></svg></button><div class="sub ${g === mine ? "open" : ""}">${g.items.map((w) => `<a class="n2 ${w === me ? "on" : ""}" href="${url(w.s)}" ${w === me ? 'aria-current="page"' : ""} data-q="${[w.n, w.d, w.m, w.s, w.k, g.k].join(" ").toLowerCase()}">${w.n}</a>`).join("")}</div></div>`).join("")}
 ${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidden>찾는 작업이 없습니다. 로고, 웹사이트, 앱처럼 짧은 낱말로 찾아보세요.</p></nav>
-<div class="theme" role="group" aria-label="화면 밝기"><button data-t="light">Light</button><button data-t="dark">Dark</button></div></aside>`),
+<div class="theme" role="group" aria-label="화면 밝기"><button data-t="light" aria-label="Light" title="Light"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M9 1.8v1.7M9 14.5v1.7M1.8 9h1.7M14.5 9h1.7M3.9 3.9l1.2 1.2M12.9 12.9l1.2 1.2M3.9 14.1l1.2-1.2M12.9 5.1l1.2-1.2"/></svg></button><button data-t="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 10.8A6.3 6.3 0 0 1 7.2 3.2a6.3 6.3 0 1 0 7.6 7.6Z"/></svg></button></div></aside>`),
   );
   /* 키보드로 메뉴를 건너뛰고 본문으로 갑니다 */
   {
@@ -624,7 +624,6 @@ ${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidde
   if (me) {
     /* 목록으로 돌아가면 보던 분야가 열리고, 보던 작업이 화면에 들어옵니다 */
     if (!embed) {
-      store.set("work-tab", WORKS.indexOf(mine), 1);
       store.set("work-last", me.s, 1);
     }
     const L = '<svg viewBox="0 0 18 18"><path d="M11 4 6 9l5 5"/></svg>',
@@ -751,61 +750,41 @@ ${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidde
     );
   }
 
-  /* 작업 목록 */
-  const grid = $("#grid");
-  if (grid) {
-    const tabs = $("#tabs");
-    tabs.innerHTML = WORKS.map((g) => `<button>${g.g}</button>`).join("");
-    const bs = $$("button", tabs),
-      bar = el("<u></u>");
-    tabs.append(bar);
-    let last = 0;
-    let c = Math.min(WORKS.length - 1, +(store.get("work-tab", 1) || 0));
-    const place = () => {
-      const b = bs[c];
-      bar.style.width = b.offsetWidth + "px";
-      bar.style.transform = `translateX(${b.offsetLeft}px)`;
-    };
-    addEventListener("resize", place);
-    document.fonts.ready.then(place);
-    const draw = () => {
-      bs.forEach((b, i) => b.setAttribute("aria-pressed", i === c));
-      place();
-      grid.innerHTML = WORKS[c].items
-        .map(
-          (w) =>
-            `<a class="w" href="${url(w.s)}"><div class="im"><img src="${w.i}" alt="${w.n}" width="800" height="450" decoding="async"></div><h3>${w.n}</h3><p>${w.d}</p><span>${w.y}</span></a>`,
-        )
-        .join("");
-      if (last !== c && !still)
-        [...grid.children].forEach((a, i) =>
-          a.animate(
-            [
-              { opacity: 0, transform: `translateX(${c > last ? 28 : -28}px)` },
-              { opacity: 1, transform: "none" },
-            ],
-            { duration: 420, delay: (i % 4) * 35, easing: EO, fill: "backwards" },
-          ),
-        );
-      last = c;
-    };
-    last = c;
-    bs.forEach(
-      (b, i) =>
-        (b.onclick = () => {
-          if (i === c) return;
-          c = i;
-          store.set("work-tab", i, 1);
-          draw();
-        }),
-    );
-    draw();
+  /* 첫 페이지 작업 목록: 분류마다 한 묶음. Show와 Hide로 여닫고, 연 상태는 창을 닫을 때까지 기억합니다 */
+  const groups = $("#groups");
+  if (groups) {
+    const last = store.get("work-last", 1),
+      seen = (store.get("home-open", 1) || "").split(",");
+    groups.innerHTML = WORKS.map(
+      (g, k) =>
+        `<div class="work__group-header"><h2 class="section__title">${g.g}</h2><button class="section-toggle__btn" type="button" aria-expanded="false" aria-controls="work-${k}" aria-label="${g.g}"><span>Show</span><i aria-hidden="true">▼</i></button></div><div class="section-toggle__body" id="work-${k}"><div><div class="proj-row">${g.items
+          .map(
+            (w) =>
+              `<a href="${url(w.s)}" class="proj"><div class="proj__image"><img src="${w.i}" alt="${w.n}" width="1200" height="675" decoding="async"></div><div class="proj__info"><p class="proj__meta">${w.m}</p><h3 class="proj__title">${w.n}</h3><p class="proj__desc">${w.d}</p></div></a>`,
+          )
+          .join("")}</div></div></div>`,
+    ).join("");
+    const T = $$(".section-toggle__btn"),
+      set = (b, on) => {
+        b.setAttribute("aria-expanded", on);
+        $("span", b).textContent = on ? "Hide" : "Show";
+        document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open", on);
+      };
+    T.forEach((b) => {
+      const id = b.getAttribute("aria-controls"),
+        back = location.hash === "#work" && last && $(`#${id} .proj[href="${url(last)}"]`);
+      if (seen.includes(id) || back) set(b, true);
+      b.onclick = () => {
+        set(b, b.getAttribute("aria-expanded") !== "true");
+        store.set("home-open", T.filter((t) => t.getAttribute("aria-expanded") === "true").map((t) => t.getAttribute("aria-controls")).join(","), 1);
+      };
+    });
   }
   if (location.hash && here === "index") {
     const nav = performance.getEntriesByType("navigation")[0],
       t = document.getElementById(location.hash.slice(1)),
       last = store.get("work-last", 1),
-      card = location.hash === "#work" && last && $(`.w[href="${url(last)}"]`);
+      card = location.hash === "#work" && last && $(`.proj[href="${url(last)}"]`);
     /* 뒤로 가기와 새로고침은 브라우저가 기억한 위치를 그대로 씁니다 */
     if (t && (embed || !nav || nav.type === "navigate"))
       requestAnimationFrame(() => {
