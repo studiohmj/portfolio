@@ -6,10 +6,10 @@ const WORKS = [
     g: "Branding Design",
     k: "브랜딩 브랜드 로고 심볼 아이덴티티 포스터 패키지 굿즈 명함 bi ci logo poster 모션 영상 motion film video",
     items: [
-      { s: "bulkkae", n: "불깨", d: "갓 쓴 도깨비 떡볶이 브랜드", k: "bulkkae 떡볶이 도깨비 캐릭터 팝업 음식 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-bulkkae.webp" },
-      { s: "askekki", n: "아스께끼", d: "한국 전통 간식을 얹은 소프트아이스크림 브랜드", k: "askekki 아이스크림 디저트 약과 캐릭터 팝업 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-askekki.webp" },
       { s: "leporem", n: "Leporem", d: "시각장애인을 위한 향수 브랜드", k: "레포렘 점자 nfc 접근성 배리어프리", m: "Branding Design, 2024", y: "2024", i: "img/thumb-leporem.webp" },
       { s: "ikseondong", n: "청정익선", d: "익선동 환경 보호 캠페인 브랜드", k: "한옥 쓰레기통", m: "Branding Design, 2024", y: "2024", i: "img/thumb-ikseondong.webp" },
+      { s: "bulkkae", n: "불깨", d: "갓 쓴 도깨비 떡볶이 브랜드", k: "bulkkae 떡볶이 도깨비 캐릭터 팝업 음식 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-bulkkae.webp" },
+      { s: "askekki", n: "아스께끼", d: "한국 전통 간식을 얹은 소프트아이스크림 브랜드", k: "askekki 아이스크림 디저트 약과 캐릭터 팝업 klogan", m: "Branding Design, 2026", y: "2026", i: "img/thumb-askekki.webp?v=2" },
       { s: "vogrodi", n: "Vogrodi", d: "공정하고 안전한 패션 경매 플랫폼", k: "보그로디 리셀 명품", m: "Branding Design, 2024", y: "2024", i: "img/thumb-vogrodi.webp" },
       { s: "pacemaker", n: "Pacemaker", d: "20대 취업 조력 브랜드", k: "페이스메이커 mbti jbti 팝업 앱", m: "Branding Design, 2024", y: "2024", i: "img/thumb-pacemaker.webp" },
       {
