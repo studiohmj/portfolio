@@ -62,7 +62,7 @@ const WORKS = [
         k: "케이케이 풋살 축구 클라이언트 외주 의뢰 실무 스포츠",
         m: "Web Design, Client Work, 2026",
         y: "의뢰 작업, 2026",
-        i: "img/thumb-kk.webp",
+        i: "img/thumb-kk.webp?v=2",
       },
       {
         s: "ihwa",
@@ -71,7 +71,7 @@ const WORKS = [
         k: "클라이언트 외주 의뢰 실무 학원 교육",
         m: "Web Design, Client Work, 2026",
         y: "의뢰 작업, 2026",
-        i: "img/thumb-ihwa.webp",
+        i: "img/thumb-ihwa.webp?v=2",
       },
       {
         s: "naturia",
