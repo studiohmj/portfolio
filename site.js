@@ -71,7 +71,7 @@ const WORKS = [
         k: "클라이언트 외주 의뢰 실무 학원 교육",
         m: "Web Design, Client Work, 2026",
         y: "의뢰 작업, 2026",
-        i: "img/thumb-ihwa.webp?v=3",
+        i: "img/thumb-ihwa.webp?v=4",
       },
       {
         s: "naturia",
