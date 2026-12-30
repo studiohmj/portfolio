@@ -102,15 +102,15 @@
         </div>
         <div class="g g3 stp" style="--bd:#FFEFE5">
           <figure class="c cap2">
-            <button class="shot" aria-label="상황 제시 크게 보기"><img src="img/nunchi-q-1.webp" alt="상황 제시" width="800" height="2133" loading="lazy" decoding="async" style="--y:18.7%"></button>
+            <button class="shot" aria-label="상황 제시 크게 보기"><img src="img/nunchi-q-1.webp" alt="상황 제시" width="800" height="2133" loading="lazy" decoding="async"></button>
             <figcaption><b>상황 제시</b>실제로 있을 법한 장면을 카드로 보여 줍니다.</figcaption>
           </figure>
           <figure class="c cap2">
-            <button class="shot" aria-label="선택지 고르기 크게 보기"><img src="img/nunchi-q-2.webp" alt="선택지 고르기" width="800" height="2133" loading="lazy" decoding="async" style="--y:18.7%"></button>
+            <button class="shot" aria-label="선택지 고르기 크게 보기"><img src="img/nunchi-q-2.webp" alt="선택지 고르기" width="800" height="2133" loading="lazy" decoding="async"></button>
             <figcaption><b>선택지 고르기</b>세 가지 가운데 내가 할 행동을 고릅니다.</figcaption>
           </figure>
           <figure class="c cap2">
-            <button class="shot" aria-label="결과 확인 크게 보기"><img src="img/nunchi-q-3.webp" alt="결과 확인" width="800" height="2133" loading="lazy" decoding="async" style="--y:52.8%"></button>
+            <button class="shot" aria-label="결과 확인 크게 보기"><img src="img/nunchi-q-3.webp" alt="결과 확인" width="800" height="2133" loading="lazy" decoding="async"></button>
             <figcaption><b>결과 확인</b>같은 선택을 한 비율과 이유를 봅니다.</figcaption>
           </figure>
         </div>
@@ -121,7 +121,7 @@
         <div class="g hd">
           <h2 class="s2" style="--ink-x:-1px">Interaction</h2>
           <div class="s2">
-            <p class="ld">손동작으로 화면의 분위기를 바꿉니다</p>
+            <p class="ld">손동작마다 화면 색과 배경이 바뀝니다</p>
             <p>웹캠 앞의 손동작을 MediaPipe로 읽습니다. 아래 동작을 누르면 실제 웹과 같은 순서로 바뀝니다.</p>
           </div>
         </div>
@@ -141,6 +141,61 @@
           </div>
         </div>
         <p class="mn" role="status"></p>
+      </section>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>이름 속 O 두 개를 옆을 보는 눈처럼 그렸습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.19231" style="--n:610;--t:216;--b:402;--a:#2f69ea;--sl:#ff5500">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="false" data-l="anchor">Anchor</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>원 3</i><i>앵커 104</i><i>100 : 24.8</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>눈 모양 O</b><span>주변을 살피는 모습</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>주변을 살피는 눈과 대화, 선택에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>눈</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>대화</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>선택</b>
+          </li>
+        </ul>
       </section>
 
       <!-- 색 -->

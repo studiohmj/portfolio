@@ -514,12 +514,6 @@ html:not(.dark-mode) [data-t="light"],
   color: var(--soft);
   margin-bottom: 16px;
 }
-.about .c {
-  align-self: start;
-}
-.about .shot {
-  --ar: 264 / 376;
-}
 .pf {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -654,22 +648,6 @@ header + .pb {
   color: var(--soft);
   font-size: 13px;
   display: block;
-}
-.about h3 {
-  font-size: 18px;
-  line-height: 24px;
-  letter-spacing: -0.02em;
-  margin: -4px 0 12px;
-}
-.about p {
-  color: var(--mid);
-}
-.about p + p {
-  margin-top: 8px;
-}
-.about .btn {
-  display: inline-block;
-  margin-top: 16px;
 }
 .kv {
   display: grid;
@@ -2258,15 +2236,15 @@ dialog.zoom img {
 }
 .stp .shot {
   flex: none;
-  --ar: 360 / 280;
-  padding: 24px 24px 0;
+  --ar: 360 / 480;
+  padding: 24px;
   background: var(--bd, #ffefe5);
 }
 .stp .shot img {
+  width: auto;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% var(--y);
-  border-radius: 8px 8px 0 0;
+  margin: 0 auto;
+  border-radius: 8px;
 }
 /* 손 뼈대 */
 .hand {
@@ -2384,7 +2362,7 @@ dialog.zoom img {
 .scr {
   grid-column: 1/9;
   position: relative;
-  aspect-ratio: 744 / 456;
+  aspect-ratio: 1800 / 860;
   border-radius: var(--rad);
   overflow: hidden;
   background: var(--panel);
@@ -3191,10 +3169,7 @@ dialog.zoom::backdrop {
   .kv {
     grid-template-columns: 96px 1fr;
   }
-  .about .c {
-    max-width: 240px;
-  }
-  .foot {
+    .foot {
     align-items: center;
   }
   .foot a,
@@ -3996,12 +3971,6 @@ html:not(.dark-mode) .solo em {
   pointer-events: none;
 }
 
-/* 휴대폰 첫 화면 소개: 포스터 옆 글이 너무 좁게 끊기지 않게 글 칸을 넓힙니다 */
-@media (max-width: 599px) {
-  .g.about:not(.keep) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
 /* 아주 좁은 휴대폰에서도 분야 세 개가 한 줄에 들어갑니다 */
 @media (max-width: 340px) {
   .tabs {
@@ -4386,5 +4355,29 @@ html:not(.dark-mode) .solo em {
   .say2,
   .skip {
     display: none;
+  }
+}
+
+/* 긴 화면과 포스터는 자르지 않고 전체를 보여 줍니다 */
+.apps .shot img,
+.rtall .shot img {
+  object-fit: contain;
+}
+.apps .shot,
+.rtall .shot {
+  background: var(--panel);
+}
+@media (max-width: 900px) {
+  .rps .shot {
+    --ar: 4 / 5;
+    background: #f1ecff;
+  }
+  .rps .shot img {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  .apps .shot {
+    flex: none;
+    --ar: 800 / 2646;
   }
 }

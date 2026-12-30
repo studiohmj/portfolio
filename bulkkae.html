@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="site.css">
   </head>
-  <body style="--c:#E0281C" data-page="bulkkae">
+  <body style="--c:#D81E14" data-page="bulkkae">
     <main class="page">
       <div class="path">
         <span><a href="index.html#work">Branding Design</a></span>
@@ -42,7 +42,7 @@
       <dl class="g brief">
         <div>
           <dt>과제</dt>
-          <dd>익숙한 떡볶이를 한국의 매운맛을 대표하는 브랜드로 보이게 해야 했습니다.</dd>
+          <dd>비슷한 떡볶이 브랜드 사이에서 구분되는 모습이 필요했습니다.</dd>
         </div>
         <div>
           <dt>해결</dt>
@@ -57,6 +57,99 @@
           <dd>Brand Designer<br>Klogan</dd>
         </div>
       </dl>
+
+      <!-- 로고 도면 (좌표는 data 폴더) -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Logo</h2>
+          <div class="s2">
+            <p>거친 붓글씨로 쓰고 그 위에 갓을 얹었습니다.</p>
+            <p class="tip"><span class="pc">로고를 누르고 있으면 확대되고, </span>아래 막대로 그리는 과정을 볼 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="pn cons geo size fill" data-cons data-u="0.19231" style="--n:610;--t:111;--b:507;--a:#2f69ea;--sl:#d81e14">
+          <canvas class="rul" aria-hidden="true"></canvas>
+          <div class="ct" role="group" aria-label="보기">
+            <button aria-pressed="true" data-l="geo">Geometry</button>
+            <button aria-pressed="true" data-l="size">Size</button>
+            <button aria-pressed="false" data-l="grid">Grid</button>
+            <button aria-pressed="true" data-l="fill">Fill</button>
+          </div>
+          <p class="rd" aria-hidden="true"><span class="fc"><i>글자 2</i><i>갓 1</i><i>100 : 65.4</i></span><output></output></p>
+          <i data-draw="logo"></i>
+          <div class="tl">
+            <button class="pl" aria-label="다시 그리기" title="다시 그리기"><svg viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg></button>
+            <input type="range" min="0" max="1000" value="1000" aria-label="그리는 과정">
+            <span class="sg" aria-hidden="true">완성</span>
+          </div>
+        </div>
+        <ul class="cl">
+          <li><b>갓</b><span>글자 위에 얹은 챙</span></li>
+          <li><b>붓글씨</b><span>거칠게 끊긴 획</span></li>
+        </ul>
+      </section>
+
+      <!-- 모티프 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-1px">Motif</h2>
+          <div class="s2">
+            <p>갓과 불, 도깨비에서 모양을 가져왔습니다.</p>
+          </div>
+        </div>
+        <ul class="pn mot">
+          <li>
+            <div><span class="ic"><i data-draw="motif1"></i></span></div>
+            <b>갓 모양 용기</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif2"></i></span></div>
+            <b>불</b>
+          </li>
+          <li>
+            <div><span class="ic"><i data-draw="motif3"></i></span></div>
+            <b>도깨비</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 색 -->
+      <section class="sec">
+        <div class="g hd">
+          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
+          <div class="s2">
+            <p>색을 누르면 배경이 바뀝니다. 코드를 누르면 복사됩니다.</p>
+          </div>
+        </div>
+        <div class="g play" data-play data-main="#D81E14">
+          <div class="s3 stage">
+            <div class="v on"><i data-draw="mark"></i></div>
+            <div class="v"><i data-draw="symbol"></i></div>
+            <button class="rp" type="button"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M14.5 9a5.5 5.5 0 1 1-1.7-4M13.3 1.8v3.4H9.9"/></svg>Replay</button>
+          </div>
+          <div class="pn ctl">
+            <div class="srs" role="group" aria-label="배경색">
+              <div>
+                <button class="sr" data-bg="#D81E14" aria-pressed="true" aria-label="배경색 Red"><i style="background:#D81E14"></i>Red</button>
+                <button class="hx" data-copy="#D81E14" aria-label="#D81E14 복사">#D81E14</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#111111" aria-pressed="false" aria-label="배경색 Black"><i style="background:#111111"></i>Black</button>
+                <button class="hx" data-copy="#111111" aria-label="#111111 복사">#111111</button>
+              </div>
+              <div>
+                <button class="sr" data-bg="#FFFFFF" aria-pressed="false" aria-label="배경색 White"><i style="background:#FFFFFF"></i>White</button>
+                <button class="hx" data-copy="#FFFFFF" aria-label="#FFFFFF 복사">#FFFFFF</button>
+              </div>
+            </div>
+            <div class="ct" role="group" aria-label="로고 종류">
+              <button aria-pressed="true" data-v="0">Logo</button>
+              <button aria-pressed="false" data-v="1">Symbol</button>
+            </div>
+            <label class="rgz"><span>Size</span><input type="range" min="40" max="130" value="100"><output>100%</output></label>
+          </div>
+        </div>
+      </section>
 
       <!-- 결과물 -->
       <section class="sec">
@@ -116,43 +209,26 @@
         </div>
       </section>
 
-      <!-- 색 -->
-      <section class="sec">
-        <div class="g hd">
-          <h2 class="s2" style="--ink-x:-0.5px">Color</h2>
-          <div class="s2">
-            <p>색을 누르면 코드가 복사됩니다.</p>
-          </div>
-        </div>
-        <div class="sws">
-          <button class="sw" data-copy="#E0281C" aria-label="Fire Red #E0281C 복사" style="background:#E0281C;color:#fff"><b>Fire Red</b><span>#E0281C</span></button>
-          <button class="sw" data-copy="#171816" aria-label="Matte Black #171816 복사" style="background:#171816;color:#fff"><b>Matte Black</b><span>#171816</span></button>
-          <button class="sw" data-copy="#7F343C" aria-label="Burgundy #7F343C 복사" style="background:#7F343C;color:#fff"><b>Burgundy</b><span>#7F343C</span></button>
-          <button class="sw" data-copy="#B8BAB6" aria-label="Stainless #B8BAB6 복사" style="background:#B8BAB6;color:#15171c"><b>Stainless</b><span>#B8BAB6</span></button>
-          <button class="sw" data-copy="#FFFFFF" aria-label="White #FFFFFF 복사" style="background:#FFFFFF;color:#15171c;box-shadow:inset 0 0 0 1px #e4e5e8"><b>White</b><span>#FFFFFF</span></button>
-        </div>
-      </section>
-
       <!-- 과정: 접어 둔 긴 글 -->
       <details class="more">
         <summary>Process<span>자세히 보기</span><span>접기</span></summary>
         <div class="g blk">
           <h3>이름</h3>
           <div class="s3">
-            <h4>불과 도깨비를 합쳤습니다</h4>
+            <h4>불과 도깨비를 합친 이름</h4>
             <div class="t">
-              <p>도깨비는 한국 설화에 나오는 장난기 많은 존재입니다. 불깨는 불과 도깨비를 합친 이름이고, 한국의 매운맛을 유쾌하게 보여 주는 것이 브랜드의 방향입니다.</p>
+              <p>도깨비는 한국 설화에 나오는 장난기 많은 존재입니다. 불깨는 불과 도깨비를 합친 이름입니다.</p>
             </div>
           </div>
         </div>
         <div class="g blk">
           <h3>캐릭터</h3>
           <div class="s3">
-            <h4>갓 하나로 알아보게 했습니다</h4>
+            <h4>갓과 뿔, 말린 꼬리</h4>
             <div class="li">
               <div><b class="h">실루엣</b></div>
               <div class="s2">
-                <p>갓과 뿔, 말린 꼬리를 큰 덩어리로 묶어 작게 써도 형태가 남습니다.</p>
+                <p>갓과 뿔, 꼬리를 큰 덩어리로 묶어 작게 써도 모양이 남습니다.</p>
               </div>
             </div>
             <div class="li">
@@ -172,7 +248,7 @@
         <div class="g blk">
           <h3>용기와 공간</h3>
           <div class="s3">
-            <h4>갓을 음식과 매장까지 이어 갔습니다</h4>
+            <h4>갓 용기와 팝업 공간</h4>
             <div class="li">
               <div><b class="h">갓 용기</b></div>
               <div class="s2">
@@ -209,6 +285,7 @@
         <a href="index.html#work">Work</a>
       </footer>
     </main>
+    <script src="data/bulkkae.js"></script>
     <script src="site.js"></script>
   </body>
 </html>
