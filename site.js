@@ -78,7 +78,7 @@ const WORKS = [
         n: "Naturia",
         d: "헤어케어 브랜드 공식몰 리뉴얼 제안과 카페24 적용",
         k: "나투리아 쇼핑몰 자사몰 이커머스 상세페이지 cafe24",
-        m: "Web Design, Personal Proposal, 2026",
+        m: "Web Design, 2026",
         y: "2026",
         i: "img/thumb-naturia.webp",
       },
@@ -307,12 +307,14 @@ const WORKS = [
   const soft = (o, d) => (o * d * 0.55) / (d + 0.55 * Math.abs(o)),
     throwTo = (v) => ((v / 1000) * 0.998) / 0.002;
 
+  /* 로고, img/logo.svg */
+  const LOGO = '<svg class="jhm" viewBox="0 0 168 128" aria-hidden="true"><path d="M50.5 20L39.4 90C35.9 112 24.3 122 14.3 122C6.3 122 3.3 116 6.5 108C12.7 94 42.6 82 59.5 64C74 48 82.6 32 84.5 20C85.7 12 82.4 8 78.4 8C71.4 8 66.8 18 64.2 34L55.7 88C58.2 72 70.4 58 79.4 58C86.4 58 87.5 64 86.4 71L83.7 88C86.2 72 98.4 58 107.4 58C114.4 58 115.5 64 114.4 71L111.7 88C114.2 72 126.4 58 135.4 58C142.4 58 143.5 64 142.4 71L141.1 79C140 86 143.5 89 148.7 88C153.9 87 158.5 83 162.3 78"/></svg><span class="jhm-t"><b>장훈민</b><em>Designing What Remains</em></span>';
   /* 메뉴 */
   const item = (h, n, on) => `<a class="n1 ${on ? "on" : ""}" href="${h}" ${on ? 'aria-current="page"' : ""}>${n}</a>`;
   document.body.prepend(
     el('<div class="shade"></div>'),
-    el(`<div class="mtop"><a href="index.html">장훈민</a><button id="menu" aria-expanded="false">메뉴</button></div>`),
-    el(`<aside class="side" aria-label="메뉴"><a class="brand" href="index.html"><b>장훈민</b><span>Branding Designer</span></a><button class="ft" aria-label="메뉴 접기" title="메뉴 접기">${PANEL}</button><button class="mx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4.5 4.5 9 9M13.5 4.5l-9 9"/></svg></button>
+    el(`<div class="mtop"><a href="index.html" aria-label="장훈민, Designing What Remains">${LOGO}</a><button id="menu" type="button" aria-label="메뉴" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg></button></div>`),
+    el(`<aside class="side" aria-label="메뉴"><a class="brand" href="index.html" aria-label="장훈민, Designing What Remains">${LOGO}</a><button class="ft" aria-label="메뉴 접기" title="메뉴 접기">${PANEL}</button><button class="mx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4.5 4.5 9 9M13.5 4.5l-9 9"/></svg></button>
 <label class="search"><input id="q" placeholder="Search" aria-label="Search, 작업 찾기" autocomplete="off" enterkeyhint="go"><kbd>/</kbd></label>
 <nav class="nav">${item("profile.html", "Profile", here === "profile")}${WORKS.map((g) => `<div class="gr"><button class="n1 ${g === mine ? "on" : ""}" aria-expanded="${g === mine}">${g.g}<svg class="chv" viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 4.5 4.5 4.5-4.5 4.5"/></svg></button><div class="sub ${g === mine ? "open" : ""}">${g.items.map((w) => `<a class="n2 ${w === me ? "on" : ""}" href="${url(w.s)}" ${w === me ? 'aria-current="page"' : ""} data-q="${[w.n, w.d, w.m, w.s, w.k, g.k].join(" ").toLowerCase()}">${w.n}</a>`).join("")}</div></div>`).join("")}
 ${item("index.html#contact", "Contact", false)}<p class="nq" role="status" hidden>찾는 작업이 없습니다. 로고, 웹사이트, 앱처럼 짧은 낱말로 찾아보세요.</p></nav>

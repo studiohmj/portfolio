@@ -4579,3 +4579,74 @@ html:not(.dark-mode) .solo em {
 .dark-mode .toc .n3::before {
   background: var(--ink);
 }
+
+/* 로고, 메뉴 */
+.jhm {
+  flex: none;
+  width: 50px;
+  height: 38px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand,
+.mtop a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand .jhm-t,
+.mtop .jhm-t {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+}
+.brand .jhm-t b,
+.mtop .jhm-t b {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.jhm-t em {
+  font-size: 12px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .brand {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .brand .jhm-t {
+    display: contents;
+  }
+  .brand .jhm-t em {
+    width: 100%;
+    color: var(--ink);
+  }
+}
+@media (max-width: 900px) {
+  .mtop a {
+    height: 56px;
+  }
+  .mtop button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    padding: 0;
+    margin-right: -12px;
+  }
+  .mtop button svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+}
